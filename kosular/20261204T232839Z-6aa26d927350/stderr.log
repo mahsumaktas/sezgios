@@ -1,0 +1,2 @@
+Beklenen: {"dilim": 9, "bos_dilim": 0, "tamamlanan": ["A1", "A2", "B1", "A3", "A4", "B2", "A5", "B3"]}
+Gerçek: {"dilim": 9, "bos_dilim": 1, "tamamlanan": ["A1", "A2", "B1", "A3", "A4", "B2", "A5", "B3"]}

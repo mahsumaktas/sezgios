@@ -1,0 +1,24 @@
+{
+  "sema": 1,
+  "kimlik": "20261204T232839Z-133538239a37",
+  "onceki": null,
+  "neden": "İki kuyruk arasında sabit payla hangi adımın boş kaldığını ve nedenini gör.",
+  "baslangic_utc": "2026-12-04T23:28:39.213383+00:00",
+  "kaynak": "deneyler/sabit_cpu.py",
+  "girdi": "girdiler/ornek.json",
+  "sistem": "Darwin",
+  "surum": "27.2.0",
+  "mimari": "arm64",
+  "python": "3.15.2",
+  "yorumlayici": "CPython",
+  "komut": [
+    "python3.15",
+    "-I",
+    "-B",
+    "-u",
+    "calisma/deney.py",
+    "calisma/girdi.json"
+  ],
+  "git_commit": "cfbd890fd37794a85574cee86a78abdf4ba63846",
+  "kaynak_degisik": false
+}

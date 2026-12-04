@@ -1,0 +1,9 @@
+{"dilim": 1, "kuyruk": "A", "is": "A1", "neden": "Çevrimin 1. dilimi A kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}
+{"dilim": 2, "kuyruk": "A", "is": "A2", "neden": "Çevrimin 2. dilimi A kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}
+{"dilim": 3, "kuyruk": "B", "is": "B1", "neden": "Çevrimin 3. dilimi B kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}
+{"dilim": 4, "kuyruk": "A", "is": "A3", "neden": "Çevrimin 1. dilimi A kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}
+{"dilim": 5, "kuyruk": "A", "is": "A4", "neden": "Çevrimin 2. dilimi A kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}
+{"dilim": 6, "kuyruk": "B", "is": "B2", "neden": "Çevrimin 3. dilimi B kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}
+{"dilim": 7, "kuyruk": "A", "is": "A5", "neden": "Çevrimin 1. dilimi A kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}
+{"dilim": 8, "kuyruk": "A", "is": null, "neden": "Çevrimin 2. dilimi A kuyruğuna ayrılmıştır. Kuyruk boş olduğu için dilim boş geçti."}
+{"dilim": 9, "kuyruk": "B", "is": "B3", "neden": "Çevrimin 3. dilimi B kuyruğuna ayrılmıştır. Kuyruğun başındaki bir dilimlik iş işlendi."}

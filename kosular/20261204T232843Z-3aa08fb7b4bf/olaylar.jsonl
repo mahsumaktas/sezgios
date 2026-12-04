@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-04T23:28:43.301999+00:00", "gecen_ns": 14084, "olay": "kayit_acildi", "neden": "Saklanan girdiden dokuz kararın ve sonucun aynen üretildiğini doğrula."}
+{"sira": 2, "utc": "2026-12-04T23:28:43.321016+00:00", "gecen_ns": 19037417, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "d28a0e01b924615f3a3b564e9608181d63698cd992cbb6fe762e92b0e3681a5c", "girdi.json": "e6cb731a9745a8d86d9acaa3c3565d3183a2bc3e3674cdbd2d039e1e84bcc1ce", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-04T23:28:43.321144+00:00", "gecen_ns": 19158834, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-04T23:28:43.341068+00:00", "gecen_ns": 39094584, "olay": "deney_bitti", "cikis_kodu": 0}

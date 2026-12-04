@@ -1,0 +1,24 @@
+{
+  "sema": 1,
+  "kimlik": "20261204T232839Z-6aa26d927350",
+  "onceki": null,
+  "neden": "Boş dilim sayısı için yanlış beklenti verildiğinde gerçek sonuç ve hata birlikte saklanıyor mu?",
+  "baslangic_utc": "2026-12-04T23:28:39.213390+00:00",
+  "kaynak": "deneyler/sabit_cpu.py",
+  "girdi": "girdiler/kasitli-hata.json",
+  "sistem": "Darwin",
+  "surum": "27.2.0",
+  "mimari": "arm64",
+  "python": "3.15.2",
+  "yorumlayici": "CPython",
+  "komut": [
+    "python3.15",
+    "-I",
+    "-B",
+    "-u",
+    "calisma/deney.py",
+    "calisma/girdi.json"
+  ],
+  "git_commit": "cfbd890fd37794a85574cee86a78abdf4ba63846",
+  "kaynak_degisik": false
+}

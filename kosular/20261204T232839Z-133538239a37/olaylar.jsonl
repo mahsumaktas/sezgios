@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-04T23:28:39.213387+00:00", "gecen_ns": 14666, "olay": "kayit_acildi", "neden": "İki kuyruk arasında sabit payla hangi adımın boş kaldığını ve nedenini gör."}
+{"sira": 2, "utc": "2026-12-04T23:28:39.231999+00:00", "gecen_ns": 18630375, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "d28a0e01b924615f3a3b564e9608181d63698cd992cbb6fe762e92b0e3681a5c", "girdi.json": "e6cb731a9745a8d86d9acaa3c3565d3183a2bc3e3674cdbd2d039e1e84bcc1ce", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-04T23:28:39.232140+00:00", "gecen_ns": 18767500, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-04T23:28:39.252069+00:00", "gecen_ns": 38708916, "olay": "deney_bitti", "cikis_kodu": 0}
