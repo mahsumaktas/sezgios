@@ -12,4 +12,6 @@ Yeni yerel depo açıldı. Uzun vadede iş yüküne göre kaynaklarını ayarlay
 
 Üç koşunun her birinde 11 dosya SHA-256 ile doğrulandı. Deney sürecinin geçtiği dört kayıt aşaması ve zamanları [ilk olay günlüğünde](kosular/20261204T232839Z-133538239a37/olaylar.jsonl) görülebilir.
 
+Depo temiz bir klasöre klonlandı. Altı test geçti. Arşivdeki üç kayıt doğrulandı. Temiz kopyadaki yeni koşunun kararları ve sonucu da ilk koşuyla bayt bayt eşleşti. [Komutlar ve çıktıları](kanit/ilk-temiz-kopya.txt)
+
 **Sonraki küçük deney.** A boşken B’de iş varsa o dilimi B’ye ver. Aynı girdide toplam dilim ve işlerin bekleme süresini karşılaştır. İki kuyruk da doluyken sabit payın korunduğunu ikinci bir girdiyle denetle.
