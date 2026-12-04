@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-04T23:51:54.377956+00:00", "gecen_ns": 172583, "olay": "kayit_acildi", "neden": "Yerel modelin ilk tam taslağı girdi dosyasıyla çalışıp eski sabit sıralamayı yeniden üretiyor mu?"}
+{"sira": 2, "utc": "2026-12-04T23:51:54.456290+00:00", "gecen_ns": 78523042, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "29cec461919bd2540848765df83f8dfc97aad4285aa2f31017f81ba1d01b707d", "girdi.json": "e6cb731a9745a8d86d9acaa3c3565d3183a2bc3e3674cdbd2d039e1e84bcc1ce", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-04T23:51:54.456493+00:00", "gecen_ns": 78708708, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-04T23:51:54.490532+00:00", "gecen_ns": 112764708, "olay": "deney_bitti", "cikis_kodu": 2}

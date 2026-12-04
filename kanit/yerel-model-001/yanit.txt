@@ -1,0 +1,14 @@
+```python
+#!/usr/bin/env python3
+import json
+import sys
+
+REZERVE = ("A", "A", "B")
+
+
+def rezerve_kuyruk(dilim):
+    return REZERVE[(dilim - 1) % 3]
+
+
+def simulate(kuyruklar, politika):
+    kuyruklar

@@ -1,0 +1,19 @@
+{
+  "baslama_utc": "2026-12-04T23:48:28.403719+00:00",
+  "model": "inkling-unbound",
+  "stop_type": "word",
+  "tokens_predicted": 1437,
+  "tokens_evaluated": 468,
+  "timings": {
+    "cache_n": 459,
+    "prompt_n": 9,
+    "prompt_ms": 4211.927,
+    "prompt_per_token_ms": 467.99188888888887,
+    "prompt_per_second": 2.1367891703726114,
+    "predicted_n": 1437,
+    "predicted_ms": 166573.431,
+    "predicted_per_token_ms": 115.99821100278552,
+    "predicted_per_second": 8.620822608858912
+  },
+  "bitis_utc": "2026-12-04T23:51:45.705796+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "baslama_utc": "2026-12-04T23:42:25.444387+00:00",
+  "onceki_deneme": "360 saniyelik istemci zaman aşımı, görünür yanıt alınamadı.",
+  "model": "inkling-unbound",
+  "finish_reason": "length",
+  "usage": {
+    "completion_tokens": 3200,
+    "prompt_tokens": 463,
+    "total_tokens": 3663,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "bitis_utc": "2026-12-04T23:48:54.591654+00:00"
+}

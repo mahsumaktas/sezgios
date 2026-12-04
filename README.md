@@ -1,8 +1,12 @@
-# Otonom işletim sistemi
+# SezgiOS
+
+SezgiOS projenin çalışma adıdır.
 
 Uzun vadeli sorumuz şu. Bir cihaz, üzerindeki iş değiştiğinde işlemci ve belleği nasıl paylaştıracağını kendisi seçerse kullanıcı daha az bekler mi?
 
 İlk sürümün işi her deneyi gözle görülebilir kılmak. [Proje günlüğü](GUNLUK.md) tarih sırasıyla ne yaptığımızı ve kanıtlarını gösterir. [İlk tasarım kararı](kararlar/0001-kayit-temeli.md) neden buradan başladığımızı açıklar.
+
+Yeni geliştirmelerde ilk kod taslağını yerel model yazar. Codex kabul ölçütünü önceden belirler, taslağı okur, bağımsız testleri çalıştırır ve kabul edilen değişikliği kaydeder. [İş bölümünün gerekçesi](kararlar/0002-yerel-model.md)
 
 ## İlk örnek
 

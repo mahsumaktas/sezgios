@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-04T23:36:05.810184+00:00",
+  "model": "inkling-unbound",
+  "sunucu": "yerel llama.cpp",
+  "meta": {
+    "vocab_type": 2,
+    "n_vocab": 200058,
+    "n_ctx": 8192,
+    "n_ctx_train": 1048576,
+    "n_embd": 2304,
+    "n_params": 26070385152,
+    "size": 17770539648,
+    "ftype": "Q4_K - Medium"
+  }
+}
