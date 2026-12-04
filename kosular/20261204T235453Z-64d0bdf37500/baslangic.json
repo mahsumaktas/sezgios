@@ -1,0 +1,24 @@
+{
+  "sema": 1,
+  "kimlik": "20261204T235453Z-64d0bdf37500",
+  "onceki": "20261204T235448Z-975e0dbe3a3e",
+  "neden": "Kabul edilen yerel model kodunun kararlarını arşiv kopyasından yeniden üret.",
+  "baslangic_utc": "2026-12-04T23:54:53.276745+00:00",
+  "kaynak": "kosular/20261204T235448Z-975e0dbe3a3e/deney.py",
+  "girdi": "kosular/20261204T235448Z-975e0dbe3a3e/girdi.json",
+  "sistem": "Darwin",
+  "surum": "27.2.0",
+  "mimari": "arm64",
+  "python": "3.15.2",
+  "yorumlayici": "CPython",
+  "komut": [
+    "python3.15",
+    "-I",
+    "-B",
+    "-u",
+    "calisma/deney.py",
+    "calisma/girdi.json"
+  ],
+  "git_commit": "285f0b4fc9284664b5038c5a10c1ec60630c8112",
+  "kaynak_degisik": false
+}

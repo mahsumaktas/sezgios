@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-04T23:54:48.732358+00:00", "gecen_ns": 31458, "olay": "kayit_acildi", "neden": "İki kuyruk ayrılan payı doldurunca iki kural da aynı kararları ve beklemeleri üretiyor mu?"}
+{"sira": 2, "utc": "2026-12-04T23:54:48.771380+00:00", "gecen_ns": 39059625, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "22478a28b888167aa983853d595114996624d1aec1beb12a71f5c63c24ac8871", "girdi.json": "04c2eb648498cce8742e88a53db03a0b09f8b8c5f44410d31b04fb449706ac45", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-04T23:54:48.771541+00:00", "gecen_ns": 39213667, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-04T23:54:48.808812+00:00", "gecen_ns": 76493500, "olay": "deney_bitti", "cikis_kodu": 0}

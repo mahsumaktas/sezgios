@@ -1,0 +1,12 @@
+{"politika": "sabit", "dilim": 1, "ayrilan": "A", "calisan": "A", "is": "A1", "bekleme": 0, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "sabit", "dilim": 2, "ayrilan": "A", "calisan": "A", "is": "A2", "bekleme": 1, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "sabit", "dilim": 3, "ayrilan": "B", "calisan": "B", "is": "B1", "bekleme": 2, "neden": "Dilim B kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "sabit", "dilim": 4, "ayrilan": "A", "calisan": "A", "is": "A3", "bekleme": 3, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "sabit", "dilim": 5, "ayrilan": "A", "calisan": "A", "is": "A4", "bekleme": 4, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "sabit", "dilim": 6, "ayrilan": "B", "calisan": "B", "is": "B2", "bekleme": 5, "neden": "Dilim B kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "odunc", "dilim": 1, "ayrilan": "A", "calisan": "A", "is": "A1", "bekleme": 0, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "odunc", "dilim": 2, "ayrilan": "A", "calisan": "A", "is": "A2", "bekleme": 1, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "odunc", "dilim": 3, "ayrilan": "B", "calisan": "B", "is": "B1", "bekleme": 2, "neden": "Dilim B kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "odunc", "dilim": 4, "ayrilan": "A", "calisan": "A", "is": "A3", "bekleme": 3, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "odunc", "dilim": 5, "ayrilan": "A", "calisan": "A", "is": "A4", "bekleme": 4, "neden": "Dilim A kuyruğuna ayrıldı. İlk iş işlendi."}
+{"politika": "odunc", "dilim": 6, "ayrilan": "B", "calisan": "B", "is": "B2", "bekleme": 5, "neden": "Dilim B kuyruğuna ayrıldı. İlk iş işlendi."}

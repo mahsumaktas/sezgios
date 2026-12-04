@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-04T23:54:48.731882+00:00", "gecen_ns": 21625, "olay": "kayit_acildi", "neden": "Sekizinci dilimde bekleyen B3 için iki kuralı aynı sekiz işte karşılaştır."}
+{"sira": 2, "utc": "2026-12-04T23:54:48.771449+00:00", "gecen_ns": 39592584, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "22478a28b888167aa983853d595114996624d1aec1beb12a71f5c63c24ac8871", "girdi.json": "e6cb731a9745a8d86d9acaa3c3565d3183a2bc3e3674cdbd2d039e1e84bcc1ce", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-04T23:54:48.771597+00:00", "gecen_ns": 39736792, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-04T23:54:48.808737+00:00", "gecen_ns": 76891500, "olay": "deney_bitti", "cikis_kodu": 0}

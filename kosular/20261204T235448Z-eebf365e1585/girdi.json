@@ -1,0 +1,4 @@
+{
+  "kuyruklar": {"A": ["A1", "A2", "A3", "A4"], "B": ["B1", "B2"]},
+  "beklenen": {"dilim": 6, "bos_dilim": 0, "tamamlanan": ["A1", "A2", "B1", "A3", "A4", "B2"]}
+}
