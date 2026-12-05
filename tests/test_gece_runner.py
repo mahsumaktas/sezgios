@@ -96,6 +96,33 @@ class NightQueueTests(unittest.TestCase):
         self.assertEqual(self.run_queue(), 0)
         self.assertEqual(self.events.count(("test", "third", None)), 1)
 
+    def test_later_round_retries_a_stalled_task_without_restart(self):
+        calls = {"n": 0}
+        gate = self.gate
+
+        def flaky(task, work, logs):
+            if task["id"] == "first":
+                calls["n"] += 1
+                if calls["n"] <= gece.MAX_ATTEMPTS:
+                    self.events.append(("test", task["id"], None))
+                    return False, "first round fails"
+            return gate(task, work, logs)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = gece.drive(self.root, self.folder, model=self.model, check=flaky, rounds=2)
+        self.assertEqual(code, 0)
+        self.assertEqual(self.state()["status"], "complete")
+        self.assertEqual(self.state()["tasks"]["second"]["stage"], "accepted")
+        events = (self.folder / "olaylar.jsonl").read_text()
+        self.assertIn('"event": "yeni-tur", "detail": "2/2 first"', events)
+
+    def test_rounds_are_bounded(self):
+        self.bad.add("first")
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = gece.drive(self.root, self.folder, model=self.model, check=self.gate, rounds=2)
+        self.assertEqual(code, 2)
+        self.assertEqual(self.events.count(("test", "first", None)), 2 * gece.MAX_ATTEMPTS)
+
     def test_paused_worktree_finishes_before_older_blocked_task_retries(self):
         self.bad.add("first")
         self.interrupt = ("inceleyen", "verified")

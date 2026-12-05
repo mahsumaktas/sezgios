@@ -80,9 +80,7 @@ class GeceModelTest(unittest.TestCase):
         system = json.loads(next(self.logs.glob("gelistirici-*/request.json")).read_text())["messages"][0]["content"]
         self.assertIn('Authorized paths: ["boot/pure.rs"]', system)
         self.assertIn("#[no_mangle]", system)
-        self.assertIn("Never derive hash, checksum", system)
-        self.assertIn("[b' '; 64]", system)
-        self.assertIn("assert only the stated initial value for empty input", system)
+        self.assertIn("Write no tests", system)
         self.assertIn("# Working in this project", system)
         self.assertNotIn("# Projede çalışma", system)
 
@@ -94,6 +92,7 @@ class GeceModelTest(unittest.TestCase):
         self.assertIn("frozen, trusted and not part of the candidate", system)
         self.assertIn("judge the current candidate", system)
         self.assertIn("Do not recompute hash, checksum", system)
+        self.assertIn("never reject for missing tests", system)
 
     def test_resumed_developer_records_identical_file_without_rewriting(self):
         path = self.work / "boot/pure.rs"

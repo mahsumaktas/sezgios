@@ -23,6 +23,9 @@ from tools import gece_urun
 from tools.local_backend import check_private_lock
 
 MAX_ATTEMPTS = 3
+# An unattended run gives every stalled task this many rounds of MAX_ATTEMPTS before it stops.
+# On 5 Dec 2026 the queue stopped after one round and waited for a manual restart.
+ROUNDS = 3
 STATE = "durum.json"
 
 
@@ -317,7 +320,8 @@ def build_release(folder, state):
     return ok
 
 
-def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, guest=guest_check, alpha=False):
+def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, guest=guest_check, alpha=False,
+          rounds=1):
     plan, fingerprint, owners, inputs = load_plan(root, alpha)
     tasks = plan["tasks"][:2] if pilot else plan["tasks"]
     if (folder / STATE).is_file():
@@ -332,6 +336,7 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, 
             raise ValueError("Queue inputs must match the committed baseline: " + key)
     failures = {}
     count = 0
+    round_no = 1
     state["status"] = "running"
     save(folder, state)
     report(folder, state, tasks)
@@ -341,6 +346,13 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, 
             ready = [t for t in tasks if t["id"] not in done and failures.get(t["id"], 0) < MAX_ATTEMPTS
                      and all(owners[p] in done for p in t["context"])]
             if not ready:
+                stalled = sorted(name for name, n in failures.items() if n >= MAX_ATTEMPTS)
+                if stalled and round_no < rounds:
+                    # Each new attempt carries the latest gate feedback, so a later round can differ.
+                    round_no += 1
+                    failures.clear()
+                    emit(folder, "-", "yeni-tur", f"{round_no}/{rounds} " + ", ".join(stalled))
+                    continue
                 state["status"] = "complete" if len(done) == len(tasks) else "blocked"
                 break
             # Resume the unfinished worktree before retrying older blocked tasks.
@@ -460,7 +472,8 @@ def main():
             signal.signal(signal.SIGALRM, signal.default_int_handler)
             signal.setitimer(signal.ITIMER_REAL, args.dakika * 60)
         try:
-            return drive(ROOT, folder, args.adet, args.prova, alpha=not (args.prova or args.onceki))
+            return drive(ROOT, folder, args.adet, args.prova, alpha=not (args.prova or args.onceki),
+                         rounds=ROUNDS)
         finally:
             if args.dakika is not None:
                 signal.setitimer(signal.ITIMER_REAL, 0)

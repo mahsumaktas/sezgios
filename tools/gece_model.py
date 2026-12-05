@@ -29,17 +29,14 @@ CONTRACT = {
                  '"rationale":"..."} with concrete observations. Reject mismatches or insufficient evidence.',
 }
 # Recorded failures on 5 Dec 2026: drafts added #[no_mangle] (an unsafe attribute under the
-# probe's -F unsafe-code), returned the frozen probe path, and spent the answer budget
-# deriving FNV-1a test constants by hand. The verifier blamed the probe for the first.
+# probe's -F unsafe-code) and returned the frozen probe path. After two rounds of test rules,
+# every remaining failure was in the draft's own tests: hand-derived FNV-1a vectors, a test name
+# starting with a digit, miscounted literals and &[u8; N] type mismatches, while the functions
+# passed the frozen probe (kararlar/0008). The frozen probe is the test; drafts carry none.
 DRAFT_RULES = ("Each file becomes a module of an acceptance crate that already sets no_std and forbids "
                "unsafe code. Write no crate-level #![...] attributes, #[no_mangle], #[export_name], "
-               "#[link_section], extern blocks or unsafe. Unit tests may assert only values stated in the "
-               "task or design, or properties such as bounds, determinism and round trips. Never derive "
-               "hash, checksum or other multi-step arithmetic constants by hand; keep comments short. "
-               "Build long inputs with repeat expressions such as [b' '; 64] or loops over ranges, never "
-               "by typing and counting long literals. Test function names start with a letter. For a hash "
-               "or checksum, assert only the stated initial value for empty input, determinism, and that "
-               "changing one byte changes the result.")
+               "#[link_section], extern blocks or unsafe. Write no tests: no #[cfg(test)] module and no "
+               "#[test] functions. The frozen acceptance probe tests the module. Keep comments short.")
 FROZEN = ("The acceptance probe under gece/kabul/ and the verifier are frozen, trusted and not part of "
           "the candidate. Attribute compile and test failures to the candidate files. Feedback may "
           "describe an earlier draft: judge the current candidate.")
@@ -231,8 +228,8 @@ def ask(role, task, work, handoff, logdir, timeout=420):
     if role == "inceleyen":
         # The blocked checksum review on 5 Dec 2026 ran out of its 750-token answer recomputing FNV-1a.
         instruction += (" Do not recompute hash, checksum or multi-step arithmetic by hand: the frozen gate "
-                        "checks values. Keep the rationale under 120 words. Reject drafts that break these "
-                        "rules: " + DRAFT_RULES)
+                        "checks values. Drafts carry no unit tests by design; never reject for missing tests. "
+                        "Keep the rationale under 120 words. Reject drafts that break these rules: " + DRAFT_RULES)
     system = ("You are the " + role + " in SezgiOS. Use the supplied task, sources and gate observations. "
               "No tools. Never claim to have run commands. Return one JSON object. "
               "Give only the final visible answer. " + instruction + "\n" + rules)
