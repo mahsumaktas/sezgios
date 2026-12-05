@@ -1,0 +1,19 @@
+{
+  "model": "inkling-unbound",
+  "sunucu": "yerel llama.cpp",
+  "utc": "2026-12-05T00:03:51.600533+00:00",
+  "istek": {
+    "prompt": "<|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>Write ONLY a small Python 3.9 function named choose_queue(policy, reserved, queues). No imports. It returns a pair (queue name or None, exact Turkish reason string). Two queues A and B, at least one has work. Do not pop, write, log, or change inputs. If queues[reserved] has work return reserved and f\"Dilim {reserved} kuyruğuna ayrıldı. İlk iş işlendi.\". Otherwise other is the opposite of reserved. If policy == \"odunc\" and queues[other] has work return other and f\"{reserved} boş olduğu için dilimi {other} kullandı.\". Otherwise return None and f\"{reserved} boş. Sabit pay yüzünden {other} kuyruğundaki iş bekliyor.\". Preserve case, accents and punctuation. This extracts scheduling policy from the I/O layer of SezgiOS. No code fences in the body.<|end_message|><|message_model|><|content_text|>```python\n",
+    "n_predict": 450,
+    "seed": 17,
+    "temperature": 0,
+    "stop": [
+      "```",
+      "<|end_message|>",
+      "<|content_model_end_sampling|>"
+    ]
+  },
+  "yanit": "def choose_queue(policy, reserved, queues):\n    if queues[reserved]:\n        return reserved, f\"Dilim {reserved} kuyruğuna ayrıldı. İlk iş işlendi.\"\n    other = \"B\" if reserved == \"A\" else \"A\"\n    if policy == \"odunc\" and queues[other]:\n        return other, f\"{reserved} boş olduğu için dilimi {other} kullandı.\"\n    return None, f\"{reserved} boş. Sabit pay yüzünden {other} kuyruğundaki iş bekliyor.\"\n",
+  "bitis": "word",
+  "token": 141
+}

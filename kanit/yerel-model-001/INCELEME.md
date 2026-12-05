@@ -1,5 +1,7 @@
 # Yerel model denemesi 001
 
+[English](INCELEME.en.md)
+
 **Görev.** Sabit işlemci payı ile boş kalan dilimi öteki kuyruğa veren kuralı aynı başlangıç durumunda karşılaştır. Deneyi yerel Inkling yazdı. Codex önce kabul örneklerini belirledi, ardından kodu ve çalıştırma sonuçlarını inceledi.
 
 **Üretim.** İlk isteğin 360 saniyelik bekleme süresi doldu. İkinci istek 3.200 çıktı tokenı sınırına ulaştı ve yalnızca bir kod parçası döndürdü. Yerel sunucunun metin tamamlama arayüzüyle aynı görevden ilk tam taslak alındı. Her isteğin metni ve dönen görünür yanıtlar bu klasördedir. [Model kimliği](model.json) · [İkinci istek sonucu](uretim.json) · [İlk tam taslak](yanit-3.txt)

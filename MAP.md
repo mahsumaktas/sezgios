@@ -1,0 +1,25 @@
+# SezgiOS kod haritası
+
+[English](MAP.en.md)
+
+| Aradığım konu | İlk açılacak yer | Kontrol |
+|---|---|---|
+| CPU, zamanlama, kuyruk, boş dilimi ödünç verme | [cpu_odunc.py](deneyler/cpu_odunc.py) · `choose_queue` kararı verir, `simulate` uygular | [CPU testleri](tests/test_cpu_odunc.py) |
+| Sabit A,A,B referansı | [sabit_cpu.py](deneyler/sabit_cpu.py) | [Örnek girdi](girdiler/ornek.json) · [Dengeli girdi](girdiler/dengeli.json) |
+| Deney çalıştırma, günlük, tekrar ve dosya bütünlüğü | [kayit.py](kayit.py) · `ana` komutu seçer, `calistir` kaydeder, `dogrula` doğrular | [Kayıt testleri](tests/test_kayit.py) |
+| Bir ölçümün sonucu ve ham kanıtı | [Proje günlüğü](GUNLUK.md) | İlgili satırdaki koşu kimliğini aç |
+| Mimari ve geliştirme kararları | [Kayıt biçimi](kararlar/0001-kayit-temeli.md) · [Yerel modelin görevi](kararlar/0002-yerel-model.md) · [Modül ve dil sınırları](kararlar/0003-moduller-ve-diller.md) | [Katkı kuralları](AGENTS.md) |
+| Belge çiftleri ve gezinme | [Okuma kılavuzu](README.md) | [Belge testleri](tests/test_docs.py) |
+
+Bugünün çalıştırılabilir modülleri Python’dadır. Çekirdek için seçilen dil Rust. İlk çekirdek modülü geldiğinde giriş noktası ve testi bu tabloya eklenir.
+
+## Arama
+
+Depo kökünde `rg` varsayılan olarak arşiv kopyalarını ve ham model çıktılarını atlar. İnceleme notları aranabilir. Önce yolları veya sembolleri bul, ardından ilgili işlevi oku.
+
+```sh
+rg --files -t py
+rg -n '^def (choose_queue|simulate)\(' deneyler/
+rg -l 'boş dilim' -g '*.md' -g '!*.en.md'
+rg -n --no-ignore 'B3' kosular/20261204T235448Z-975e0dbe3a3e/ciktilar/kararlar.jsonl
+```

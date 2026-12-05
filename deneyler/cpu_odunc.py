@@ -4,6 +4,16 @@ from collections import deque
 from pathlib import Path
 
 
+def choose_queue(policy, reserved, queues):
+    """Select one slot without consuming a job. At least one queue must have work."""
+    if queues[reserved]:
+        return reserved, f"Dilim {reserved} kuyruğuna ayrıldı. İlk iş işlendi."
+    other = "B" if reserved == "A" else "A"
+    if policy == "odunc" and queues[other]:
+        return other, f"{reserved} boş olduğu için dilimi {other} kullandı."
+    return None, f"{reserved} boş. Sabit pay yüzünden {other} kuyruğundaki iş bekliyor."
+
+
 def simulate(policy, kuyruklar, log):
     queues = {q: deque(kuyruklar[q]) for q in ("A", "B")}
     reserve = ("A", "A", "B")
@@ -14,26 +24,15 @@ def simulate(policy, kuyruklar, log):
     while queues["A"] or queues["B"]:
         slot += 1
         reserved = reserve[(slot - 1) % 3]
-        calisan = None
-        is_name = None
-        if queues[reserved]:
-            calisan = reserved
-            is_name = queues[reserved].popleft()
-            neden = f"Dilim {reserved} kuyruğuna ayrıldı. İlk iş işlendi."
-        else:
-            other = "B" if reserved == "A" else "A"
-            if policy == "odunc" and queues[other]:
-                calisan = other
-                is_name = queues[other].popleft()
-                neden = f"{reserved} boş olduğu için dilimi {other} kullandı."
-            else:
-                bos_dilim += 1
-                neden = f"{reserved} boş. Sabit pay yüzünden {other} kuyruğundaki iş bekliyor."
+        calisan, neden = choose_queue(policy, reserved, queues)
         if calisan:
+            is_name = queues[calisan].popleft()
             bekleme = slot - 1
             toplam_bekleme += bekleme
             tamamlanan.append(is_name)
         else:
+            bos_dilim += 1
+            is_name = None
             bekleme = None
         record = {
             "politika": policy,

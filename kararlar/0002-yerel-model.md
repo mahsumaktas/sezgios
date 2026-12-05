@@ -1,5 +1,7 @@
 # 0002 · Yerel model ilk taslağı yazar
 
+[English](0002-yerel-model.en.md)
+
 **Tarih** 5 Aralık 2026 · **Durum** Denemede
 
 Her yeni geliştirmeyi küçük bir işe bölüyoruz. Yerel model ilgili girdiyi, çıktı biçimini ve işin sınırlarını alıyor. Codex doğruluk ölçütlerini belirliyor, üretilen kodu satır satır inceliyor ve ayrı hazırladığı örneklerle sınıyor. Model adı, istek, üretilen metin ve inceleme sonucu depoda kalıyor.

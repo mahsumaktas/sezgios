@@ -1,6 +1,10 @@
 # SezgiOS
 
+[English](README.en.md) · [Kod haritası ve arama](MAP.md)
+
 SezgiOS projenin çalışma adıdır.
+
+Bugün depoda çalışan kayıt aracı, deneyler ve testler Python ile yazıldı. Çekirdek için Rust seçildi. İlk Rust çekirdek modülü henüz yazılmadı. [Modül ve dil kararı](kararlar/0003-moduller-ve-diller.md)
 
 Uzun vadeli sorumuz şu. Bir cihaz, üzerindeki iş değiştiğinde işlemci ve belleği nasıl paylaştıracağını kendisi seçerse kullanıcı daha az bekler mi?
 

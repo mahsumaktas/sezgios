@@ -5,12 +5,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from deneyler.cpu_odunc import choose_queue
+
 
 KOK = Path(__file__).resolve().parents[1]
 SIRA = ("A", "A", "B")
 
 
 class OduncTesti(unittest.TestCase):
+    def test_politika_dosyasiz_karar_verir_kuyruga_dokunmaz(self):
+        queues = {"A": (), "B": ("B1", "B2")}
+        self.assertIsNone(choose_queue("sabit", "A", queues)[0])
+        self.assertEqual(choose_queue("odunc", "A", queues)[0], "B")
+        self.assertEqual(choose_queue("sabit", "B", queues)[0], "B")
+        self.assertEqual(queues, {"A": (), "B": ("B1", "B2")})
+
     def setUp(self):
         alan = tempfile.TemporaryDirectory()
         self.addCleanup(alan.cleanup)

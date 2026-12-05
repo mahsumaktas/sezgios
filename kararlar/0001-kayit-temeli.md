@@ -1,5 +1,7 @@
 # 0001 · Önce bir deneyi baştan sona görünür kıl
 
+[English](0001-kayit-temeli.en.md)
+
 **Tarih** 5 Aralık 2026 · **Durum** Kabul edildi
 
 **Soru.** İleride başka bir geliştirici veya ajan, bir iddiayı bizim açıklamamıza ihtiyaç duymadan nasıl kontrol edebilir?
