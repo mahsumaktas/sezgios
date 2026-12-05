@@ -97,6 +97,14 @@ class OfflineLookupTests(unittest.TestCase):
         (folder / "pl011.txt").symlink_to(outside)
         self.assertIn("regular hardware text", run_cli(self.tools, "donanim/pl011").stderr)
 
+    def test_last_line_without_newline_is_not_a_truncated_toc_hit(self):
+        # The contents line matches first. The body line has no trailing newline, and its
+        # final '!' is what stops it looking like a dotted page number.
+        self.hardware_text("timer", "Timer control . . . . . 8\nUse Timer control . . 3!")
+        match = run_cli(self.tools, "donanim/timer", "--find", "Timer control")
+        self.assertEqual(match.returncode, 0, match.stderr)
+        self.assertIn("3!", match.stdout)
+
     def test_dts_options_match_boot_script(self):
         boot = (TOOLS.parent / "tools/boot.py").read_text(encoding="utf-8")
         sys.path.insert(0, str(TOOLS))

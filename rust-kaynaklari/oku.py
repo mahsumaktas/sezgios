@@ -89,7 +89,11 @@ def hardware(parser, topic, find):
     pattern = re.compile(r"\s+".join(re.escape(word) for word in words), re.IGNORECASE)
     hit = None
     for match in pattern.finditer(raw):
-        line = raw[raw.rfind("\n", 0, match.start()) + 1:raw.find("\n", match.end())]
+        # A missing newline means the match is on the last line, not "drop the last byte".
+        end = raw.find("\n", match.end())
+        if end < 0:
+            end = len(raw)
+        line = raw[raw.rfind("\n", 0, match.start()) + 1:end]
         if hit is None:
             hit = match
         if not LEADERS.search(line):  # skip table-of-contents lines
