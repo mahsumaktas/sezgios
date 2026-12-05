@@ -13,7 +13,7 @@ The repository existed only on this Mac and in a private backup. It had no licen
 - By the owner's choice the code is licensed under MIT or Apache-2.0, at the user's option. This is the common dual license of the Rust ecosystem. The copyright line reads "The SezgiOS authors". [MIT](../LICENSE-MIT) · [Apache-2.0](../LICENSE-APACHE)
 - The GitHub landing page is English: `README.md` is English and `README.tr.md` is Turkish. Every other note keeps the `name.md` and `name.en.md` rule. [Documentation test](../tests/test_docs.py)
 - The first paragraph of the landing page states the limits: MMU off, one address space, no process isolation yet, not run on real hardware.
-- On every change GitHub Actions runs the pinned Rust tests, the kernel build, the QEMU serial boot and the Python tests on Linux. The queue's `sandbox-exec` gate stays a local Mac check; those tests skip themselves on Linux. [Workflow](../.github/workflows/ci.yml)
+- On every change GitHub Actions runs, on Ubuntu 26.04 with QEMU 10.2, the Rust tests on the pinned Rust 1.100.0, the kernel build, the QEMU serial boot and the Python tests on Linux. The queue's `sandbox-exec` gate stays a local Mac check; those tests skip themselves on Linux. [Workflow](../.github/workflows/ci.yml)
 - Before publication, private infrastructure details were removed from the physical device cells of the roadmap. As a result the last five commits have different ids from the private archive. Older commits and the queue's recorded base are unchanged.
 
 ## Grok review

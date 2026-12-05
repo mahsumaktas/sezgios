@@ -13,7 +13,7 @@ Depo yalnız bu Mac'te ve özel bir yedekte duruyordu. Lisans yoktu, GitHub ana 
 - Proje sahibinin seçimiyle kod MIT ya da Apache-2.0 lisansıyla, kullananın seçimine göre dağıtılır. Rust ekosisteminin yaygın ikili lisansıdır. Telif satırı "The SezgiOS authors" yazar. [MIT](../LICENSE-MIT) · [Apache-2.0](../LICENSE-APACHE)
 - GitHub ana sayfası İngilizcedir: `README.md` İngilizce, `README.tr.md` Türkçe. Diğer bütün notlar `ad.md` ve `ad.en.md` kuralına uyar. [Belge testi](../tests/test_docs.py)
 - Ana sayfanın ilk paragrafı sınırı açıkça yazar: MMU kapalı, tek adres alanı, süreç yalıtımı yapılmadı, gerçek donanımda çalıştırılmadı.
-- GitHub Actions her değişiklikte Linux'ta pinlenmiş Rust testlerini, çekirdek derlemesini, QEMU seri açılışını ve Python testlerini çalıştırır. Kuyruğun `sandbox-exec` kapısı Mac'te yerel kalır; o testler Linux'ta kendi koşullarıyla atlanır. [İş akışı](../.github/workflows/ci.yml)
+- GitHub Actions her değişiklikte Ubuntu 26.04'te (QEMU 10.2) pinlenmiş Rust 1.100.0 ile Rust testlerini, çekirdek derlemesini, QEMU seri açılışını ve Python testlerini çalıştırır. Kuyruğun `sandbox-exec` kapısı Mac'te yerel kalır; o testler Linux'ta kendi koşullarıyla atlanır. [İş akışı](../.github/workflows/ci.yml)
 - Yayından önce yol haritasındaki fiziksel cihaz hücrelerinden özel altyapı bilgisi çıkarıldı. Bu yüzden son beş commit'in kimliği özel arşivdekinden farklıdır. Daha eski commit'ler ve kuyruğun kayıtlı tabanı değişmedi.
 
 ## Grok incelemesi

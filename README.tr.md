@@ -65,7 +65,7 @@ Ana makine testleri Python 3.9 veya daha yenisini ve yalnızca standart kütüph
 
 `sh tools/boot-env.sh` bu derleyiciyi `$XDG_CACHE_HOME/sezgios` altına kurar; bu değişken yoksa `~/.cache/sezgios` kullanılır. `PATH` üzerindeki varsayılan `rustc` değişmez. Kurulum, Apple Silicon ve Intel macOS ile aarch64 ve x86_64 Linux üzerinde çalışır. Başka bir ana makinede `SEZGI_RUSTC` değişkenini bu hedefe sahip bir Rust 1.100.0 derleyicisine ayarla.
 
-`qemu-system-aarch64` komutu `PATH` üzerinde olacak şekilde QEMU kur. macOS için `brew install qemu`. Debian veya Ubuntu için `sudo apt install qemu-system-arm` (bu paket ARM64 öykünücüsünü getirir). Depo kökünde:
+`qemu-system-aarch64` komutu `PATH` üzerinde olacak şekilde QEMU 10.0 ya da üstünü kur; açılış aracı `virt-10.0` makinesini ister. macOS için `brew install qemu`. Ubuntu 26.04 ya da üstü için `sudo apt install qemu-system-arm` (bu paket ARM64 öykünücüsünü getirir). Daha eski Debian ve Ubuntu sürümleri daha eski QEMU getirir. Depo kökünde:
 
 ```sh
 sh tools/boot-env.sh

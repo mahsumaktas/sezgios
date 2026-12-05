@@ -65,7 +65,7 @@ Host checks need Python 3.9 or newer, with only the standard library. Git is opt
 
 `sh tools/boot-env.sh` installs that compiler under `$XDG_CACHE_HOME/sezgios` (otherwise `~/.cache/sezgios`). It does not change the default `rustc` on `PATH`. The installer supports macOS on Apple Silicon and Intel, and Linux on aarch64 and x86_64. On another host, set `SEZGI_RUSTC` to a Rust 1.100.0 that already has this target.
 
-Install QEMU so that `qemu-system-aarch64` is on `PATH`. On macOS, `brew install qemu`. On Debian or Ubuntu, `sudo apt install qemu-system-arm` (that package provides the ARM64 emulator). From the repository root:
+Install QEMU 10.0 or newer so that `qemu-system-aarch64` is on `PATH`; the boot runner asks for the `virt-10.0` machine. On macOS, `brew install qemu`. On Ubuntu 26.04 or newer, `sudo apt install qemu-system-arm` (that package provides the ARM64 emulator). Older Debian and Ubuntu releases ship an older QEMU. From the repository root:
 
 ```sh
 sh tools/boot-env.sh
