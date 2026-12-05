@@ -4,13 +4,19 @@
 
 SezgiOS projenin çalışma adıdır.
 
-SezgiOS'un hedef cihazda çalışacak sistem bileşenlerini Rust ile geliştiriyoruz. İlk bileşen, CPU dilimini hangi kuyruğa vereceğini seçen bağımlılıksız bir `no_std` kütüphanesi. Bugün geliştirme bilgisayarında sınanıyor. Python kayıt aracı ve referans deney, sonuçları bağımsız karşılaştırmamızı sağlıyor. [Rust kaynak kodu](crates/scheduler/src/lib.rs) · [Modül ve dil kararı](kararlar/0003-moduller-ve-diller.md)
+Sanal ARM64 kartta kendi Rust imajıyla açılan bir SezgiOS konsolu var. Komutlar gerçek seri port sürücüsünden geçer. İş kuyrukları zamanlama kuralını denemek için kullanılan sayaçlardır. [Küçük adımlarla yol haritası](YOL.md)
 
 Uzun vadeli sorumuz şu. Bir cihaz, üzerindeki iş değiştiğinde işlemci ve belleği nasıl paylaştıracağını kendisi seçerse kullanıcı daha az bekler mi?
 
 İlk sürümün işi her deneyi gözle görülebilir kılmak. [Proje günlüğü](GUNLUK.md) tarih sırasıyla ne yaptığımızı ve kanıtlarını gösterir. [İlk tasarım kararı](kararlar/0001-kayit-temeli.md) neden buradan başladığımızı açıklar.
 
 Yeni geliştirmelerde ilk kod taslağını yerel model yazar. Codex kabul ölçütünü önceden belirler, taslağı okur, bağımsız testleri çalıştırır ve kabul edilen değişikliği kaydeder. [İş bölümünün gerekçesi](kararlar/0002-yerel-model.md)
+
+## MacBook'ta SezgiOS'u aç
+
+Bu Mac'te [SezgiOS.command](SezgiOS.command) dosyasını Finder'da çift tıkla. Terminal penceresinde `sezgi>` görünür. `help` yazıp Enter'a bas. Bir örnek için sırayla `b`, `next`, `lend`, `next` ve `status` gir. İlk seçimde B bekler, ikinci seçimde B çalışır. Çıkmak için Ctrl+A'ya bas, bırak, ardından küçük `x` tuşuna bas.
+
+Yeni bir Mac'te önce QEMU'yu (`brew install qemu`) ve kurulu olmayan çapraz derleyiciyi (`sh tools/boot-env.sh`) hazırla. Kaynak dizininde `sh tools/build-boot.sh` imajı üretir. `python3 tools/boot.py run` konsolu, `python3 tools/boot.py test` ise kanıt üreten seri testini başlatır. [Açılış ve seri testi](kanit/arm64-ilk-001/seri-001/report.json)
 
 ## İlk örnek
 

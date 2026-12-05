@@ -4,6 +4,7 @@
 
 | Topic | Start here | Check |
 |---|---|---|
+| ARM64 boot, input and console | [Entry](boot/start.S) · [Rust main loop](boot/main.rs) · [Lines and commands](boot/console.rs) · [PL011](boot/uart.rs) | [Build](tools/build-boot.sh) · [VM test](tools/boot.py) · [Expectations and observations](kanit/arm64-ilk-001/seri-001/report.json) |
 | Rust manuals, version differences and offline lookup | [Rust guide](rust-kaynaklari/README.en.md) | [Document reader](rust-kaynaklari/oku.py) · [Installer](rust-kaynaklari/hazirla.py) · [Reader test](tests/test_rust_lookup.py) |
 | Rust system component, CPU slot selection | [Rust scheduling policy](crates/scheduler/src/lib.rs) · `decide` | [Rust tests](crates/scheduler/tests/policy.rs) · [Python parity test](tests/test_rust_policy.py) |
 | Rust and Python performance, decision and logging costs | [Benchmark driver](kanit/rust-python-zaman-001/bench.py) | [Timing results](GUNLUK.en.md) |

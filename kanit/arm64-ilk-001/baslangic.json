@@ -1,0 +1,62 @@
+{
+  "date_utc": "2026-12-05T01:10:00.131041+00:00",
+  "step": 1,
+  "scope": "host-side scheduler",
+  "checks": [
+    {
+      "cmd": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expect": "base revision",
+      "code": 0,
+      "stdout": "f4a350112d99c25128b85de298b6a811e176ce45\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "rustc",
+        "-Vv"
+      ],
+      "expect": "record host compiler",
+      "code": 0,
+      "stdout": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.6\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "sezgi-scheduler"
+      ],
+      "expect": "policy integration tests pass before boot work",
+      "code": 0,
+      "stdout": "\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 2 tests\ntest both_empty_is_idle_even_at_the_largest_index ... ok\ntest lending_a_slot_preserves_the_fixed_cycle ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/sezgi-scheduler/35fcae3dbf59ae6e/out/sezgi_scheduler-35fcae3dbf59ae6e)\n     Running tests/policy.rs (target/debug/build/sezgi-scheduler/7566b554a115f413/out/policy-7566b554a115f413)\n   Doc-tests sezgi_scheduler\n"
+    },
+    {
+      "cmd": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "-p",
+        "sezgi-scheduler",
+        "--example",
+        "check_trace",
+        "--",
+        "odunc",
+        "0",
+        "1"
+      ],
+      "expect": "ready B is selected on empty A slot",
+      "code": 0,
+      "stdout": "1\tA\tB\tB1\t0\n",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running `target/debug/examples/check_trace odunc 0 1`\n"
+    }
+  ]
+}

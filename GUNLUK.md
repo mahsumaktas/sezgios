@@ -68,3 +68,9 @@ Aynı yerel Inkling'e aynı ARM64 sorusu önce kaynaksız, sonra elle seçilen b
 ## 5 Aralık 2026 · Dış Rust bilgi paketi
 
 Arşivdeki 2.612 dosyanın bütünlüğünü denetledik. Beş bölümdeki 247 dosyayı yerel kaynaklara ekledik. Dört dosya sabit upstream revizyonlarıyla eşleşti. Kurulu derleyici, paket özetindeki async örneğinde E0277 verdi ve düzeltilmiş imzayı kabul etti. [İnceleme ve kullanım](rust-kaynaklari/paket-2026-12-05.md) · [Ham kayıt](kanit/rust-paket-001/inceleme.json)
+
+## 5 Aralık 2026 · İlk ARM64 açılışı ve etkileşimli konsol
+
+Önce A, A, B politikasını ana makinede sınadık, sonra ELF giriş adresini ve sanal kartın seri portunu doğruladık. Hiç girdi vermeden Rust imajı açılış satırını ve istemi yazdı. Kurulum sırasında Homebrew, QEMU için glib ve zstd sürümlerini de yükseltti. [Başlangıç testi](kanit/arm64-ilk-001/baslangic.json) · [Kart](kanit/arm64-ilk-001/kart.json) · [Araçlar](kanit/arm64-ilk-001/araclar.txt) · [ELF](kanit/arm64-ilk-001/imaj.json) · [İlk açılış](kanit/arm64-ilk-001/ilk-acilis.json)
+
+Sanal kartta komut girişi, satır sınırı, sabit ve ödünç seçimleri ve temiz yeniden açılış doğrulandı. Sessiz imaj açılış denetiminden geçemedi. Yerel modelin satır taşınca girdinin geri kalanını komut olarak yorumlayabilen taslağı düzeltildi. Ana makine terminalinin fazladan satır başı üretmesi gerçek terminal testinde yakalandı. Bu sürümde kuyruk girdileri sayısaldır ve kararlar `next` ile ilerler. [Seri testler](kanit/arm64-ilk-001/seri-001/report.json) · [Konuk model taslağı](kanit/arm64-ilk-001/yerel-model.json) · [Ana makine model taslağı](kanit/arm64-ilk-001/host-model.json) · [Sıralı hedefler](YOL.md)

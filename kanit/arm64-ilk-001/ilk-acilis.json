@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-05T01:11:00.211202+00:00",
+  "cmd": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt-10.0",
+    "-cpu",
+    "cortex-a53",
+    "-accel",
+    "tcg",
+    "-m",
+    "128M",
+    "-smp",
+    "1",
+    "-nodefaults",
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-nic",
+    "none",
+    "-kernel",
+    "target/sezgi-boot/kernel.elf"
+  ],
+  "expected": "boot marker and prompt before any received byte",
+  "inputs": [],
+  "serial": "SEZGI BOOT 1\r\nsezgi> ",
+  "stderr": "qemu-system-aarch64: terminating on signal 15 from pid 58164 (<unknown process>)\n",
+  "seconds_to_shutdown": 0.0567,
+  "passed": true
+}

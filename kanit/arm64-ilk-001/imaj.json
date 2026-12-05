@@ -1,0 +1,26 @@
+{
+  "time_utc": "2026-12-05T01:10:52.107869+00:00",
+  "cmd": [
+    "sh",
+    "tools/build-boot.sh"
+  ],
+  "stderr": "",
+  "stdout": "target/sezgi-boot/kernel.elf\n",
+  "exit_code": 0,
+  "expected": {
+    "format": "ELF64 LE, ET_EXEC, AArch64",
+    "entry": "0x40080000",
+    "entry_in_executable_load": true
+  },
+  "observed": {
+    "elf64": true,
+    "little_endian": true,
+    "type": 2,
+    "machine": 183,
+    "entry": "0x40080000",
+    "bytes": 779376,
+    "entry_in_executable_load": true,
+    "sha256": "57f43d66b8d281190c3f60e86295c92343f22044c5a83098605d2b6a9da416f2"
+  },
+  "pass": true
+}

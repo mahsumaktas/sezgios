@@ -4,13 +4,19 @@
 
 SezgiOS is the project's working name.
 
-We develop SezgiOS target-side system components in Rust. The first one is a dependency-free `no_std` library that chooses which queue receives a CPU slot. It currently runs in host-side tests. The Python recorder and reference experiment give us an independent comparison. [Rust source](crates/scheduler/src/lib.rs) · [Module and language decision](kararlar/0003-moduller-ve-diller.en.md)
+SezgiOS boots its own Rust image on a virtual ARM64 board. Commands use the guest serial driver. The work queues are counters that exercise the scheduling policy. [Step-by-step roadmap](YOL.en.md)
 
 Our long-term question is whether a device can reduce the time its users wait by adjusting how it shares CPU and memory as its workload changes.
 
 This first version makes each experiment inspectable. The project journal records what we did, in order, and links to the evidence. The first design decision explains why we started here. [Project journal](GUNLUK.en.md) · [First design decision](kararlar/0001-kayit-temeli.en.md)
 
 For new development, a local model writes the first code draft. Codex sets acceptance criteria in advance, reads the draft, runs independent tests and records the accepted change. [Division of work](kararlar/0002-yerel-model.en.md)
+
+## Open SezgiOS on the MacBook
+
+On this Mac double-click [SezgiOS.command](SezgiOS.command) in Finder. When Terminal shows `sezgi>`, type `help` and press Enter. For a short demo, enter `b`, `next`, `lend`, `next`, then `status`. B waits in the first selection and runs in the second. To exit, press Ctrl+A, release, then press lowercase `x`.
+
+On a new Mac, install QEMU (`brew install qemu`) and provision the cross-compiler if needed (`sh tools/boot-env.sh`). From the repository root, `sh tools/build-boot.sh` builds the image, `python3 tools/boot.py run` opens the console, and `python3 tools/boot.py test` runs the recorded serial checks. [Boot and serial test](kanit/arm64-ilk-001/seri-001/report.json)
 
 ## First example
 

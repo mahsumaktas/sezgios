@@ -1,0 +1,71 @@
+{
+  "recorded_before_generation_utc": "2026-12-05T01:09:05.588316+00:00",
+  "task": "bounded serial input for the first QEMU ARM64 console",
+  "reviewer_cases_specified_before_generation": [
+    "boot emits marker and prompt",
+    "ping with LF and then CRLF yields exactly two pong responses and no third prompt",
+    "pinX + backspace + g yields ping",
+    "unknown command reports ERR command",
+    "33 printable bytes, a backspace, then CR yields exactly one ERR line; next ping works",
+    "32 bytes submit as ordinary unknown command",
+    "fresh fixed queues: b then next leaves B=1 while reserved=A; enabling lend on next selects B; slot 2 reserves B",
+    "out-of-capacity enqueue preserves existing count"
+  ],
+  "system": "Return minimal readable safe Rust.",
+  "prompt": "Draft the safe Rust 2021 no_std byte-line editor for a tiny serial console. Write only Rust items (no Markdown). Define struct Line with bytes:[u8;32], len:usize, overflow:bool, after_cr:bool. It has new(), feed(&mut self, byte:u8)->Event and value(&self)->&[u8]. Event must include None, Insert(u8), Erase, Submit, TooLong. Caller synchronously reads value() on Submit and calls clear() after either Submit or TooLong; clear resets len/overflow but preserves after_cr for CRLF. Treat CR or LF as one submit; ignore LF immediately after CR. Accept printable ASCII 32..=126, handle both ASCII deletion bytes 8/127 as Erase for a nonempty valid line. On byte 33 discard entire line up to delimiter; no backspace can revive it. Ignore other controls. No allocation, std, external crates, unsafe, unwrap or copy on submit. Keep readable.",
+  "server": "http://127.0.0.1:8088",
+  "parameters": {
+    "temperature": 0,
+    "seed": 17,
+    "n_predict": 830,
+    "cache_prompt": false
+  },
+  "template_kwargs": {
+    "reasoning_effort": "none"
+  },
+  "model": "inkling-unbound",
+  "template_suffix": "<|message_model|><|content_text|>",
+  "response_raw": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub enum Event {\n    None,\n    Insert(u8),\n    Erase,\n    Submit,\n    TooLong,\n}\n\n#[derive(Clone, Copy, Debug)]\npub struct Line {\n    bytes: [u8; 32],\n    len: usize,\n    overflow: bool,\n    after_cr: bool,\n}\n\nimpl Line {\n    pub const fn new() -> Self {\n        Self {\n            bytes: [0u8; 32],\n            len: 0,\n            overflow: false,\n            after_cr: false,\n        }\n    }\n\n    pub fn value(&self) -> &[u8] {\n        &self.bytes[..self.len]\n    }\n\n    pub fn clear(&mut self) {\n        self.len = 0;\n        self.overflow = false;\n    }\n\n    pub fn feed(&mut self, byte: u8) -> Event {\n        if self.after_cr {\n            self.after_cr = false;\n            if byte == b'\\n' {\n                return Event::None;\n            }\n        }\n\n        match byte {\n            b'\\r' => {\n                self.after_cr = true;\n                Event::Submit\n            }\n            b'\\n' => Event::Submit,\n            b'\\x03' => {\n                self.len = 0;\n                self.overflow = false;\n                Event::None\n            }\n            b'\\x08' | 0x7f => {\n                if self.len > 0 && !self.overflow {\n                    self.len -= 1;\n                    Event::Erase\n                } else {\n                    Event::None\n                }\n            }\n            32..=126 => {\n                if self.len < 32 {\n                    self.bytes[self.len] = byte;\n                    self.len += 1;\n                    Event::Insert(byte)\n                } else {\n                    self.overflow = true;\n                    Event::TooLong\n                }\n            }\n            _ => Event::None,\n        }\n    }\n}\n\nimpl Default for Line {\n    fn default() -> Self {\n        Self::new()\n    }\n}",
+  "generated_tokens": 593,
+  "stop_type": "eos",
+  "reviewed_at_utc": "2026-12-05T01:10:40.453115+00:00",
+  "review_before_compilation": {
+    "accepted": [
+      "Fixed 32-byte storage, byte-counted slice, CRLF tracking, operations for echo and erase."
+    ],
+    "corrected": [
+      "The draft reports TooLong immediately on byte 33, so an unsuspecting caller could clear the buffer and execute a valid-looking suffix. The accepted code discards the rest of that line and reports the error only at the delimiter.",
+      "The draft treats a Ctrl-C byte as a state reset; the agreed contract ignores other controls, including during overflow.",
+      "Drop unused derives and Default, fold delimiter handling to preserve exactly one prompt for CRLF."
+    ],
+    "codex_authored": [
+      "Fixed memory linker script, startup asm, polled PL011 driver, console dispatch and scheduler integration."
+    ],
+    "target_scope": "QEMU virt only, single AArch64 CPU, polled UART; counts represent logical demo queue entries."
+  },
+  "focused_host_tests": {
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "line_test": "\nfn main(){\n let mut line=Line::new();\n for _ in 0..32 { assert!(matches!(line.feed(b'a'),Event::Insert(b'a'))); }\n assert!(matches!(line.feed(b'\\n'),Event::Submit));\n assert_eq!(line.value(),&[b'a';32]);\n line.clear();\n for _ in 0..32 { line.feed(b'x'); }\n assert!(matches!(line.feed(b'x'),Event::None), \"report overflow only at delimiter\");\n for &b in b\"\\x03\\x08ping\" { assert!(matches!(line.feed(b),Event::None)); }\n assert!(matches!(line.feed(b'\\r'),Event::TooLong));\n line.clear();\n assert!(matches!(line.feed(b'\\n'),Event::None));\n for &b in b\"pinX\" {line.feed(b);}\n assert!(matches!(line.feed(127),Event::Erase));\n line.feed(b'g');\n assert!(matches!(line.feed(b'\\r'),Event::Submit));\n assert_eq!(line.value(),b\"ping\");\n line.clear();\n assert!(matches!(line.feed(b'\\r'),Event::Submit));\n}\n",
+    "dispatch_test": "\nfn answer(c:&mut Console,cmd:&[u8])->String{\n let mut out=String::new(); c.execute(cmd,&mut out).unwrap(); out\n}\nfn main(){\n let mut c=Console::new();\n assert_eq!(answer(&mut c,b\"status\"),\"A=0 B=0\\r\\n\");\n assert_eq!(answer(&mut c,b\"b\"),\"A=0 B=1\\r\\n\");\n assert_eq!(answer(&mut c,b\"next\"),\"reserved=A selected=-\\r\\n\");\n assert_eq!(answer(&mut c,b\"lend\"),\"policy=lend\\r\\n\");\n assert_eq!(answer(&mut c,b\"next\"),\"reserved=A selected=B\\r\\n\");\n assert_eq!(answer(&mut c,b\"next\"),\"reserved=B selected=-\\r\\n\");\n assert_eq!(answer(&mut c,b\"fixed\"),\"policy=fixed\\r\\n\");\n for _ in 0..255 { answer(&mut c,b\"a\"); }\n assert_eq!(answer(&mut c,b\"a\"),\"ERR full\\r\\n\");\n assert_eq!(answer(&mut c,b\"status\"),\"A=255 B=0\\r\\n\");\n}\n",
+    "results": [
+      {
+        "case": "draft_line",
+        "compile_exit": 0,
+        "run_exit": 101,
+        "stderr": "\nthread 'main' (99653907) panicked at <temp>/draft_line.rs:91:2:\nreport overflow only at delimiter\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+      },
+      {
+        "case": "accepted_line",
+        "compile_exit": 0,
+        "run_exit": 0,
+        "stderr": ""
+      },
+      {
+        "case": "accepted_dispatch",
+        "compile_exit": 0,
+        "run_exit": 0,
+        "stderr": ""
+      }
+    ]
+  }
+}

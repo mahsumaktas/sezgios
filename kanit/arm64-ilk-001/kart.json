@@ -1,0 +1,25 @@
+{
+  "time_utc": "2026-12-05T01:10:21.382587+00:00",
+  "machine": "virt-10.0",
+  "cpu": "cortex-a53",
+  "memory": "128M",
+  "cpus": 1,
+  "pl011@9000000": "pl011@9000000 {\n\t\tclock-names = \"uartclk\", \"apb_pclk\";\n\t\tclocks = <0x8000 0x8000>;\n\t\tinterrupts = <0x00 0x01 0x04>;\n\t\treg = <0x00 0x9000000 0x00 0x1000>;\n\t\tcompatible = \"arm,pl011\", \"arm,primecell\";\n\t};",
+  "memory@40000000": "memory@40000000 {\n\t\treg = <0x00 0x40000000 0x00 0x8000000>;\n\t\tdevice_type = \"memory\";\n\t};",
+  "fw-cfg@9020000": "fw-cfg@9020000 {\n\t\tdma-coherent;\n\t\treg = <0x00 0x9020000 0x00 0x18>;\n\t\tcompatible = \"qemu,fw-cfg-mmio\";\n\t};",
+  "qemu_args": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt-10.0,dumpdtb=<temp>.dtb",
+    "-cpu",
+    "cortex-a53",
+    "-m",
+    "128M",
+    "-smp",
+    "1",
+    "-display",
+    "none",
+    "-nodefaults"
+  ],
+  "stdout_serial0": true
+}

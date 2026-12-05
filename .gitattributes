@@ -1,1 +1,4 @@
 kosular/** -text
+kanit/**/*.serial binary
+kanit/**/*.input binary
+kanit/**/*.img binary

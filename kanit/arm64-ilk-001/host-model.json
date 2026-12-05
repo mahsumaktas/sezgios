@@ -1,0 +1,27 @@
+{
+  "model": "inkling-unbound",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Produce just a tiny Python 3.9 function normalize_uart(data: bytes) -> bytes for unit tests. Convert CR LF byte sequences to LF. Preserve isolated CR, backspace, binary bytes, empty input. No external dependencies or other changes."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "none"
+    }
+  },
+  "settings": {
+    "temperature": 0,
+    "seed": 29,
+    "n_predict": 80,
+    "stop": [
+      "<|end_message|>",
+      "<|content_model_end_sampling|>"
+    ]
+  },
+  "acceptance": "CRLF->LF only; preserve lone CR, BS, NUL and empty bytes.",
+  "response": "def normalize_uart(data: bytes) -> bytes:\n    out = bytearray()\n    i = 0\n    n = len(data)\n    while i < n:\n        b = data[i]\n        if b == 0x0D and i + 1 < n and data[i + 1] == 0x0A",
+  "review": "Incomplete output stopped at token cap inside an if condition; proposal not executed. Replaced loop with bytes.replace on the exact CRLF pair for readable JSON transcripts. Acceptance still compares raw bytes.",
+  "accepted": "data.replace(b'\\r\\n', b'\\n')"
+}

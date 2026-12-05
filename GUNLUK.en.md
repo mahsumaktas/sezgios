@@ -68,3 +68,9 @@ Local Inkling answered the same ARM64 question first without a reference, then w
 ## 5 December 2026 · External Rust knowledge pack
 
 We checked the integrity of all 2,612 files and added 247 files from five sections to the local references. Four files matched pinned upstream revisions. The installed compiler reported E0277 in the pack’s async example and accepted the corrected signature. [Review and usage](rust-kaynaklari/paket-2026-12-05.en.md) · [Evidence](kanit/rust-paket-001/inceleme.json)
+
+## 5 December 2026 · First ARM64 boot and interactive console
+
+We tested the A, A, B policy on the host, then verified the ELF entry address and the virtual board's serial port. The Rust image printed its boot line and prompt before any input. Homebrew also upgraded glib and zstd when installing QEMU. [Baseline](kanit/arm64-ilk-001/baslangic.json) · [Board](kanit/arm64-ilk-001/kart.json) · [Tools](kanit/arm64-ilk-001/araclar.txt) · [ELF](kanit/arm64-ilk-001/imaj.json) · [First boot](kanit/arm64-ilk-001/ilk-acilis.json)
+
+The virtual board passed checks for command input, line limits, both scheduling policies and cold boot reset. A silent image failed the boot health check as expected. We corrected a local model draft that could interpret the end of an oversized line as a new command. A real terminal test exposed an extra carriage return on the host. This version represents queue entries as counters and advances the policy with `next`. [Serial checks](kanit/arm64-ilk-001/seri-001/report.json) · [Guest model draft](kanit/arm64-ilk-001/yerel-model.json) · [Host model draft](kanit/arm64-ilk-001/host-model.json) · [Development sequence](YOL.en.md)
