@@ -35,7 +35,11 @@ DRAFT_RULES = ("Each file becomes a module of an acceptance crate that already s
                "unsafe code. Write no crate-level #![...] attributes, #[no_mangle], #[export_name], "
                "#[link_section], extern blocks or unsafe. Unit tests may assert only values stated in the "
                "task or design, or properties such as bounds, determinism and round trips. Never derive "
-               "hash, checksum or other multi-step arithmetic constants by hand; keep comments short.")
+               "hash, checksum or other multi-step arithmetic constants by hand; keep comments short. "
+               "Build long inputs with repeat expressions such as [b' '; 64] or loops over ranges, never "
+               "by typing and counting long literals. Test function names start with a letter. For a hash "
+               "or checksum, assert only the stated initial value for empty input, determinism, and that "
+               "changing one byte changes the result.")
 FROZEN = ("The acceptance probe under gece/kabul/ and the verifier are frozen, trusted and not part of "
           "the candidate. Attribute compile and test failures to the candidate files. Feedback may "
           "describe an earlier draft: judge the current candidate.")

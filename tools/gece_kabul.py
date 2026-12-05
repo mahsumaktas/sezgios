@@ -181,7 +181,12 @@ def _verify(task, work, logdir, log, deadline, trusted):
         if "test tests::acceptance ... ok" not in result or "test result: ok. 1 passed;" not in result:
             raise ValueError("independent acceptance test did not finish")
         log.write("candidate and contract unit tests\n")
-        _run([binary, "--test-threads=1"], _profile(stage, out, toolchain, binary), out, log, deadline)
+        try:
+            _run([binary, "--test-threads=1"], _profile(stage, out, toolchain, binary), out, log, deadline)
+        except ValueError as exc:
+            # The note-text drafts of 5 Dec 2026 passed the probe and failed their own length tests.
+            raise ValueError("The frozen probe passed. The candidate's own unit tests failed; fix or "
+                             f"remove the failing test: {exc}") from exc
         if task.get("guest"):
             guest = stage / "guest"
             guest.mkdir()

@@ -97,6 +97,8 @@ class Acceptance(unittest.TestCase):
         log = next(self.logs.glob("*.log")).read_text()
         self.assertIn("test tests::acceptance ... ok", log)
         self.assertIn("test sample::unit ... FAILED", log)
+        self.assertIn("The frozen probe passed. The candidate's own unit tests failed", detail)
+        self.assertIn("left: 4", detail)
 
     def test_missing_sandbox(self):
         with mock.patch.object(gate, "SANDBOX", str(self.root / "missing")):

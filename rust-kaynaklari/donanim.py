@@ -253,8 +253,11 @@ def main():
                 failed.append(document.name)
                 print(f"{document.name}: not downloaded ({entry['reason']})", flush=True)
         try:
-            qemu_dts(status)
-            print(f"{DTS_NAME}: {status[DTS_NAME]['qemu_version']}", flush=True)
+            if qemu_dts(status):
+                print(f"{DTS_NAME}: {status[DTS_NAME]['qemu_version']}", flush=True)
+            else:
+                failed.append(DTS_NAME)
+                print(f"{DTS_NAME}: not generated ({status[DTS_NAME]['reason']})", flush=True)
         except (OSError, subprocess.SubprocessError) as error:
             status[DTS_NAME].update(status="indirilemedi", reason=f"{type(error).__name__}: {error}")
             failed.append(DTS_NAME)

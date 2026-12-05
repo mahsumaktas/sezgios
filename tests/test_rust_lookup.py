@@ -108,6 +108,24 @@ class OfflineLookupTests(unittest.TestCase):
         for value in (options[options.index(flag) + 1] for flag in ("-machine", "-cpu", "-m", "-smp")):
             self.assertIn(f'"{value}"', boot)
 
+    def test_missing_qemu_reports_the_device_tree_instead_of_crashing(self):
+        import contextlib, io
+        from unittest import mock
+        sys.path.insert(0, str(TOOLS))
+        try:
+            import donanim
+        finally:
+            sys.path.remove(str(TOOLS))
+        folder = self.tools / "donanim"
+        folder.mkdir()
+        output = io.StringIO()
+        with mock.patch.object(donanim, "DOCUMENTS", ()), mock.patch.object(donanim, "DIRECTORY", folder), \
+             mock.patch.object(donanim, "STATUS", folder / "durum.json"), \
+             mock.patch.object(donanim.shutil, "which", return_value=None), contextlib.redirect_stdout(output):
+            donanim.main()
+        self.assertIn("qemu-virt-dts: not generated (qemu-system-aarch64 or dtc is not installed)", output.getvalue())
+        self.assertIn("Missing: qemu-virt-dts", output.getvalue())
+
     @unittest.skipUnless((TOOLS / ".cache/donanim/durum.json").is_file(), "hardware set not prepared")
     def test_real_hardware_documents(self):
         for topic, term in (("gicv2", "GICD_CTLR"), ("pl011", "UARTFR"), ("qemu-virt-dts", "pl011"),

@@ -81,6 +81,8 @@ class GeceModelTest(unittest.TestCase):
         self.assertIn('Authorized paths: ["boot/pure.rs"]', system)
         self.assertIn("#[no_mangle]", system)
         self.assertIn("Never derive hash, checksum", system)
+        self.assertIn("[b' '; 64]", system)
+        self.assertIn("assert only the stated initial value for empty input", system)
         self.assertIn("# Working in this project", system)
         self.assertNotIn("# Projede çalışma", system)
 
