@@ -36,3 +36,9 @@ SezgiOS çalışma adını kullanmaya başladık. Inkling boş CPU dilimini diğ
 Depodaki sekiz proje notunun her biri artık Türkçe ve İngilizce okunabiliyor. Kod haritası her bileşeni giriş noktasına ve testine bağlıyor. Kabul sırasında varsayılan Python araması altı etkin dosya gösterdi. Arşivlerdeki 27 Python kopyası yalnız ham kayıtlarda arama açıldığında göründü. [Kod haritası](MAP.md) · [Dil ve modül kararı](kararlar/0003-moduller-ve-diller.md)
 
 Yerel Inkling kuyruk seçimini bağımsız işlev olarak yazdı. Codex işlevin önkoşulunu belgeledi, benzetimle bağlantısını kurdu ve kuyrukları değiştirmeden karar verdiğini sınadı. İki iş yükünde karar ve sonuç dosyaları önceki sürümle bayt bayt eşleşti. On dört test Python 3.9.6 ve 3.15.2 ile geçti. [Modelin girdisi ve yanıtı](kanit/yerel-model-002/uretim.json) · [Komutlar ve kanıtlar](kanit/yerel-model-002/kabul.txt)
+
+## 5 Aralık 2026 · İlk sistem bileşeni Rust ile çalışıyor
+
+Inkling CPU dilimi seçim kuralının ilk `no_std` Rust taslağını yazdı. Codex yinelenen kuyruk eşleştirmesini sadeleştirdi, arayüzü belgeledi ve geliştirme bilgisayarında çalıştırılan karşılaştırma örneğini ekledi. Modül harici paket, dosya erişimi veya bellek ayırıcı gerektirmiyor. [Kaynak](crates/scheduler/src/lib.rs) · [Modelin girdisi ve yanıtı](kanit/yerel-model-003/uretim.json)
+
+Temiz kaynak kopyasında iki Rust testi ve Python ile başlatılan 15 test geçti. Karşılaştırma testi 28 kuyruk çifti ve iki politika için her dilimde ayrılan kuyruğu, kullanılan kuyruğu, işi, sıra numarasını ve beklemeyi karşılaştırdı. 56 senaryonun tamamı eşleşti. Derleme ve çalıştırma ARM64 macOS üzerinde yapıldı. Bağımsız işletim sistemi açılışı henüz sınanmadı. [Kabul çıktısı](kanit/yerel-model-003/kabul.txt)

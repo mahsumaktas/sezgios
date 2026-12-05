@@ -36,3 +36,9 @@ With the first input, only B3 ran earlier, by one slice. With the second input, 
 All eight project notes now have Turkish and English editions. The code map links each component to its entry point and test. During acceptance testing, the default Python search listed six active files. Searching the archives explicitly surfaced 27 additional Python copies. [Code map](MAP.en.md) · [Language and module decision](kararlar/0003-moduller-ve-diller.en.md)
 
 The local Inkling model wrote queue selection as a standalone function. Codex documented its precondition, integrated it with the simulation and tested that it selects a queue without mutating either queue. The decisions and results on two workloads matched the previous version byte for byte. Fourteen tests passed on Python 3.9.6 and 3.15.2. [Model input and response](kanit/yerel-model-002/uretim.json) · [Commands and evidence](kanit/yerel-model-002/kabul.txt)
+
+## 5 December 2026 · First system component running in Rust
+
+Inkling wrote the first `no_std` Rust draft of the CPU slot selection rule. Codex simplified repeated queue matching, documented the interface and added the host-side comparison example. The module requires no external packages, file access or allocator. [Source](crates/scheduler/src/lib.rs) · [Model input and response](kanit/yerel-model-003/uretim.json)
+
+Two Rust tests and 15 tests launched from Python passed from a clean source copy. The parity test compared the reserved queue, selected queue, job, slot number and wait on every slot across 28 queue pairs and two policies. All 56 scenarios matched. The build and run used an ARM64 macOS host. Standalone OS boot still requires a separate test. [Acceptance output](kanit/yerel-model-003/kabul.txt)
