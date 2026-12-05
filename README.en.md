@@ -14,9 +14,11 @@ For new development, a local model writes the first code draft. Codex sets accep
 
 ## Open SezgiOS on the MacBook
 
-On this Mac double-click [SezgiOS.command](SezgiOS.command) in Finder. When Terminal shows `sezgi>`, type `help` and press Enter. For a short demo, enter `b`, `next`, `lend`, `next`, then `status`. B waits in the first selection and runs in the second. To exit, press Ctrl+A, release, then press lowercase `x`.
+Double-click [SezgiOS.command](SezgiOS.command) in Finder on this Mac. Terminal and the 640×480 SezgiOS display open. Click **B EKLE** once to enqueue a job in B. Its count becomes 1. In Terminal, enter `next`. The fixed policy reserves the first slot for empty A, so B waits. Enter `lend`, then `next`. B is selected and the display drops its count to zero. Enter `help` for the commands. To exit, press Ctrl+A in Terminal, release, then press lowercase `x`. Queues live in RAM in this version.
 
-On a new Mac, install QEMU (`brew install qemu`) and provision the cross-compiler if needed (`sh tools/boot-env.sh`). From the repository root, `sh tools/build-boot.sh` builds the image, `python3 tools/boot.py run` opens the console, and `python3 tools/boot.py test` runs the recorded serial checks. [Boot and serial test](kanit/arm64-ilk-001/seri-001/report.json)
+On a new Mac install QEMU (`brew install qemu`) and the cross-compiler (`sh tools/boot-env.sh`). Use `sh tools/build-boot.sh screen` to build the graphical image and `python3 tools/boot.py run --screen` to open it. For the serial console alone, omit `screen` and `--screen` respectively.
+
+Run `python3 tools/boot.py test` for serial acceptance and `python3 tools/test_screen.py --output target/ekran-001` for graphics and clicks. Choose a new output directory for each graphics run. [Guest screenshot](kanit/arm64-ekran-001/gorsel-002/03-pointer-b.png) · [Graphics run](kanit/arm64-ekran-001/gorsel-002/report.json) · [Serial run](kanit/arm64-ilk-001/seri-001/report.json)
 
 ## First example
 

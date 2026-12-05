@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-05T01:18:45.452435+00:00",
+  "source": "fresh checkout of staged Git tree",
+  "checks": [
+    {
+      "cmd": [
+        "sh",
+        "tools/build-boot.sh"
+      ],
+      "status": 0,
+      "stdout": "target/sezgi-boot/kernel.elf\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "sh",
+        "tools/build-boot.sh",
+        "screen"
+      ],
+      "status": 0,
+      "stdout": "target/sezgi-boot/screen.elf\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "python3",
+        "tools/boot.py",
+        "test",
+        "--output",
+        "target/clean-serial"
+      ],
+      "status": 0,
+      "stdout": "/private<checkout>/target/clean-serial\nAll serial checks passed.\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "python3",
+        "tools/test_screen.py",
+        "--output",
+        "target/clean-screen"
+      ],
+      "status": 0,
+      "stdout": "/private<checkout>/target/clean-screen\n",
+      "stderr": ""
+    },
+    {
+      "artifact": "target/sezgi-boot/kernel.elf",
+      "sha256": "2da211849ce8d48297c437cd64419d78d6fd1ac9661e04ec2e326b29f1beba5c",
+      "working_copy_sha256": "2da211849ce8d48297c437cd64419d78d6fd1ac9661e04ec2e326b29f1beba5c",
+      "identical": true
+    },
+    {
+      "artifact": "target/sezgi-boot/screen.elf",
+      "sha256": "21c606421354e5522450820726747f2e10fe75b9fc6fb6438c2f699b8b81e20b",
+      "working_copy_sha256": "21c606421354e5522450820726747f2e10fe75b9fc6fb6438c2f699b8b81e20b",
+      "identical": true
+    }
+  ],
+  "clean-screen": {
+    "serial_checks": 5,
+    "frames": 4,
+    "passed": true
+  },
+  "clean-serial": {
+    "serial_checks": 27,
+    "frames": 0,
+    "passed": true
+  },
+  "frames_match_original": 4
+}

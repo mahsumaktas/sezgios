@@ -26,12 +26,20 @@ if ! ls "$libdir"/libcore-*.rlib >/dev/null 2>&1; then
 fi
 
 out=target/sezgi-boot
+case ${1:-serial} in
+    serial) image=kernel.elf ;;
+    screen) image=screen.elf ;;
+    *) echo "Usage: sh tools/build-boot.sh [serial|screen]" >&2; exit 2 ;;
+esac
 mkdir -p "$out"
 stage=$(mktemp -d "$out/build.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 set -- --target "$target" --edition 2021 -C panic=abort -C opt-level=s -C relocation-model=static --remap-path-prefix "$root=."
 "$compiler" "$@" --crate-name sezgi_scheduler --crate-type rlib crates/scheduler/src/lib.rs -o "$stage/libsezgi_scheduler.rlib"
+if [ "$image" = screen.elf ]; then
+    set -- "$@" --cfg sezgi_screen
+fi
 "$compiler" "$@" --crate-name sezgi_boot --crate-type bin boot/main.rs \
     --extern "sezgi_scheduler=$stage/libsezgi_scheduler.rlib" -C link-arg=-Tboot/link.ld -o "$stage/kernel.elf"
-mv "$stage/kernel.elf" "$out/kernel.elf"
-printf '%s\n' "$out/kernel.elf"
+mv "$stage/kernel.elf" "$out/$image"
+printf '%s\n' "$out/$image"

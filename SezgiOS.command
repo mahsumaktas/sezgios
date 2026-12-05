@@ -3,6 +3,6 @@
 set -eu
 cd "$(dirname "$0")"
 export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
-sh tools/build-boot.sh
-printf '%s\n' 'SezgiOS | help + Enter | Exit / Çıkış: Ctrl+A, X'
-exec python3 tools/boot.py run
+sh tools/build-boot.sh screen
+printf '%s\n' 'SezgiOS | Terminal: help + Enter | Exit / Çıkış: Ctrl+A, x'
+exec python3 tools/boot.py run --screen

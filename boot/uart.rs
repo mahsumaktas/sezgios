@@ -28,11 +28,11 @@ impl Uart {
         Self
     }
 
-    pub fn receive(&mut self) -> u8 {
-        while read(FLAGS) & RX_EMPTY != 0 {
-            spin_loop();
+    pub fn try_receive(&mut self) -> Option<u8> {
+        if read(FLAGS) & RX_EMPTY != 0 {
+            return None;
         }
-        read(DATA) as u8
+        Some(read(DATA) as u8)
     }
 
     pub fn send(&mut self, byte: u8) {

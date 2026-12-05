@@ -14,9 +14,11 @@ Yeni geliştirmelerde ilk kod taslağını yerel model yazar. Codex kabul ölç�
 
 ## MacBook'ta SezgiOS'u aç
 
-Bu Mac'te [SezgiOS.command](SezgiOS.command) dosyasını Finder'da çift tıkla. Terminal penceresinde `sezgi>` görünür. `help` yazıp Enter'a bas. Bir örnek için sırayla `b`, `next`, `lend`, `next` ve `status` gir. İlk seçimde B bekler, ikinci seçimde B çalışır. Çıkmak için Ctrl+A'ya bas, bırak, ardından küçük `x` tuşuna bas.
+Bu Mac'te Finder'dan [SezgiOS.command](SezgiOS.command) dosyasını çift tıkla. Bir Terminal ve SezgiOS'un 640×480 grafik penceresi açılır. **B EKLE** düğmesine bir kez tıkla. B sayacı 1 olur. Terminal'de `next` yazıp Enter'a bas. Sabit kural ilk sırayı boş A'ya ayırdığı için B bekler. Sonra `lend` ve `next` gir. B seçilir, ekrandaki B sayacı sıfıra iner. `help` tüm komutları gösterir. Çıkmak için Terminal'de Ctrl+A'ya bas, bırak ve küçük `x` tuşuna bas. Kuyruklar bu sürümde RAM'dedir.
 
-Yeni bir Mac'te önce QEMU'yu (`brew install qemu`) ve kurulu olmayan çapraz derleyiciyi (`sh tools/boot-env.sh`) hazırla. Kaynak dizininde `sh tools/build-boot.sh` imajı üretir. `python3 tools/boot.py run` konsolu, `python3 tools/boot.py test` ise kanıt üreten seri testini başlatır. [Açılış ve seri testi](kanit/arm64-ilk-001/seri-001/report.json)
+Yeni bir Mac'te QEMU'yu (`brew install qemu`) ve çapraz derleyiciyi (`sh tools/boot-env.sh`) kur. Pencereli imajı kaynak koddan `sh tools/build-boot.sh screen` ile üret, `python3 tools/boot.py run --screen` ile aç. Yalnız seri konsol için aynı iki komutu sırasıyla `screen` ve `--screen` seçeneklerini kaldırarak çalıştır.
+
+Seri kabul testi için `python3 tools/boot.py test`, grafik ve tıklama testi için `python3 tools/test_screen.py --output target/ekran-001` kullan. Grafik testine her defasında yeni bir kayıt klasörü ver. [Gerçek ekran görüntüsü](kanit/arm64-ekran-001/gorsel-002/03-pointer-b.png) · [Grafik deneyi](kanit/arm64-ekran-001/gorsel-002/report.json) · [Seri deneyi](kanit/arm64-ilk-001/seri-001/report.json)
 
 ## İlk örnek
 

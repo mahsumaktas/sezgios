@@ -24,3 +24,5 @@
 | 16 | Telefonda geri dönüşü, açılışı, ekranı ve dokunmayı sırayla dene. | Her özellik cihazda ayrı kanıt üretir. |
 
 İlk yedi adımın hedefi etkileşimli konsoldur. Sonraki adımlar deney sonuçlarına göre yeniden sıralanabilir. Doğrulanan son adımı ve donanımı günlükte bulabilirsin.
+
+5 Aralık 2026 tarihinde 1–10 numaralı adımlar sanal kartta doğrulandı. Ekrana gelen sayılar görüntüden okundu. Fare girdisi ayrı sanal tablet aygıtından geldi. Bir sonraki küçük deney 11. adımdaki tek değeri yeniden açılışta geri okumaktır. [Seri kayıt](kanit/arm64-ilk-001/seri-001/report.json) · [Grafik kayıt](kanit/arm64-ekran-001/gorsel-002/report.json)

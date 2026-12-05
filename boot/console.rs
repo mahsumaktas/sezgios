@@ -78,21 +78,33 @@ impl Console {
         }
     }
 
+    #[cfg(sezgi_screen)]
+    pub fn counts(&self) -> (u8, u8) {
+        (self.a, self.b)
+    }
+
+    pub fn enqueue(&mut self, queue: Queue) -> bool {
+        let count = match queue {
+            Queue::A => &mut self.a,
+            Queue::B => &mut self.b,
+        };
+        if let Some(next) = count.checked_add(1) {
+            *count = next;
+            return true;
+        }
+        false
+    }
+
     pub fn execute(&mut self, command: &[u8], out: &mut impl Write) -> fmt::Result {
         match command {
             b"" => Ok(()),
             b"help" => out.write_str("help ping a b next fixed lend status\r\n"),
             b"ping" => out.write_str("pong\r\n"),
             b"a" | b"b" => {
-                let count = if command == b"a" {
-                    &mut self.a
-                } else {
-                    &mut self.b
-                };
-                let Some(next) = count.checked_add(1) else {
+                let queue = if command == b"a" { Queue::A } else { Queue::B };
+                if !self.enqueue(queue) {
                     return out.write_str("ERR full\r\n");
-                };
-                *count = next;
+                }
                 self.status(out)
             }
             b"status" => self.status(out),

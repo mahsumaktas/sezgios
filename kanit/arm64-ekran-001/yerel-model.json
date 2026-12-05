@@ -1,0 +1,47 @@
+{
+  "time_before_generation": "2026-12-05T01:12:23.974996+00:00",
+  "acceptance_before_generation": [
+    "640 by 480 surface",
+    "color of (20,20) is #152838, (20,440) is #f2f3ed",
+    "two hitboxes with inclusive left/top and exclusive right/bottom edges",
+    "A=0 to A=1 modifies pixels only in the A digit region inside x72..197, y199..241; B unchanged",
+    "all values 0..255 render in up to three glyphs"
+  ],
+  "system": "Provide readable no_std Rust code only.",
+  "prompt": "Write one Rust 2021 no_std function pub fn button(x:u16,y:u16)->Option<u8> for a 640x480 display. First button A includes x=48 through 305, second B x=334 through 591. Both include y=305 through 390. All other points return None. Return b'a' or b'b'. Use simple Rust range membership. No side effects, no unsafe. Also write at most five lines independently explaining the chosen bound semantics after the code.",
+  "params": {
+    "temperature": 0,
+    "seed": 17,
+    "n_predict": 230,
+    "cache_prompt": false
+  },
+  "template_kwargs": {
+    "reasoning_effort": "none"
+  },
+  "model": "inkling-unbound",
+  "suffix": "<|message_model|><|content_text|>",
+  "raw": "pub fn button(x: u16, y: u16) -> Option<u8> {\n    if (48..=305).contains(&x) && (305..=390).contains(&y) {\n        Some(b'a')\n    } else if (334..=591).contains(&x) && (305..=390).contains(&y) {\n        Some(b'b')\n    } else {\n        None\n    }\n}\n\nThe ranges are inclusive on both ends: x=48 and x=305 are valid for A, and x=334 and x=591 are valid for B. The y range 305..=390 is shared by both buttons. Points outside both x intervals return None even if y is in range. Points inside y range but in the gap between buttons (x 306..=333) return None. The function is pure and performs no side effects.",
+  "output_tokens": 210,
+  "review": {
+    "accepted": "Inkling chose inclusive hitboxes and correctly excluded margins and gap. Codex shares the exact size and origin constants between drawing and hit-testing; the accepted half-open ranges cover precisely the same pixels.",
+    "authorship": "Codex implemented the fw_cfg reader, DMA submission, static XRGB framebuffer, glyphs and renderer.",
+    "review_before_running": "No model-generated unsafe code; pure coordinate classification only."
+  },
+  "isolated_display_probe": {
+    "qemu": "QEMU emulator version 11.1.4",
+    "purpose": "cross-compiled isolated probe with existing startup; nine edge coordinates; with/without ramfb",
+    "runs": [
+      {
+        "ramfb_present": true,
+        "serial": "DISPLAY-OK BOUNDS-OK\r\n",
+        "pass_": true
+      },
+      {
+        "ramfb_present": false,
+        "serial": "DISPLAY-OFF\r\n",
+        "pass_": true
+      }
+    ],
+    "source": "#![no_std]\n#![no_main]\nuse core::arch::global_asm;\nglobal_asm!(include_str!(\"boot/start.S\"));\n#[path=\"boot/display.rs\"] mod display;\n#[path=\"boot/uart.rs\"] mod uart;\n#[no_mangle] pub extern \"C\" fn kernel_main()->! {\n let mut u=uart::Uart::enable();\n if display::init() {\n   display::draw(0,255);\n   let cases=[(48,305,Some(b'a')),(305,390,Some(b'a')),(306,390,None),(333,305,None),(334,305,Some(b'b')),(591,390,Some(b'b')),(592,390,None),(48,304,None),(48,391,None)];\n   assert!(cases.iter().all(|&(x,y,expected)| display::button(x,y)==expected));\n   u.text(\"DISPLAY-OK BOUNDS-OK\\r\\n\");\n } else { u.text(\"DISPLAY-OFF\\r\\n\"); }\n loop { core::hint::spin_loop(); }\n}\n#[panic_handler] fn panic(_: &core::panic::PanicInfo)->!{loop {core::hint::spin_loop()}}\n"
+  }
+}

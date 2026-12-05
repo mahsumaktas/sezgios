@@ -1,0 +1,288 @@
+{
+  "started_utc": "2026-12-05T01:16:02.751744+00:00",
+  "scenarios": [
+    {
+      "name": "console",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "help CRLF",
+          "input_hex": "68656c700d0a",
+          "expected": "help\nhelp ping a b next fixed lend status\nsezgi> ",
+          "passed": true,
+          "observed": "help\nhelp ping a b next fixed lend status\nsezgi> "
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        },
+        {
+          "name": "edit 08",
+          "input_hex": "70696e7108670d",
+          "expected": "pinq\b \bg\npong\nsezgi> ",
+          "passed": true,
+          "observed": "pinq\b \bg\npong\nsezgi> "
+        },
+        {
+          "name": "edit 7f",
+          "input_hex": "70696e717f670d",
+          "expected": "pinq\b \bg\npong\nsezgi> ",
+          "passed": true,
+          "observed": "pinq\b \bg\npong\nsezgi> "
+        },
+        {
+          "name": "unknown",
+          "input_hex": "756e6b6e6f776e0a",
+          "expected": "unknown\nERR command\nsezgi> ",
+          "passed": true,
+          "observed": "unknown\nERR command\nsezgi> "
+        },
+        {
+          "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "input_hex": "78787878787878787878787878787878787878787878787878787878787878780a",
+          "expected": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nERR command\nsezgi> ",
+          "passed": true,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nERR command\nsezgi> "
+        },
+        {
+          "name": "oversized line discards tail",
+          "input_hex": "78787878787878787878787878787878787878787878787878787878787878787808080808080808080808080808080808080808080808080808080808080808080808610a",
+          "expected": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nERR line\nsezgi> ",
+          "passed": true,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nERR line\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "fixed",
+          "input_hex": "66697865640a",
+          "expected": "fixed\npolicy=fixed\nsezgi> ",
+          "passed": true,
+          "observed": "fixed\npolicy=fixed\nsezgi> "
+        },
+        {
+          "name": "b",
+          "input_hex": "620a",
+          "expected": "b\nA=0 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "b\nA=0 B=1\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=-\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=-\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=1\nsezgi> "
+        },
+        {
+          "name": "lend",
+          "input_hex": "6c656e640a",
+          "expected": "lend\npolicy=lend\nsezgi> ",
+          "passed": true,
+          "observed": "lend\npolicy=lend\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=B\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=B\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=B selected=-\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=B selected=-\nsezgi> "
+        },
+        {
+          "name": "a",
+          "input_hex": "610a",
+          "expected": "a\nA=1 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "a\nA=1 B=0\nsezgi> "
+        },
+        {
+          "name": "b",
+          "input_hex": "620a",
+          "expected": "b\nA=1 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "b\nA=1 B=1\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=A\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=A\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=B\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=B\nsezgi> "
+        },
+        {
+          "name": "a",
+          "input_hex": "610a",
+          "expected": "a\nA=1 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "a\nA=1 B=0\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=1 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=1 B=0\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "cold-reboot",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "b",
+          "input_hex": "620a",
+          "expected": "b\nA=0 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "b\nA=0 B=1\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=-\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=-\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "silent-control",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-ekran-001/seri-tekrar/silent.img",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "silent image must time out while QEMU remains alive",
+          "passed": true
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "kernel_sha256": "2da211849ce8d48297c437cd64419d78d6fd1ac9661e04ec2e326b29f1beba5c",
+  "passed": true,
+  "qemu_version": "QEMU emulator version 11.1.4",
+  "finished_utc": "2026-12-05T01:16:03.839422+00:00"
+}

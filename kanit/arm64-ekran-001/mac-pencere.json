@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-05 01:17:39 UTC",
+  "command": "./SezgiOS.command",
+  "backend": "cocoa,show-cursor=on",
+  "working_directory": "repository",
+  "host_terminal": "interactive PTY",
+  "inputs_hex": [
+    "70696e670d",
+    "0178"
+  ],
+  "stdout": [
+    "target/sezgi-boot/screen.elf\r\nSezgiOS | Terminal: help + Enter | Exit / Çıkış: Ctrl+A, x\r\nSezgiOS: Ctrl+A, then x to quit QEMU.\r\nSEZGI BOOT 1\r\nsezgi> ",
+    "ping\r\npong\r\nsezgi> ",
+    "QEMU: Terminated\n\r"
+  ],
+  "exit_code": 0,
+  "passed": true,
+  "prior_harness": "An initial nested PTY harness failed in process-group cleanup with PermissionError. The launcher was then run in the terminal tool's allocated PTY and exited with its documented shortcut."
+}

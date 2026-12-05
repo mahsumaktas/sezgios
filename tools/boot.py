@@ -17,16 +17,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KERNEL = ROOT / "target/sezgi-boot/kernel.elf"
+SCREEN = ROOT / "target/sezgi-boot/screen.elf"
 PROMPT = b"sezgi> "
 BOOT = b"SEZGI BOOT 1\r\n" + PROMPT
 DEADLINE = 8
 
 
-def qemu_command(binary, image, interactive=False):
-    return [binary, "-no-user-config", "-nodefaults", "-machine", "virt-10.0",
-            "-cpu", "cortex-a53", "-accel", "tcg", "-m", "128M", "-smp", "1",
-            "-display", "none", "-nic", "none", "-monitor", "none",
-            "-serial", "mon:stdio" if interactive else "stdio", "-kernel", str(image)]
+def qemu_command(binary, image, interactive=False, graphical=False, window=False):
+    command = [binary, "-no-user-config", "-nodefaults", "-machine", "virt-10.0",
+               "-cpu", "cortex-a53", "-accel", "tcg", "-m", "128M", "-smp", "1",
+               "-nic", "none", "-monitor", "none",
+               "-serial", "mon:stdio" if interactive else "stdio", "-kernel", str(image)]
+    if graphical:
+        command.extend(["-name", "SezgiOS", "-global", "virtio-mmio.force-legacy=false",
+                        "-device", "ramfb", "-device", "virtio-tablet-device"])
+    if not window:
+        command.extend(["-display", "none"])
+    elif sys.platform == "darwin":
+        command.extend(["-display", "cocoa,show-cursor=on"])
+    return command
 
 
 def readable(raw):
@@ -176,9 +185,10 @@ def run_tests(binary, folder):
     print("All serial checks passed.")
 
 
-def run_interactive(binary):
+def run_interactive(binary, graphical=False):
     print("SezgiOS: Ctrl+A, then x to quit QEMU.", file=sys.stderr, flush=True)
-    command = qemu_command(binary, KERNEL, interactive=True)
+    command = qemu_command(binary, SCREEN if graphical else KERNEL, interactive=True,
+                           graphical=graphical, window=graphical)
     if not sys.stdout.isatty():
         os.execv(binary, command)
     fd = sys.stdout.fileno()
@@ -196,17 +206,20 @@ def run_interactive(binary):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("run", help="open console; quit with Ctrl+A then x")
+    run = sub.add_parser("run", help="open console; quit with Ctrl+A then x")
+    run.add_argument("--screen", action="store_true", help="also open the guest display window")
     test = sub.add_parser("test", help="run bounded serial checks on fresh QEMU guests")
     test.add_argument("--output", type=Path, help="new directory for raw logs and report.json")
     args = parser.parse_args()
     binary = shutil.which("qemu-system-aarch64")
-    if not KERNEL.is_file():
-        parser.exit(1, "Missing kernel. Run: sh tools/build-boot.sh\n")
+    graphical = args.action == "run" and args.screen
+    if not (SCREEN if graphical else KERNEL).is_file():
+        variant = " screen" if graphical else ""
+        parser.exit(1, f"Missing kernel. Run: sh tools/build-boot.sh{variant}\n")
     if not binary:
         parser.exit(1, "Missing qemu-system-aarch64. Install QEMU (macOS: brew install qemu).\n")
     if args.action == "run":
-        parser.exit(run_interactive(binary))
+        parser.exit(run_interactive(binary, graphical))
     try:
         run_tests(binary, args.output)
     except (OSError, ValueError, EOFError, subprocess.SubprocessError) as error:
