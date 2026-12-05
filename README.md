@@ -4,7 +4,7 @@
 
 SezgiOS projenin çalışma adıdır.
 
-Bugün depoda çalışan kayıt aracı, deneyler ve testler Python ile yazıldı. Çekirdek için Rust seçildi. İlk Rust çekirdek modülü henüz yazılmadı. [Modül ve dil kararı](kararlar/0003-moduller-ve-diller.md)
+SezgiOS'un hedef cihazda çalışacak sistem bileşenlerini Rust ile geliştiriyoruz. İlk bileşen, CPU dilimini hangi kuyruğa vereceğini seçen bağımlılıksız bir `no_std` kütüphanesi. Bugün geliştirme bilgisayarında sınanıyor. Python kayıt aracı ve referans deney, sonuçları bağımsız karşılaştırmamızı sağlıyor. [Rust kaynak kodu](crates/scheduler/src/lib.rs) · [Modül ve dil kararı](kararlar/0003-moduller-ve-diller.md)
 
 Uzun vadeli sorumuz şu. Bir cihaz, üzerindeki iş değiştiğinde işlemci ve belleği nasıl paylaştıracağını kendisi seçerse kullanıcı daha az bekler mi?
 
@@ -18,7 +18,14 @@ Yeni geliştirmelerde ilk kod taslağını yerel model yazar. Codex kabul ölç�
 
 ## Çalıştırma
 
-Proje klasöründe Python 3.9 veya üzeriyle aşağıdaki komutları çalıştır. Standart kütüphane yeterli. Git varsa kullanılan sürüm de kayda geçer.
+Depo kökünde Rust ve Cargo ile modülü sına. İkinci komut, A’da beş ve B’de üç iş varken dilimi hangi kuyruğun kullandığını gösterir.
+
+```sh
+cargo test --offline --locked
+cargo run --offline --locked -p sezgi-scheduler --example check_trace -- odunc 5 3
+```
+
+Referans deney ve kayıt aracı için Python 3.9 veya üzeri ve standart kütüphane yeterli. Git varsa kullanılan sürüm de kayda geçer. Tam test kümesi Rust karşılaştırmasını derlemek için Cargo ve Rust kullanır.
 
 ```sh
 python3 kayit.py listele

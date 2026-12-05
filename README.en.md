@@ -4,7 +4,7 @@
 
 SezgiOS is the project's working name.
 
-The working recorder, experiments and tests in this repository use Python. We chose Rust for the kernel. The first Rust kernel module has yet to be written. [Module and language decision](kararlar/0003-moduller-ve-diller.en.md)
+We develop SezgiOS target-side system components in Rust. The first one is a dependency-free `no_std` library that chooses which queue receives a CPU slot. It currently runs in host-side tests. The Python recorder and reference experiment give us an independent comparison. [Rust source](crates/scheduler/src/lib.rs) · [Module and language decision](kararlar/0003-moduller-ve-diller.en.md)
 
 Our long-term question is whether a device can reduce the time its users wait by adjusting how it shares CPU and memory as its workload changes.
 
@@ -18,7 +18,14 @@ Eight jobs occupy two queues. The first two processing slots belong to A and the
 
 ## Run an experiment
 
-Use Python 3.9 or newer from the project root. The standard library is sufficient. When Git is available the recorder also captures the revision.
+Run the module tests with Rust and Cargo from the repository root. The second command shows which queue gets each slot with five jobs in A and three in B.
+
+```sh
+cargo test --offline --locked
+cargo run --offline --locked -p sezgi-scheduler --example check_trace -- odunc 5 3
+```
+
+The reference experiment and recorder require Python 3.9 or newer and its standard library. When Git is available the recorder also captures the revision. The full test suite uses Rust and Cargo to build the comparison.
 
 ```sh
 python3 kayit.py listele

@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+/target/
 !kosular/**/stdout.log
 !kosular/**/stderr.log
