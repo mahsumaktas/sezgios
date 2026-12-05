@@ -29,6 +29,16 @@ MODEL = Path.home() / "Models/obliterated/Qwen3.8-27B-OBLITERATED-Q4_K_M.gguf"
 SERVER = Path.home() / ".local/share/inkling-unbound/runtime/llama-b12921/llama-server"
 TEMPLATE = Path.home() / ".local/share/ozgur/qwen-tools.jinja"
 LOCK = Path.home() / ".cache/sezgios/local-backend.lock"
+# Context windows in tokens and KV cache types. On the 32 GiB M5 Qwen4 recalled a fact from the
+# start of a 32571-token prompt with f16 and q8_0 caches; q8_0 ran at 404 prompt and 30 generated
+# tokens/s (kosular/20261205T174823Z-5502891b97f9, kararlar/0008). Other profiles keep the window
+# they were compared with in kararlar/0007.
+WINDOWS = {"qwen4": 32768}
+KV_CACHE = {"qwen4": "q8_0"}
+
+
+def window(profile):
+    return WINDOWS.get(profile, 8192)
 
 
 def read_json(port, path):
@@ -206,11 +216,13 @@ def managed_backend(profile, *, private_dir=None, deadline=None):
         sock.bind((HOST, 0))
         port = sock.getsockname()[1]
     command = [str(server), "--offline", "--model", str(model), "--alias", alias,
-               "--host", HOST, "--port", str(port), "--ctx-size", "8192", "--parallel", "1",
+               "--host", HOST, "--port", str(port), "--ctx-size", str(window(profile)), "--parallel", "1",
                "--jinja", *template, "--chat-template-kwargs", '{"enable_thinking":false}',
                "--reasoning-budget", "0"]
     if profile == "qwen4":
         command.extend(["-ot", "per_layer_token_embd=CPU"])
+    if profile in KV_CACHE:
+        command.extend(["--cache-type-k", KV_CACHE[profile], "--cache-type-v", KV_CACHE[profile]])
     print(f"Loading local model {alias}…", file=sys.stderr, flush=True)
     launch = {}
     if private_dir is not None:

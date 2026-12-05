@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import resource
 import signal
 import stat
@@ -61,6 +62,24 @@ def _limits():
     resource.setrlimit(resource.RLIMIT_FSIZE, (128 << 20, 128 << 20))
 
 
+def _digest(output, limit=900):
+    """Keep the first compiler errors and failed assertions. The tail alone showed only notes."""
+    lines = output.splitlines()
+    keep = set()
+    for i, line in enumerate(lines):
+        if re.match(r"error(?:\[E\d{4}\])?: ", line):
+            span = 6
+        elif "panicked at" in line:
+            span = 4
+        elif line.startswith("test ") and line.endswith(" FAILED"):
+            span = 1
+        else:
+            continue
+        keep.update(range(i, min(i + span, len(lines))))
+    picked = "\n".join(lines[i] for i in sorted(keep))
+    return (picked or output[-450:])[:limit]
+
+
 def _run(cmd, profile, out, log, deadline):
     log.write("argv " + json.dumps(list(map(str, cmd))) + "\n")
     log.flush()
@@ -82,7 +101,7 @@ def _run(cmd, profile, out, log, deadline):
             output = capture.read(256 * 1024).decode(errors="replace")
             log.write(output + "\n")
         if result:
-            raise ValueError(f"{Path(cmd[0]).name} exited {result}: {output[-450:]}")
+            raise ValueError(f"{Path(cmd[0]).name} exited {result}: {_digest(output)}")
         return output
 
 

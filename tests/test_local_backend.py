@@ -157,8 +157,13 @@ class LocalBackendTest(unittest.TestCase):
             if profile == "qwen4":
                 self.assertEqual(command[command.index("-ot") + 1], "per_layer_token_embd=CPU")
                 self.assertNotIn("--chat-template-file", command)
+                self.assertEqual(command[command.index("--ctx-size") + 1], "32768")
+                self.assertEqual(command[command.index("--cache-type-k") + 1], "q8_0")
+                self.assertEqual(command[command.index("--cache-type-v") + 1], "q8_0")
             else:
                 self.assertNotIn("-ot", command)
+                self.assertEqual(command[command.index("--ctx-size") + 1], "8192")
+                self.assertNotIn("--cache-type-k", command)
             ready.assert_called_with(port, alias)
             process.terminate.assert_called_once()
             process.wait.assert_called()

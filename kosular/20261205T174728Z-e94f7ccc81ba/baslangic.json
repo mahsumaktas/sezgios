@@ -1,0 +1,24 @@
+{
+  "sema": 1,
+  "kimlik": "20261205T174728Z-e94f7ccc81ba",
+  "onceki": null,
+  "neden": "Soru: Qwen4 penceresi 8K'dan 16K ve 32K'ya çıkınca 32 GiB M5'te takasa düşmeden açılır ve istemin başındaki 7319 değerini hatırlar mı? Beklenti: 16K takassız ve doğru; 32K f16 sınırda, q8_0 KV ile takassız.",
+  "baslangic_utc": "2026-12-05T17:47:28.672087+00:00",
+  "kaynak": "deneyler/baglam_penceresi.py",
+  "girdi": "girdiler/baglam-qwen4.json",
+  "sistem": "Darwin",
+  "surum": "27.2.0",
+  "mimari": "arm64",
+  "python": "3.15.2",
+  "yorumlayici": "CPython",
+  "komut": [
+    "python3.15",
+    "-I",
+    "-B",
+    "-u",
+    "calisma/deney.py",
+    "calisma/girdi.json"
+  ],
+  "git_commit": "edfe2a6bbd629b69b5ff7e5d9f09f5eb5c1c3b7f",
+  "kaynak_degisik": true
+}

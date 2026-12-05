@@ -1,0 +1,200 @@
+{
+  "kaynak": ".sezgios/gece/alfa (git dışı, yerel)",
+  "durum_zamani": "2026-12-05T16:43:36+00:00",
+  "gorevler": {
+    "alpha-note-text": {
+      "olaylar": [
+        {
+          "utc": "2026-12-05T16:15:15+00:00",
+          "olay": "retry",
+          "ilk_satir": "Independent acceptance: rustc exited 1: ^^^^",
+          "hata_ozeti_icinde_error_satiri": true
+        },
+        {
+          "utc": "2026-12-05T16:16:33+00:00",
+          "olay": "retry",
+          "ilk_satir": "REJECT",
+          "hata_ozeti_icinde_error_satiri": false
+        },
+        {
+          "utc": "2026-12-05T16:17:54+00:00",
+          "olay": "blocked",
+          "ilk_satir": "Unexpected or duplicate output path",
+          "hata_ozeti_icinde_error_satiri": false
+        }
+      ],
+      "gelistirici_yanitlari": [
+        {
+          "tur": "tur-2wot0b86",
+          "bayt": 2893,
+          "json_tam": true,
+          "yollar": [
+            "boot/note_text.rs"
+          ],
+          "no_mangle": true,
+          "elle_hesap_yorumu": 0,
+          "sha256": "0feecfd26452d975cd2131f9242fbbf1d5fc37ed1785ddaea7460f4e959b8b82"
+        },
+        {
+          "tur": "tur-ixgnxgv9",
+          "bayt": 2879,
+          "json_tam": true,
+          "yollar": [
+            "boot/note_text.rs"
+          ],
+          "no_mangle": false,
+          "elle_hesap_yorumu": 0,
+          "sha256": "4d727556553c858a29bbb237dd978daee7e2024d66212a161de9c4999292ab26"
+        },
+        {
+          "tur": "tur-1kgxcin0",
+          "bayt": 5146,
+          "json_tam": true,
+          "yollar": [
+            "boot/note_text.rs",
+            "gece/kabul/note_text.rs"
+          ],
+          "no_mangle": true,
+          "elle_hesap_yorumu": 0,
+          "sha256": "a1a5b28134d3a07ee7837b8359f07ea8d0edae1ac1a2902cbe59c87dca2a5124"
+        }
+      ],
+      "inceleyen_yanitlari": [
+        {
+          "tur": "tur-2wot0b86",
+          "asama": "okuma",
+          "bayt": 707,
+          "json_tam": true,
+          "karar": "ACCEPT",
+          "elle_hesap_izi": 0,
+          "sha256": "453fa53e0d009b4b2517bd2cbbde9c37726c1a7569b9baeb92cbd131e2d21c9a"
+        },
+        {
+          "tur": "tur-ixgnxgv9",
+          "asama": "okuma",
+          "bayt": 774,
+          "json_tam": true,
+          "karar": "REJECT",
+          "elle_hesap_izi": 0,
+          "sha256": "8edb5055e3d832e8217d0e82f7b277bffe15dcb3e0f290b79d1ff311c34e411a"
+        }
+      ]
+    },
+    "alpha-note-checksum": {
+      "olaylar": [
+        {
+          "utc": "2026-12-05T16:28:43+00:00",
+          "olay": "retry",
+          "ilk_satir": "Independent acceptance: probe exited 101: 114) panicked at /Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/accept-ioox5vma/src/gece/kabul/../../boot/note_checksum.rs:117:9:",
+          "hata_ozeti_icinde_error_satiri": false
+        },
+        {
+          "utc": "2026-12-05T16:30:22+00:00",
+          "olay": "retry",
+          "ilk_satir": "REJECT",
+          "hata_ozeti_icinde_error_satiri": false
+        },
+        {
+          "utc": "2026-12-05T16:32:26+00:00",
+          "olay": "blocked",
+          "ilk_satir": "Incomplete local model answer",
+          "hata_ozeti_icinde_error_satiri": false
+        }
+      ],
+      "gelistirici_yanitlari": [
+        {
+          "tur": "tur-cysctcqi",
+          "bayt": 4244,
+          "json_tam": true,
+          "yollar": [
+            "boot/note_checksum.rs"
+          ],
+          "no_mangle": false,
+          "elle_hesap_yorumu": 102,
+          "sha256": "05ec9315a8be7795ab96a88e97d36d5da53849273780f2ba6c3a88bc5d38a377"
+        },
+        {
+          "tur": "tur-3t9ihpfr",
+          "bayt": 2418,
+          "json_tam": true,
+          "yollar": [
+            "boot/note_checksum.rs"
+          ],
+          "no_mangle": false,
+          "elle_hesap_yorumu": 40,
+          "sha256": "584a1f65805c0351dfddc46e0d24a76ba104b332cd4f62620bb9104a82fce68f"
+        },
+        {
+          "tur": "tur-q3udokgg",
+          "bayt": 3711,
+          "json_tam": true,
+          "yollar": [
+            "boot/note_checksum.rs"
+          ],
+          "no_mangle": false,
+          "elle_hesap_yorumu": 88,
+          "sha256": "5a6b3156ffb4e16b58f3d3455c5fca1e94968e489f7b416897f30008a4671b41"
+        }
+      ],
+      "inceleyen_yanitlari": [
+        {
+          "tur": "tur-cysctcqi",
+          "asama": "okuma",
+          "bayt": 858,
+          "json_tam": true,
+          "karar": "ACCEPT",
+          "elle_hesap_izi": 16,
+          "sha256": "e07858dc0f0aa141845e53f49b28057563c2cfc14b97d0561fffbb2bf9ff693d"
+        },
+        {
+          "tur": "tur-3t9ihpfr",
+          "asama": "okuma",
+          "bayt": 1062,
+          "json_tam": true,
+          "karar": "REJECT",
+          "elle_hesap_izi": 28,
+          "sha256": "edc205d6948615b4b21279869338004e635ea4c1f32c9d57d7dfe74bfa43cfea"
+        },
+        {
+          "tur": "tur-q3udokgg",
+          "asama": "okuma",
+          "bayt": 1388,
+          "json_tam": false,
+          "karar": null,
+          "elle_hesap_izi": 42,
+          "sha256": "53a867e8e6d78bdb9fdf4f1be39d4fb63557e844d203bf16f517feaf64f3bcd3"
+        }
+      ]
+    },
+    "monitor-budget": {
+      "olaylar": [
+        {
+          "utc": "2026-12-05T16:43:19+00:00",
+          "olay": "retry",
+          "ilk_satir": "Unexpected or duplicate output path",
+          "hata_ozeti_icinde_error_satiri": false
+        }
+      ],
+      "gelistirici_yanitlari": [
+        {
+          "tur": "tur-0da444ef",
+          "bayt": 1846,
+          "json_tam": true,
+          "yollar": [
+            "boot/monitor_budget.rs",
+            "gece/kabul/monitor_budget.rs"
+          ],
+          "no_mangle": false,
+          "elle_hesap_yorumu": 0,
+          "sha256": "30cf106b16d501e0d1b93e3f86c37190f2f6960f1abd85fb980796fdad7fcc26"
+        }
+      ],
+      "inceleyen_yanitlari": []
+    }
+  },
+  "kok_nedenler": {
+    "alpha-note-text": "1. ve 3. taslak #[no_mangle] yazdı (-F unsafe-code altında hata); kuyruğa giden özet hatanın değil notun satırını taşıdı; inceleyen 2. turdaki doğru taslağı kabul sınamasını suçlayarak reddetti; 3. taslak dondurulmuş gece/kabul yolunu da döndürdü.",
+    "alpha-note-checksum": "Geliştirici FNV-1a test sabitlerini elle türetti ve yanlış buldu; son turda inceleyen aynı hesabı yaparken 750 tokenlık yanıt sınırına ulaştı (Incomplete local model answer).",
+    "monitor-budget": "Taslak dondurulmuş gece/kabul yolunu da döndürdü; hata mesajı yolu adlandırmadı."
+  }
+}

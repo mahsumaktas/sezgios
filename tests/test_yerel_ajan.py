@@ -142,12 +142,17 @@ class LocalAgentTest(unittest.TestCase):
                             self.assertFalse((root / "session-link/new").exists())
                         else:
                             self.assertFalse(after_tools)
-                        self.assertEqual([path for path, _ in counted], ["/apply-template", "/tokenize"])
-                        self.assertEqual(counted[0][1], {key: continuation[key] for key in
-                                                        ("messages", "tools", "chat_template_kwargs")})
-                        self.assertEqual(counted[1][1], {"content": "rendered tools and messages",
-                                                         "add_special": True, "parse_special": True})
-                        self.assertEqual(continuation["max_tokens"], 1 if profile == "inkling" else 928)
+                        if agent.local_backend.window(profile) > 8192:
+                            # The 32K window leaves Pi's own budget intact: no server-side recount.
+                            self.assertEqual(counted, [])
+                            self.assertEqual(continuation["max_tokens"], 1800)
+                        else:
+                            self.assertEqual([path for path, _ in counted], ["/apply-template", "/tokenize"])
+                            self.assertEqual(counted[0][1], {key: continuation[key] for key in
+                                                            ("messages", "tools", "chat_template_kwargs")})
+                            self.assertEqual(counted[1][1], {"content": "rendered tools and messages",
+                                                             "add_special": True, "parse_special": True})
+                            self.assertEqual(continuation["max_tokens"], 1 if profile == "inkling" else 928)
                         self.assertEqual(request["model"], alias)
                         self.assertEqual((request.get("temperature"), request.get("chat_template_kwargs")),
                                          (0.1, template))
@@ -168,3 +173,13 @@ class LocalAgentTest(unittest.TestCase):
             finally:
                 server.shutdown()
                 worker.join()
+
+
+class AgentWindowTest(unittest.TestCase):
+    def test_pi_window_matches_the_served_profile(self):
+        expected = {"qwen4-local": 32768, "inkling-unbound": 8192, "bonsai-local": 8192}
+        for alias, size in expected.items():
+            with self.subTest(alias=alias), tempfile.TemporaryDirectory() as folder:
+                agent.configure(Path(folder), "http://127.0.0.1:1/v1", alias)
+                models = json.loads((Path(folder) / "models.json").read_text())
+                self.assertEqual(models["providers"]["sezgios"]["models"][0]["contextWindow"], size)

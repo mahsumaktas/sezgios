@@ -28,6 +28,17 @@ CONTRACT = {
                  'edge case and derive its expected behavior. Return {"verdict":"ACCEPT" or "REJECT",'
                  '"rationale":"..."} with concrete observations. Reject mismatches or insufficient evidence.',
 }
+# Recorded failures on 5 Dec 2026: drafts added #[no_mangle] (an unsafe attribute under the
+# probe's -F unsafe-code), returned the frozen probe path, and spent the answer budget
+# deriving FNV-1a test constants by hand. The verifier blamed the probe for the first.
+DRAFT_RULES = ("Each file becomes a module of an acceptance crate that already sets no_std and forbids "
+               "unsafe code. Write no crate-level #![...] attributes, #[no_mangle], #[export_name], "
+               "#[link_section], extern blocks or unsafe. Unit tests may assert only values stated in the "
+               "task or design, or properties such as bounds, determinism and round trips. Never derive "
+               "hash, checksum or other multi-step arithmetic constants by hand; keep comments short.")
+FROZEN = ("The acceptance probe under gece/kabul/ and the verifier are frozen, trusted and not part of "
+          "the candidate. Attribute compile and test failures to the candidate files. Feedback may "
+          "describe an earlier draft: judge the current candidate.")
 
 
 def unique(pairs):
@@ -99,9 +110,10 @@ def complete(role, folder, messages, deadline):
                 or any(type(token) is not int for token in tokens["tokens"])):
             raise ValueError("Invalid local token response")
         count = len(tokens["tokens"])
-        allowed = min(budget, 8192 - count - 64)
+        limit = local_backend.window(profile)
+        allowed = min(budget, limit - count - 64)
         if allowed < min(budget, 512):
-            raise ValueError(f"Task exceeds the 8192-token window ({count} input tokens)")
+            raise ValueError(f"Task exceeds the {limit}-token window ({count} input tokens)")
         request["max_tokens"] = allowed
         (folder / "request.json").write_text(encode(request), encoding="utf-8")
         result = post(endpoint.port, "/v1/chat/completions", request, deadline)
@@ -142,7 +154,8 @@ def apply_files(reply, paths):
             raise ValueError("Malformed file entry")
         name, content = item["path"], item["content"]
         if not isinstance(name, str) or name not in paths or name in updates:
-            raise ValueError("Unexpected or duplicate output path")
+            raise ValueError(f"Unexpected or duplicate output path {str(name)[:120]!r}. "
+                             f"Return exactly the authorized paths {sorted(paths)}")
         if not isinstance(content, str) or not content.strip() or "\0" in content:
             raise ValueError("Invalid file content")
         data = content.encode("utf-8")
@@ -191,19 +204,31 @@ def ask(role, task, work, handoff, logdir, timeout=420):
                 raise ValueError(f"Missing or oversized source: {name}")
             sources[name] = path.read_text(encoding="utf-8")
     # Long test suites from already accepted modules can crowd the candidate out
-    # of the 8192-token window. Their public contracts are pinned in this checkout.
-    if sum(len(sources[name].encode("utf-8")) for name in context) > 8192:
+    # of the model's window. Their public contracts are pinned in this checkout.
+    if sum(len(sources[name].encode("utf-8")) for name in context) > local_backend.window(DEFAULT_MODELS[role]):
         plan, _ = read_queue(work, (work / "gece/alfa.json").is_file())
         contracts = {name: item["prompt"] for item in plan["tasks"] for name in item["files"]}
         for name in context:
             sources[name] = {"accepted_api": contracts[name],
                              "sha256": hashlib.sha256(context[name].read_bytes()).hexdigest()}
-    rules = "\n".join((ROOT / name).read_text(encoding="utf-8") for name in ("AGENTS.md", "AGENTS.en.md"))
+    # One language is enough for a tool-less draft. Both copies took 5.1 of 5.4 kB of system
+    # text on 5 Dec 2026; notes in both languages come from code.
+    rules = (ROOT / "AGENTS.en.md").read_text(encoding="utf-8")
     instruction = CONTRACT[role]
     if role == "inceleyen" and isinstance(handoff, dict) and handoff.get("stage") == "source_review":
         instruction = ('Read the candidate before execution. Check its contract, ranges, safety and an '
                        'independently chosen input. No test has run yet. ACCEPT means ready for sandbox '
                        'tests. Return {"verdict":"ACCEPT" or "REJECT","rationale":"specific findings"}.')
+    if role == "gelistirici":
+        instruction += (" Authorized paths: " + json.dumps(sorted(paths)) + ". Return exactly these, "
+                        "nothing else. " + DRAFT_RULES)
+    else:
+        instruction += " " + FROZEN
+    if role == "inceleyen":
+        # The blocked checksum review on 5 Dec 2026 ran out of its 750-token answer recomputing FNV-1a.
+        instruction += (" Do not recompute hash, checksum or multi-step arithmetic by hand: the frozen gate "
+                        "checks values. Keep the rationale under 120 words. Reject drafts that break these "
+                        "rules: " + DRAFT_RULES)
     system = ("You are the " + role + " in SezgiOS. Use the supplied task, sources and gate observations. "
               "No tools. Never claim to have run commands. Return one JSON object. "
               "Give only the final visible answer. " + instruction + "\n" + rules)

@@ -1,0 +1,134 @@
+[
+  {
+    "ctx": 8192,
+    "kv": "f16",
+    "once": {
+      "rss_mib": 21,
+      "swapusage": "total = 19456.00M  used = 18302.69M  free = 1153.31M  (encrypted)",
+      "swapouts": 83070373
+    },
+    "hazir_s": 8.1,
+    "hazir_bellek": {
+      "rss_mib": 9096,
+      "swapusage": "total = 19456.00M  used = 18240.00M  free = 1216.00M  (encrypted)",
+      "swapouts": 83070977
+    },
+    "istem_token": 7972,
+    "istek_s": 18.2,
+    "cevap": "7319",
+    "hatirladi": true,
+    "istem_tok_s": 442.1,
+    "uretim_tok_s": 28.3,
+    "sonra_bellek": {
+      "rss_mib": 9245,
+      "swapusage": "total = 19456.00M  used = 18365.69M  free = 1090.31M  (encrypted)",
+      "swapouts": 83090797
+    },
+    "durum": "tamam",
+    "kv_satirlari": [],
+    "sonra_sistem": {
+      "rss_mib": 14,
+      "swapusage": "total = 19456.00M  used = 18365.69M  free = 1090.31M  (encrypted)",
+      "swapouts": 83090797
+    }
+  },
+  {
+    "ctx": 16384,
+    "kv": "f16",
+    "once": {
+      "rss_mib": 14,
+      "swapusage": "total = 19456.00M  used = 18365.69M  free = 1090.31M  (encrypted)",
+      "swapouts": 83090797
+    },
+    "hazir_s": 3.0,
+    "hazir_bellek": {
+      "rss_mib": 16988,
+      "swapusage": "total = 19456.00M  used = 18386.50M  free = 1069.50M  (encrypted)",
+      "swapouts": 83093705
+    },
+    "istem_token": 16182,
+    "istek_s": 42.1,
+    "cevap": "7319",
+    "hatirladi": true,
+    "istem_tok_s": 385.8,
+    "uretim_tok_s": 22.7,
+    "sonra_bellek": {
+      "rss_mib": 16418,
+      "swapusage": "total = 19456.00M  used = 19082.50M  free = 373.50M  (encrypted)",
+      "swapouts": 83163305
+    },
+    "durum": "tamam",
+    "kv_satirlari": [],
+    "sonra_sistem": {
+      "rss_mib": 13,
+      "swapusage": "total = 19456.00M  used = 19058.50M  free = 397.50M  (encrypted)",
+      "swapouts": 83163305
+    }
+  },
+  {
+    "ctx": 32768,
+    "kv": "f16",
+    "once": {
+      "rss_mib": 14,
+      "swapusage": "total = 19456.00M  used = 19050.50M  free = 405.50M  (encrypted)",
+      "swapouts": 83163305
+    },
+    "hazir_s": 4.0,
+    "hazir_bellek": {
+      "rss_mib": 16418,
+      "swapusage": "total = 19456.00M  used = 19028.38M  free = 427.62M  (encrypted)",
+      "swapouts": 83163937
+    },
+    "istem_token": 32571,
+    "istek_s": 87.5,
+    "cevap": "7319",
+    "hatirladi": true,
+    "istem_tok_s": 372.9,
+    "uretim_tok_s": 27.6,
+    "sonra_bellek": {
+      "rss_mib": 16513,
+      "swapusage": "total = 20480.00M  used = 18932.75M  free = 1547.25M  (encrypted)",
+      "swapouts": 83207493
+    },
+    "durum": "tamam",
+    "kv_satirlari": [],
+    "sonra_sistem": {
+      "rss_mib": 12,
+      "swapusage": "total = 20480.00M  used = 18976.94M  free = 1503.06M  (encrypted)",
+      "swapouts": 83210321
+    }
+  },
+  {
+    "ctx": 32768,
+    "kv": "q8_0",
+    "once": {
+      "rss_mib": 13,
+      "swapusage": "total = 20480.00M  used = 18968.94M  free = 1511.06M  (encrypted)",
+      "swapouts": 83210321
+    },
+    "hazir_s": 2.5,
+    "hazir_bellek": {
+      "rss_mib": 18020,
+      "swapusage": "total = 20480.00M  used = 18968.94M  free = 1511.06M  (encrypted)",
+      "swapouts": 83210321
+    },
+    "istem_token": 32571,
+    "istek_s": 80.7,
+    "cevap": "7319",
+    "hatirladi": true,
+    "istem_tok_s": 404.2,
+    "uretim_tok_s": 29.5,
+    "sonra_bellek": {
+      "rss_mib": 17435,
+      "swapusage": "total = 19456.00M  used = 18281.62M  free = 1174.38M  (encrypted)",
+      "swapouts": 83252113
+    },
+    "durum": "tamam",
+    "kv_satirlari": [],
+    "sonra_sistem": {
+      "rss_mib": 13,
+      "swapusage": "total = 19456.00M  used = 18281.62M  free = 1174.38M  (encrypted)",
+      "swapouts": 83252113
+    }
+  }
+]

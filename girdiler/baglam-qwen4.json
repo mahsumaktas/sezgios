@@ -1,0 +1,13 @@
+{
+  "server": "~/.local/share/sezgios/runtime/llama-b13002/llama-server",
+  "model": "~/Models/sezgios/Qwen4-35B-A3B-GGUF/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+  "alias": "qwen4-local",
+  "kilit": "~/.cache/sezgios/local-backend.lock",
+  "cevap_token": 128,
+  "yapilandirmalar": [
+    {"ctx": 8192},
+    {"ctx": 16384},
+    {"ctx": 32768},
+    {"ctx": 32768, "kv": "q8_0"}
+  ]
+}

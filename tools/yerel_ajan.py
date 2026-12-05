@@ -10,8 +10,10 @@ import sys
 import tempfile
 
 if __package__:
+    from . import local_backend
     from .local_backend import PROFILES, backend, doctor
 else:
+    import local_backend
     from local_backend import PROFILES, backend, doctor
 
 
@@ -52,7 +54,8 @@ def instructions(role, language):
 
 
 def configure(directory, url, alias):
-    model = {"id": alias, "input": ["text"], "reasoning": False, "contextWindow": 8192,
+    profile = next((name for name, value in local_backend.LOCAL_ALIASES.items() if value == alias), "inkling")
+    model = {"id": alias, "input": ["text"], "reasoning": False, "contextWindow": local_backend.window(profile),
              "maxTokens": 1800, "compat": {"supportsStore": False, "supportsDeveloperRole": False,
                                            "supportsReasoningEffort": False, "maxTokensField": "max_tokens"},
              "samplingParams": {"temperature": 0.1, "chat_template_kwargs":

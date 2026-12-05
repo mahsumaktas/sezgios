@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-05T17:48:23.841595+00:00", "gecen_ns": 35375, "olay": "kayit_acildi", "neden": "Önceki koşu 20261205T174728Z-e94f7ccc81ba istemi kırpmadığı için dört yapılandırmada da 400 aldı; istem artık hedef token altına kırpılıyor. Soru ve beklenti aynı: 16K takassız ve 7319 doğru; 32K f16 sınırda, q8_0 KV ile takassız."}
+{"sira": 2, "utc": "2026-12-05T17:48:23.871129+00:00", "gecen_ns": 29593917, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "21680f5fac75fb391b59dff336dd07e56fb1de9abad07ba99bfcc3fd5fb081ca", "girdi.json": "ca91acfce738f1acac9e80d3a853be0f37507cb464883fe20fef183c52b8bd93", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-05T17:48:23.871497+00:00", "gecen_ns": 29941917, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-05T17:52:32.606945+00:00", "gecen_ns": 248764422958, "olay": "deney_bitti", "cikis_kodu": 0}

@@ -1,0 +1,4 @@
+{"ctx": 8192, "kv": "f16", "durum": "tamam", "istem_token": 7972, "hatirladi": true, "istem_tok_s": 442.1, "uretim_tok_s": 28.3}
+{"ctx": 16384, "kv": "f16", "durum": "tamam", "istem_token": 16182, "hatirladi": true, "istem_tok_s": 385.8, "uretim_tok_s": 22.7}
+{"ctx": 32768, "kv": "f16", "durum": "tamam", "istem_token": 32571, "hatirladi": true, "istem_tok_s": 372.9, "uretim_tok_s": 27.6}
+{"ctx": 32768, "kv": "q8_0", "durum": "tamam", "istem_token": 32571, "hatirladi": true, "istem_tok_s": 404.2, "uretim_tok_s": 29.5}

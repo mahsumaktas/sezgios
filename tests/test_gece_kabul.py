@@ -132,3 +132,23 @@ class Acceptance(unittest.TestCase):
         ok, detail = self.verify()
         self.assertFalse(ok)
         self.assertIn("noncanonical path", detail)
+
+    @unittest.skipUnless(os.uname().sysname == "Darwin", "requires real macOS Seatbelt")
+    def test_rejected_unsafe_attribute_reports_the_first_compiler_error(self):
+        self.source.write_text("#[no_mangle]\npub fn value() -> u8 { 4 }\n")
+        self.probe.write_text(self.probe.read_text() + "\n#[cfg(test)] fn confinement() {}\n")
+        ok, detail = self.verify()
+        self.assertFalse(ok)
+        self.assertIn("error", detail)
+        self.assertIn("#[no_mangle]", detail)
+
+    def test_digest_keeps_failed_assertion_values_and_falls_back_to_tail(self):
+        output = ("running 2 tests\ntest sample::unit ... FAILED\n" + "noise\n" * 200 +
+                  "thread 'sample::unit' panicked at boot/sample.rs:3:20:\n"
+                  "assertion `left == right` failed\n  left: 4\n right: 3\n" + "trailer\n" * 200)
+        digest = gate._digest(output)
+        self.assertIn("test sample::unit ... FAILED", digest)
+        self.assertIn("left: 4", digest)
+        self.assertIn("right: 3", digest)
+        self.assertNotIn("noise", digest)
+        self.assertEqual(gate._digest("x" * 1000), "x" * 450)

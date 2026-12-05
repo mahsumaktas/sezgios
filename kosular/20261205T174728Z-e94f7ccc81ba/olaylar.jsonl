@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-05T17:47:28.672093+00:00", "gecen_ns": 18708, "olay": "kayit_acildi", "neden": "Soru: Qwen4 penceresi 8K'dan 16K ve 32K'ya çıkınca 32 GiB M5'te takasa düşmeden açılır ve istemin başındaki 7319 değerini hatırlar mı? Beklenti: 16K takassız ve doğru; 32K f16 sınırda, q8_0 KV ile takassız."}
+{"sira": 2, "utc": "2026-12-05T17:47:28.695023+00:00", "gecen_ns": 22958208, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "59de5fb062eb834f75c18f70955cc3a7e377f724dd59817f9899bc459828091f", "girdi.json": "ca91acfce738f1acac9e80d3a853be0f37507cb464883fe20fef183c52b8bd93", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-05T17:47:28.695157+00:00", "gecen_ns": 23083833, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-05T17:47:54.832800+00:00", "gecen_ns": 26160656375, "olay": "deney_bitti", "cikis_kodu": 1}

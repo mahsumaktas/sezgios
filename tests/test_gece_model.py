@@ -71,6 +71,28 @@ class GeceModelTest(unittest.TestCase):
                 self.ask("gelistirici", {"files": files})
             self.assertFalse((self.work / "boot").exists())
 
+    def test_developer_is_told_its_paths_and_unexpected_path_names_both(self):
+        code = "pub fn unit() -> u8 { 1 }\n"
+        with self.assertRaisesRegex(ValueError, r"'gece/kabul/pure.rs'.*\['boot/pure.rs'\]"):
+            self.ask("gelistirici", {"files": [{"path": "boot/pure.rs", "content": code},
+                                               {"path": "gece/kabul/pure.rs", "content": code}]})
+        self.assertFalse((self.work / "boot").exists())
+        system = json.loads(next(self.logs.glob("gelistirici-*/request.json")).read_text())["messages"][0]["content"]
+        self.assertIn('Authorized paths: ["boot/pure.rs"]', system)
+        self.assertIn("#[no_mangle]", system)
+        self.assertIn("Never derive hash, checksum", system)
+        self.assertIn("# Working in this project", system)
+        self.assertNotIn("# Projede çalışma", system)
+
+    def test_verifier_treats_probe_as_frozen(self):
+        (self.work / "boot").mkdir()
+        (self.work / "boot/pure.rs").write_text("pub fn unit() {}")
+        self.ask("inceleyen", {"verdict": "ACCEPT", "rationale": "Safe"}, {"stage": "source_review"})
+        system = json.loads(next(self.logs.glob("inceleyen-*/request.json")).read_text())["messages"][0]["content"]
+        self.assertIn("frozen, trusted and not part of the candidate", system)
+        self.assertIn("judge the current candidate", system)
+        self.assertIn("Do not recompute hash, checksum", system)
+
     def test_resumed_developer_records_identical_file_without_rewriting(self):
         path = self.work / "boot/pure.rs"
         reply = {"files": [{"path": "boot/pure.rs", "content": "pub fn unit() {}\n"}]}
@@ -123,6 +145,19 @@ class GeceModelTest(unittest.TestCase):
              self.assertRaisesRegex(ValueError, "8192"):
             model.complete("mimar", self.logs, [], 10)
         self.assertEqual(post.call_count, 2)
+
+    def test_window_follows_the_role_profile(self):
+        self.logs.mkdir()
+        alias = local.LOCAL_ALIASES["qwen4"]
+        reply = {"model": alias, "choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]}
+        with patch.object(local, "backend", return_value=contextlib.nullcontext(("http://127.0.0.1:123/v1", alias))), \
+             patch.object(model, "post", side_effect=[{"prompt": "long"}, {"tokens": [0] * 9000}, reply]):
+            model.complete("gelistirici", self.logs, [], 10)
+        self.assertEqual(json.loads((self.logs / "request.json").read_text())["max_tokens"], 3300)
+        with patch.object(local, "backend", return_value=contextlib.nullcontext(("http://127.0.0.1:123/v1", alias))), \
+             patch.object(model, "post", side_effect=[{"prompt": "long"}, {"tokens": [0] * 32300}]), \
+             self.assertRaisesRegex(ValueError, "32768-token window"):
+            model.complete("gelistirici", self.logs, [], 10)
 
     def test_private_model_lock_is_never_created(self):
         lock = self.work / "missing-parent" / "absent.lock"

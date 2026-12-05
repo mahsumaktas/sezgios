@@ -1,0 +1,25 @@
+{
+  "sema": 1,
+  "kimlik": "20261205T174728Z-e94f7ccc81ba",
+  "durum": "hatali",
+  "cikis_kodu": 1,
+  "bitis_utc": "2026-12-05T17:47:54.833435+00:00",
+  "gecen_ns": 26161239792,
+  "sha256": {
+    "baslangic.json": "9fc6f712e2cdea7eb7c9a301aa32a093bd5c27e2c735b2386b8d12ae82115a74",
+    "calisma/deney.py": "59de5fb062eb834f75c18f70955cc3a7e377f724dd59817f9899bc459828091f",
+    "calisma/girdi.json": "ca91acfce738f1acac9e80d3a853be0f37507cb464883fe20fef183c52b8bd93",
+    "ciktilar/olcumler.jsonl": "5bdd595e566a48ba8beb2dfe1a8dc16e31aa158aafe726c6e1b6a5be21903fde",
+    "ciktilar/sonuc.json": "22e857960e7241714d23a994d89e1d6baf88dc4c122c5fcb7ccd49d5ec959d70",
+    "ciktilar/sunucu-16384-f16.log": "3b0cede0fd6df54edacdcdac41f1fbc09b705795a8b6e29968907da99cb2fa7b",
+    "ciktilar/sunucu-32768-f16.log": "d91ae5948dc75a0352a53dddbc4de889af0b175b7441597e4681e4ad371e7fe2",
+    "ciktilar/sunucu-32768-q8_0.log": "519a7206f04fa0f3526099df31284c58e0a9fffa39dfda26a7dab0a7270720ac",
+    "ciktilar/sunucu-8192-f16.log": "20834c96f5d493e609e1441103ad626a5b6cbb0c8546a8086f5a62979b9fc857",
+    "deney.py": "59de5fb062eb834f75c18f70955cc3a7e377f724dd59817f9899bc459828091f",
+    "girdi.json": "ca91acfce738f1acac9e80d3a853be0f37507cb464883fe20fef183c52b8bd93",
+    "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9",
+    "olaylar.jsonl": "fff34408d53ac981dc5e9d947d3eca229a17a0a59a6093499bdad68855b4f7dd",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "fa37d72f3091cd80d615c57c641d71741d633109d80706bdecac2e056eeec6ef"
+  }
+}
