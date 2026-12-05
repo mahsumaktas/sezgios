@@ -128,6 +128,7 @@ class Acceptance(unittest.TestCase):
         self.assertIn("timed out", detail)
         self.assertFalse(list((self.root / ".sezgios").glob("accept-*")))
 
+    @unittest.skipUnless(os.uname().sysname == "Darwin", "the gate refuses every source without macOS sandbox-exec")
     def test_link_rejected(self):
         self.source.unlink()
         self.source.symlink_to(self.probe)
