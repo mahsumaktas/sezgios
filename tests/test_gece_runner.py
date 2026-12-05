@@ -116,6 +116,23 @@ class NightQueueTests(unittest.TestCase):
         events = (self.folder / "olaylar.jsonl").read_text()
         self.assertIn('"event": "yeni-tur", "detail": "2/2 first"', events)
 
+    def test_unusable_architect_answer_falls_back_to_qwen4_design(self):
+        profiles = []
+
+        def model(role, task, work, handoff, logs, profile=None):
+            if role == "mimar":
+                profiles.append(profile)
+                if profile is None:
+                    raise ValueError("Incomplete local model answer")
+            return self.model(role, task, work, handoff, logs)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = gece.drive(self.root, self.folder, model=model, check=self.gate)
+        self.assertEqual(code, 0)
+        self.assertEqual(profiles, [None, "qwen4"] * 3)
+        events = (self.folder / "olaylar.jsonl").read_text()
+        self.assertEqual(events.count('"event": "mimar-yedek"'), 3)
+
     def test_rounds_are_bounded(self):
         self.bad.add("first")
         with contextlib.redirect_stdout(io.StringIO()):

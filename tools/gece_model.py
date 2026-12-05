@@ -90,8 +90,10 @@ def post(port, path, data, deadline):
         conn.close()
 
 
-def complete(role, folder, messages, deadline):
-    profile = DEFAULT_MODELS[role]
+def complete(role, folder, messages, deadline, profile=None):
+    profile = profile or DEFAULT_MODELS[role]
+    if profile not in ("inkling", "qwen4"):
+        raise ValueError("Unattended runs use the installed inkling or qwen4 profile")
     alias = local_backend.INKLING if profile == "inkling" else local_backend.LOCAL_ALIASES[profile]
     budget = {"mimar": 650, "gelistirici": 3300, "inceleyen": 750}[role]
     kwargs = {"reasoning_effort": "none"} if profile == "inkling" else {"enable_thinking": False}
@@ -181,7 +183,7 @@ def apply_files(reply, paths):
     return changes
 
 
-def ask(role, task, work, handoff, logdir, timeout=420):
+def ask(role, task, work, handoff, logdir, timeout=420, profile=None):
     """Write one role's evidence and return design, observed file hashes, or verdict LF rationale."""
     if role not in CONTRACT or not 0 < timeout <= 900:
         raise ValueError("Unknown role or invalid timeout")
@@ -206,7 +208,7 @@ def ask(role, task, work, handoff, logdir, timeout=420):
             sources[name] = path.read_text(encoding="utf-8")
     # Long test suites from already accepted modules can crowd the candidate out
     # of the model's window. Their public contracts are pinned in this checkout.
-    if sum(len(sources[name].encode("utf-8")) for name in context) > local_backend.window(DEFAULT_MODELS[role]):
+    if sum(len(sources[name].encode("utf-8")) for name in context) > local_backend.window(profile or DEFAULT_MODELS[role]):
         plan, _ = read_queue(work, (work / "gece/alfa.json").is_file())
         contracts = {name: item["prompt"] for item in plan["tasks"] for name in item["files"]}
         for name in context:
@@ -236,7 +238,8 @@ def ask(role, task, work, handoff, logdir, timeout=420):
     prompt = encode({"task": task, "sources": sources, "handoff": handoff})
     if len(prompt.encode()) > 64000:
         raise ValueError("Oversized local task packet")
-    reply = complete(role, folder, [{"role": "system", "content": system}, {"role": "user", "content": prompt}], deadline)
+    reply = complete(role, folder, [{"role": "system", "content": system}, {"role": "user", "content": prompt}], deadline,
+                     profile)
     if not isinstance(reply, dict):
         raise ValueError("Expected a role result object")
     if role == "mimar" and set(reply) == {"design"}:

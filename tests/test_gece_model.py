@@ -160,6 +160,17 @@ class GeceModelTest(unittest.TestCase):
              self.assertRaisesRegex(ValueError, "32768-token window"):
             model.complete("gelistirici", self.logs, [], 10)
 
+    def test_architect_can_run_on_qwen4_but_not_on_other_profiles(self):
+        self.logs.mkdir()
+        alias = local.LOCAL_ALIASES["qwen4"]
+        reply = {"model": alias, "choices": [{"finish_reason": "stop", "message": {"content": '{"design":"d"}'}}]}
+        with patch.object(local, "backend", return_value=contextlib.nullcontext(("http://127.0.0.1:123/v1", alias))) as backend, \
+             patch.object(model, "post", side_effect=[{"prompt": "p"}, {"tokens": [0] * 9000}, reply]):
+            model.complete("mimar", self.logs, [], 10, profile="qwen4")
+        self.assertEqual(backend.call_args.args[0], "qwen4")
+        with self.assertRaisesRegex(ValueError, "installed inkling or qwen4"):
+            model.complete("mimar", self.logs, [], 10, profile="bonsai")
+
     def test_private_model_lock_is_never_created(self):
         lock = self.work / "missing-parent" / "absent.lock"
         with patch.object(local, "LOCK", lock), self.assertRaises(FileNotFoundError):

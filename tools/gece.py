@@ -194,7 +194,13 @@ def evaluate(folder, state, task, item, model, check, guest):
     handoff = {"feedback": item.get("feedback", "")}
     if item["stage"] == "design":
         emit(folder, name, "mimar")
-        item["design"] = model("mimar", task, work, handoff, evidence / "mimar")
+        try:
+            item["design"] = model("mimar", task, work, handoff, evidence / "mimar")
+        except ValueError as error:
+            # On 5 Dec 2026 Inkling returned the same 11 kB loop of template tokens in three
+            # attempts for alpha-note-app. A low-temperature retry repeats it; Qwen4 designs instead.
+            emit(folder, name, "mimar-yedek", str(error)[:300])
+            item["design"] = model("mimar", task, work, handoff, evidence / "mimar-yedek", profile="qwen4")
         item["stage"] = "develop"
         save(folder, state)
     handoff["design"] = item["design"]
