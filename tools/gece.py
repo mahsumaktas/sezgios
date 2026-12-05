@@ -48,11 +48,13 @@ def stamp():
 
 
 def atomic(path, data):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as f:
-        f.write(data)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(f.name, path)
+    payload = data.encode("utf-8") if isinstance(data, str) else data
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        handle.write(payload)
+        handle.flush()
+        os.fsync(handle.fileno())
+        temporary = handle.name
+    os.replace(temporary, path)
 
 
 def save(folder, state):
@@ -103,7 +105,8 @@ def begin(folder, state, task, item):
             if source.is_file() and source == source.resolve() and source.stat().st_size <= 48000:
                 destination = work / name
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                atomic(destination, source.read_text())
+                # read_text() would turn CRLF into LF and reject bytes that are not UTF-8.
+                atomic(destination, source.read_bytes())
     item.update(attempt=attempt.relative_to(folder).as_posix(), stage="design" if not item.get("design") else "develop")
     save(folder, state)
     emit(folder, task["id"], "deneme", item["attempt"])

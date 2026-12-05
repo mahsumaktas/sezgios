@@ -208,3 +208,15 @@ class NightQueueTests(unittest.TestCase):
             self.assertEqual(self.run_queue(alpha=True), 0)
             self.assertEqual(len(attempts), 3)
             self.assertEqual(self.events, events)
+
+    def test_carried_draft_keeps_crlf_bytes(self):
+        state = gece.new_state(self.root, self.folder, "fingerprint")
+        task = self.tasks[0]
+        previous = self.folder / "denemeler/first/tur-old/calisma/boot"
+        previous.mkdir(parents=True)
+        payload = b"pub fn raw() {\r\n    let x = 1;\r\n}\r\n"
+        (previous / "first.rs").write_bytes(payload)
+        item = {"stage": "retry", "attempt": "denemeler/first/tur-old"}
+        gece.begin(self.folder, state, task, item)
+        copied = gece.current_work(self.folder, item) / task["files"][0]
+        self.assertEqual(copied.read_bytes(), payload)
