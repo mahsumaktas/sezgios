@@ -1,0 +1,21 @@
+{
+  "sema": 1,
+  "kimlik": "20261205T000556Z-e9ff8a1b5613",
+  "durum": "basarili",
+  "cikis_kodu": 0,
+  "bitis_utc": "2026-12-05T00:05:57.066586+00:00",
+  "gecen_ns": 96010209,
+  "sha256": {
+    "baslangic.json": "379f84195d17dd542876585dc7ae1b749eff7331c449caa5f756130c3d31d57e",
+    "calisma/deney.py": "db2343c4ee3754faed7828c00366ce61fbfc5f708e40d2c054a003bb10589bf1",
+    "calisma/girdi.json": "04c2eb648498cce8742e88a53db03a0b09f8b8c5f44410d31b04fb449706ac45",
+    "ciktilar/kararlar.jsonl": "5fcdb94bbee35ed3945eab753ca51f4bd100f3b0a3d3d563d1eb9077b665ca9d",
+    "ciktilar/sonuc.json": "ac7f831b12fc846d8b2b49513861afe088a842b1feb8f3df42d43ec04b5709ab",
+    "deney.py": "db2343c4ee3754faed7828c00366ce61fbfc5f708e40d2c054a003bb10589bf1",
+    "girdi.json": "04c2eb648498cce8742e88a53db03a0b09f8b8c5f44410d31b04fb449706ac45",
+    "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9",
+    "olaylar.jsonl": "dce8f9021fb5aee73b5a3bb8578723cc717e7ba8b826bf53f11d72d7c6f027f5",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "1670cb9a66b857645e7fa3ddc199bf1e8977f80e0b3fbbce7e09630c0bc063dd"
+  }
+}

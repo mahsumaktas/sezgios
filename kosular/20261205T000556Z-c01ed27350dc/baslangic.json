@@ -1,0 +1,24 @@
+{
+  "sema": 1,
+  "kimlik": "20261205T000556Z-c01ed27350dc",
+  "onceki": null,
+  "neden": "Kuyruk seçimi ayrıldıktan sonra referans koşunun her kararı ve sonucu aynı mı?",
+  "baslangic_utc": "2026-12-05T00:05:56.970613+00:00",
+  "kaynak": "deneyler/cpu_odunc.py",
+  "girdi": "girdiler/ornek.json",
+  "sistem": "Darwin",
+  "surum": "27.2.0",
+  "mimari": "arm64",
+  "python": "3.15.2",
+  "yorumlayici": "CPython",
+  "komut": [
+    "python3.15",
+    "-I",
+    "-B",
+    "-u",
+    "calisma/deney.py",
+    "calisma/girdi.json"
+  ],
+  "git_commit": "8f90e79e8d1474974666fa3ed1a6c872ce562779",
+  "kaynak_degisik": false
+}

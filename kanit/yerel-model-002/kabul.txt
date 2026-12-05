@@ -1,0 +1,151 @@
+$ git rev-parse HEAD
+8f90e79e8d1474974666fa3ed1a6c872ce562779
+exit 0
+$ /usr/bin/python3 --version
+Python 3.9.6
+exit 0
+$ /usr/bin/python3 -m unittest discover -s tests -v
+test_bos_dilimde_diger_kuyruktaki_isi_aciklar (test_cpu_odunc.OduncTesti) ... ok
+test_eski_deneyle_bire_bir (test_cpu_odunc.OduncTesti) ... ok
+test_farkli_kuyruk_uzunluklari (test_cpu_odunc.OduncTesti) ... ok
+test_politika_dosyasiz_karar_verir_kuyruga_dokunmaz (test_cpu_odunc.OduncTesti) ... ok
+test_yanlis_beklenti (test_cpu_odunc.OduncTesti) ... ok
+test_ceviriler_ayni_ham_kanita_baglanir (test_docs.BelgeTesti) ... ok
+test_dil_ciftleri_ve_karsilikli_baglantilar (test_docs.BelgeTesti) ... ok
+test_yerel_baglantilar (test_docs.BelgeTesti) ... ok
+test_basarili_kararlar (test_kayit.KayitTesti) ... ok
+test_degisiklik_eksik_ve_fazla_dosya (test_kayit.KayitTesti) ... ok
+test_girdiyi_yazan_deneyin_asli_korunur (test_kayit.KayitTesti) ... ok
+test_hata_ve_kaniti (test_kayit.KayitTesti) ... ok
+test_son_ozeti_olmayan_kosu (test_kayit.KayitTesti) ... ok
+test_tekrar_eski_kaynagi_kullanir (test_kayit.KayitTesti) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.394s
+
+OK
+exit 0
+$ python3 --version
+Python 3.15.2
+exit 0
+$ python3 -m unittest discover -s tests -v
+test_bos_dilimde_diger_kuyruktaki_isi_aciklar (test_cpu_odunc.OduncTesti.test_bos_dilimde_diger_kuyruktaki_isi_aciklar) ... ok
+test_eski_deneyle_bire_bir (test_cpu_odunc.OduncTesti.test_eski_deneyle_bire_bir) ... ok
+test_farkli_kuyruk_uzunluklari (test_cpu_odunc.OduncTesti.test_farkli_kuyruk_uzunluklari) ... ok
+test_politika_dosyasiz_karar_verir_kuyruga_dokunmaz (test_cpu_odunc.OduncTesti.test_politika_dosyasiz_karar_verir_kuyruga_dokunmaz) ... ok
+test_yanlis_beklenti (test_cpu_odunc.OduncTesti.test_yanlis_beklenti) ... ok
+test_ceviriler_ayni_ham_kanita_baglanir (test_docs.BelgeTesti.test_ceviriler_ayni_ham_kanita_baglanir) ... ok
+test_dil_ciftleri_ve_karsilikli_baglantilar (test_docs.BelgeTesti.test_dil_ciftleri_ve_karsilikli_baglantilar) ... ok
+test_yerel_baglantilar (test_docs.BelgeTesti.test_yerel_baglantilar) ... ok
+test_basarili_kararlar (test_kayit.KayitTesti.test_basarili_kararlar) ... ok
+test_degisiklik_eksik_ve_fazla_dosya (test_kayit.KayitTesti.test_degisiklik_eksik_ve_fazla_dosya) ... ok
+test_girdiyi_yazan_deneyin_asli_korunur (test_kayit.KayitTesti.test_girdiyi_yazan_deneyin_asli_korunur) ... ok
+test_hata_ve_kaniti (test_kayit.KayitTesti.test_hata_ve_kaniti) ... ok
+test_son_ozeti_olmayan_kosu (test_kayit.KayitTesti.test_son_ozeti_olmayan_kosu) ... ok
+test_tekrar_eski_kaynagi_kullanir (test_kayit.KayitTesti.test_tekrar_eski_kaynagi_kullanir) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.108s
+
+OK
+exit 0
+$ python3 kayit.py dogrula 20261204T232839Z-133538239a37
+11 dosya doğrulandı. Deney sonucu: basarili.
+exit 0
+$ python3 kayit.py dogrula 20261204T232839Z-6aa26d927350
+11 dosya doğrulandı. Deney sonucu: hatali.
+exit 0
+$ python3 kayit.py dogrula 20261204T232843Z-3aa08fb7b4bf
+11 dosya doğrulandı. Deney sonucu: basarili.
+exit 0
+$ python3 kayit.py dogrula 20261204T235154Z-31b6a79313d7
+9 dosya doğrulandı. Deney sonucu: hatali.
+exit 0
+$ python3 kayit.py dogrula 20261204T235448Z-975e0dbe3a3e
+11 dosya doğrulandı. Deney sonucu: basarili.
+exit 0
+$ python3 kayit.py dogrula 20261204T235448Z-eebf365e1585
+11 dosya doğrulandı. Deney sonucu: basarili.
+exit 0
+$ python3 kayit.py dogrula 20261204T235453Z-64d0bdf37500
+11 dosya doğrulandı. Deney sonucu: basarili.
+exit 0
+$ python3 kayit.py dogrula 20261205T000556Z-c01ed27350dc
+11 dosya doğrulandı. Deney sonucu: basarili.
+exit 0
+$ python3 kayit.py dogrula 20261205T000556Z-e9ff8a1b5613
+11 dosya doğrulandı. Deney sonucu: basarili.
+exit 0
+$ cmp kosular/20261204T235448Z-975e0dbe3a3e/ciktilar/kararlar.jsonl kosular/20261205T000556Z-c01ed27350dc/ciktilar/kararlar.jsonl
+exit 0
+$ cmp kosular/20261204T235448Z-975e0dbe3a3e/ciktilar/sonuc.json kosular/20261205T000556Z-c01ed27350dc/ciktilar/sonuc.json
+exit 0
+$ cmp kosular/20261204T235448Z-eebf365e1585/ciktilar/kararlar.jsonl kosular/20261205T000556Z-e9ff8a1b5613/ciktilar/kararlar.jsonl
+exit 0
+$ cmp kosular/20261204T235448Z-eebf365e1585/ciktilar/sonuc.json kosular/20261205T000556Z-e9ff8a1b5613/ciktilar/sonuc.json
+exit 0
+$ rg --files -t py
+deneyler/cpu_odunc.py
+deneyler/sabit_cpu.py
+tests/test_kayit.py
+tests/test_docs.py
+tests/test_cpu_odunc.py
+kayit.py
+exit 0
+$ rg --files --no-ignore -t py kosular
+kosular/20261205T000556Z-c01ed27350dc/calisma/deney.py
+kosular/20261205T000556Z-c01ed27350dc/deney.py
+kosular/20261205T000556Z-c01ed27350dc/kayit.py
+kosular/20261204T232843Z-3aa08fb7b4bf/calisma/deney.py
+kosular/20261204T232843Z-3aa08fb7b4bf/deney.py
+kosular/20261204T232843Z-3aa08fb7b4bf/kayit.py
+kosular/20261204T235154Z-31b6a79313d7/kayit.py
+kosular/20261204T235154Z-31b6a79313d7/deney.py
+kosular/20261204T235453Z-64d0bdf37500/kayit.py
+kosular/20261204T235453Z-64d0bdf37500/calisma/deney.py
+kosular/20261204T235453Z-64d0bdf37500/deney.py
+kosular/20261204T235448Z-975e0dbe3a3e/kayit.py
+kosular/20261204T235154Z-31b6a79313d7/calisma/deney.py
+kosular/20261204T235448Z-975e0dbe3a3e/deney.py
+kosular/20261205T000556Z-e9ff8a1b5613/deney.py
+kosular/20261205T000556Z-e9ff8a1b5613/kayit.py
+kosular/20261204T232839Z-6aa26d927350/kayit.py
+kosular/20261204T232839Z-6aa26d927350/deney.py
+kosular/20261204T235448Z-eebf365e1585/deney.py
+kosular/20261204T235448Z-eebf365e1585/kayit.py
+kosular/20261204T235448Z-975e0dbe3a3e/calisma/deney.py
+kosular/20261204T232839Z-133538239a37/deney.py
+kosular/20261204T232839Z-133538239a37/kayit.py
+kosular/20261205T000556Z-e9ff8a1b5613/calisma/deney.py
+kosular/20261204T232839Z-133538239a37/calisma/deney.py
+kosular/20261204T235448Z-eebf365e1585/calisma/deney.py
+kosular/20261204T232839Z-6aa26d927350/calisma/deney.py
+exit 0
+active_python_files 6 archive_python_files 27
+$ rg -n '^def (choose_queue|simulate)\(' deneyler/
+deneyler/cpu_odunc.py:7:def choose_queue(policy, reserved, queues):
+deneyler/cpu_odunc.py:17:def simulate(policy, kuyruklar, log):
+exit 0
+$ rg --no-ignore -n B3 kosular/20261205T000556Z-c01ed27350dc/ciktilar/kararlar.jsonl
+9:{"politika": "sabit", "dilim": 9, "ayrilan": "B", "calisan": "B", "is": "B3", "bekleme": 8, "neden": "Dilim B kuyruğuna ayrıldı. İlk iş işlendi."}
+17:{"politika": "odunc", "dilim": 8, "ayrilan": "A", "calisan": "B", "is": "B3", "bekleme": 7, "neden": "A boş olduğu için dilimi B kullandı."}
+exit 0
+$ git ls-files '*.md'
+AGENTS.en.md
+AGENTS.md
+GUNLUK.en.md
+GUNLUK.md
+MAP.en.md
+MAP.md
+README.en.md
+README.md
+kanit/yerel-model-001/INCELEME.en.md
+kanit/yerel-model-001/INCELEME.md
+kararlar/0001-kayit-temeli.en.md
+kararlar/0001-kayit-temeli.md
+kararlar/0002-yerel-model.en.md
+kararlar/0002-yerel-model.md
+kararlar/0003-moduller-ve-diller.en.md
+kararlar/0003-moduller-ve-diller.md
+exit 0
+note_pairs 8

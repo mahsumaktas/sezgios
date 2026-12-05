@@ -30,3 +30,9 @@ SezgiOS çalışma adını kullanmaya başladık. Inkling boş CPU dilimini diğ
 İlk girdide yalnız B3 bir dilim daha erken çalıştı. İkinci girdide iki kural her işi aynı dilimde çalıştırdı. On test iki Python sürümünde geçti. Tekrarda kararlar ve sonuç dosyası bayt düzeyinde eşleşti. [Test çıktısı](kanit/yerel-model-001/kabul.txt) · [Tekrar kaydı](kosular/20261204T235453Z-64d0bdf37500/baslangic.json)
 
 **Sonraki soru.** B’deki bir iş çalıştırma başladıktan sonra gelirse, o andan itibaren kaç dilim bekler? Bir sonraki deney bu durumu ayrı bir girdiyle ölçebilir.
+
+## 5 Aralık 2026 · Modülleri bulmak ve ayrı sınamak
+
+Depodaki sekiz proje notunun her biri artık Türkçe ve İngilizce okunabiliyor. Kod haritası her bileşeni giriş noktasına ve testine bağlıyor. Kabul sırasında varsayılan Python araması altı etkin dosya gösterdi. Arşivlerdeki 27 Python kopyası yalnız ham kayıtlarda arama açıldığında göründü. [Kod haritası](MAP.md) · [Dil ve modül kararı](kararlar/0003-moduller-ve-diller.md)
+
+Yerel Inkling kuyruk seçimini bağımsız işlev olarak yazdı. Codex işlevin önkoşulunu belgeledi, benzetimle bağlantısını kurdu ve kuyrukları değiştirmeden karar verdiğini sınadı. İki iş yükünde karar ve sonuç dosyaları önceki sürümle bayt bayt eşleşti. On dört test Python 3.9.6 ve 3.15.2 ile geçti. [Modelin girdisi ve yanıtı](kanit/yerel-model-002/uretim.json) · [Komutlar ve kanıtlar](kanit/yerel-model-002/kabul.txt)

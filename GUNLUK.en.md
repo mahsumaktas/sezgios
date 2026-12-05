@@ -30,3 +30,9 @@ We began using SezgiOS as the project’s working name. Inkling wrote an experim
 With the first input, only B3 ran earlier, by one slice. With the second input, both policies ran every job in the same slice. Ten tests passed on two Python versions. The repeat run reproduced the decision log and the results file byte for byte. [Test output](kanit/yerel-model-001/kabul.txt) · [Repeat run record](kosular/20261204T235453Z-64d0bdf37500/baslangic.json)
 
 **Next question.** If a job arrives in B after the run begins, how many slices does it wait from the moment it arrives? The next experiment could measure this with a separate input.
+
+## 5 December 2026 · Finding and testing modules independently
+
+All eight project notes now have Turkish and English editions. The code map links each component to its entry point and test. During acceptance testing, the default Python search listed six active files. Searching the archives explicitly surfaced 27 additional Python copies. [Code map](MAP.en.md) · [Language and module decision](kararlar/0003-moduller-ve-diller.en.md)
+
+The local Inkling model wrote queue selection as a standalone function. Codex documented its precondition, integrated it with the simulation and tested that it selects a queue without mutating either queue. The decisions and results on two workloads matched the previous version byte for byte. Fourteen tests passed on Python 3.9.6 and 3.15.2. [Model input and response](kanit/yerel-model-002/uretim.json) · [Commands and evidence](kanit/yerel-model-002/kabul.txt)

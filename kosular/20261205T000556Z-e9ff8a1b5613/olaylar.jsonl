@@ -1,0 +1,4 @@
+{"sira": 1, "utc": "2026-12-05T00:05:56.970619+00:00", "gecen_ns": 17334, "olay": "kayit_acildi", "neden": "Dengeli iki kuyrukta yeni politika işlevinin karar günlüğü ve sonucu referansla eşleşiyor mu?"}
+{"sira": 2, "utc": "2026-12-05T00:05:57.000616+00:00", "gecen_ns": 30029292, "olay": "kaynaklar_kopyalandi", "sha256": {"deney.py": "db2343c4ee3754faed7828c00366ce61fbfc5f708e40d2c054a003bb10589bf1", "girdi.json": "04c2eb648498cce8742e88a53db03a0b09f8b8c5f44410d31b04fb449706ac45", "kayit.py": "d95c8376a4c5b4f174d6c8b374f3473547e3c8ac020bad4ed55ba71dc3586ee9"}}
+{"sira": 3, "utc": "2026-12-05T00:05:57.000832+00:00", "gecen_ns": 30230709, "olay": "deney_basladi"}
+{"sira": 4, "utc": "2026-12-05T00:05:57.065931+00:00", "gecen_ns": 95364084, "olay": "deney_bitti", "cikis_kodu": 0}
