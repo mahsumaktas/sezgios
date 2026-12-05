@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 
 KOK = Path(__file__).resolve().parents[1]
-URETILEN_DIZINLER = {"kosular", "ciktilar", "__pycache__", "build", "dist", "target"}
+URETILEN_DIZINLER = {"kosular", "ciktilar", "__pycache__", "build", "dist", "target", "node_modules"}
 BAGLANTI = re.compile(r'(?<!!)\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s)]+))(?:\s+"[^"\n]*")?\s*\)')
 
 

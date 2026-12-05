@@ -1,6 +1,6 @@
 # Working in this project
 
-[Türkçe](AGENTS.md) · [Code map](MAP.en.md) · [Rust guide](rust-kaynaklari/README.en.md)
+[Türkçe](AGENTS.md) · [Code map](MAP.en.md) · [Rust guide](rust-kaynaklari/README.en.md) · [Local agent roles](ajanlar/sezgios-rust/SKILL.en.md)
 
 1. Start with the code map in your language. Open the relevant symbol and its test. Use the README for setup, the journal for past measurements and the specific raw file when you need evidence.
 2. Write down the question and expected outcome before an experiment. Run it with `python3 kayit.py calistir` and record the reason using `--neden`.

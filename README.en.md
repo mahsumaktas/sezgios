@@ -10,7 +10,30 @@ Our long-term question is whether a device can reduce the time its users wait by
 
 This first version makes each experiment inspectable. The project journal records what we did, in order, and links to the evidence. The first design decision explains why we started here. [Project journal](GUNLUK.en.md) · [First design decision](kararlar/0001-kayit-temeli.en.md)
 
-For new development, a local model writes the first code draft. Codex sets acceptance criteria in advance, reads the draft, runs independent tests and records the accepted change. [Division of work](kararlar/0002-yerel-model.en.md)
+A local model writes the first draft against agreed acceptance criteria. An independent reviewer reads the changes, derives an expected result and checks it. Codex performed this review in the first experiments. [Original division of work](kararlar/0002-yerel-model.en.md)
+
+## Run a local coding agent
+
+From the repository root, install Pi Coding Agent 1.8.0 with npm (Node ≥22.19.0). The launcher requires Python ≥3.9. On the configured Mac, start Inkling and check both model profiles before opening an interactive session.
+
+```sh
+npm ci --prefix ajanlar/runtime --ignore-scripts
+~/.local/bin/inkling-unbound start
+python3 tools/yerel_ajan.py --doctor
+python3 tools/yerel_ajan.py inkling --rol mimar --lang en
+```
+
+Resume the latest session for the same model and role with `--devam`. Use `-p` for one request. The role names are Turkish in both languages. `mimar` designs, `gelistirici` edits and `inceleyen` reviews. The defaults are Inkling, `mimar` and the Turkish specialist packet (`--lang tr`). Start with Qwen for Rust edits. With Inkling, name the file and symbol and ask it to use `read`, then `edit`. A reviewer in a separate session can open the same file and test report.
+
+```sh
+python3 tools/yerel_ajan.py qwen --rol gelistirici --lang en
+python3 tools/yerel_ajan.py inkling --rol mimar --lang en --devam
+python3 tools/yerel_ajan.py qwen --rol inceleyen --lang en -p "Read boot/timer.rs, run the timer check and cite its report."
+```
+
+Close the active agent session before switching models. Qwen may wait for Inkling to release its memory before starting.
+
+To repeat the check independently, run `python3 tools/agent_check.py timer` and open the report path it prints. See the decision for Qwen setup, permissions and logs, and the journal for observed outcomes. [Agent decision](kararlar/0006-yerel-ajan.en.md) · [Journal](GUNLUK.en.md)
 
 ## Open SezgiOS on the MacBook
 

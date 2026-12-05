@@ -96,3 +96,13 @@ Başlangıç imajı `tasks` için `ERR command` döndürdü. İlk çalışan ima
 Zamanlayıcı kesmesi maskelendiğinde sıfır kesme ve `ERR tasks timer timeout` görüldü. Sürekli A seçildiğinde altı kesme ve `ERR tasks task stalled` görüldü. İki konuk da ardından `ping` komutunu yanıtladı. [Olumsuz kontroller](kanit/arm64-gorev-001/olumsuz-02/report.json)
 
 Temiz kopyadaki ilk başlatıcı testi 92 değerini kaydettikten sonra çıkışı beklerken zaman aşımına uğradı. Düzeltilen test Ctrl+A ve ardından x gönderirken sözde terminali okumayı sürdürdü. Başlatıcı iki kez 0 koduyla kapandı. İkinci açılışta 92 geri okundu ve `tasks` yeniden çalıştı. [İlk deneme](kanit/arm64-gorev-001/temiz-kopya.json) · [Temiz kopya ve Mac başlatıcısı](kanit/arm64-gorev-001/temiz-kopya-02.json)
+
+## 5 Aralık 2026 · Yerel Rust ajanları
+
+Pi Coding Agent 1.8.0 ile aynı zamanlama hatasını iki ayrı kaynak kopyasına koyduk. Qwen3.8-27B ilk istekte `decide` fonksiyonunu okuyup düzeltti. Inkling-2-Mini iki denemede olmayan bir aracı çağırdı ve yanıt sınırına ulaştı. Dosya, simge ve `read` → `edit` sırasını belirten istekle düzeltmeyi tamamladı. İki kopya da bağımsız Rust testlerinden ve 56 girdili Rust/Python karşılaştırmasından geçti. İnceleme, ilgili 28 kaynak ve test dosyasının önceki commit ile bayt bayt eşleştiğini doğruladı. [Önceden belirlenen görev](kanit/yerel-ajan-001/deney.json) · [Araç çağrıları, ilk hatalar ve bağımsız sonuçlar](kanit/yerel-ajan-001/zamanlama.json)
+
+Inkling, yerel servis kimliğini denetleyen ilk taslakta her girdi için `False` döndürdü. Kabul edilen uygulama, yanıtın model listesinde beklenen kimliği arar. [Ham taslak](kanit/yerel-ajan-001/yerel-taslak.json) · [Servis testleri](tests/test_local_backend.py)
+
+Inkling mimar rolünde yerel Rust belgesini açtı ve volatile erişimin atomiklik sağlamadığını açıkladı. Aygıta erişirken adresin donanımda gerçekten kullanılabilir olması koşulunu rol metnine ekledik. İlk Qwen incelemesi uzun dosya okuduktan sonra tek tokenla kesildi. Aynı Türkçe isteği, sayfalı okuma ve yerel token sayımıyla tekrarladık. Qwen 143 satırın tamamını beş parçada okudu, `timer` denetimini çalıştırdı ve gerçek rapor yolunu verdi. Altı denetim alanı ve 39 Python testi geçti. [Oturum sonuçları](kanit/yerel-ajan-001/kabul.json) · [QEMU testi](kanit/yerel-ajan-001/qemu-inceleme.json) · [Seri çıktı](kanit/yerel-ajan-001/qemu/cold.serial)
+
+Son yapılandırmayla ilk görev metnini yeni, bozuk bir kopyada aynen tekrarladık. Inkling ek ipucu istemeden dosyayı iki parçada okudu ve düzenledi. İlk test 101 koduyla başarısız oldu, düzeltme sonrası 56 girdi birleşimi geçti. Bu deneyin sonucu seçtiğimiz küçük görev için geçerlidir. [Son Inkling tekrarı](kanit/yerel-ajan-001/son-tekrar.json)

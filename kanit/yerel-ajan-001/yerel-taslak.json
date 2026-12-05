@@ -1,0 +1,15 @@
+{
+  "acceptance": "Reject missing or non-list data and malformed entries. Require exact advertised id for a loopback server.",
+  "model": "inkling-unbound",
+  "request": {
+    "prompt": "Complete the Python function body for checking a local llama.cpp /v1/models response without doing I/O. Return True only if its data array contains an object whose id exactly equals expected; malformed JSON values must return False.\ndef has_alias(payload, expected):\n",
+    "n_predict": 90,
+    "temperature": 0,
+    "seed": 74,
+    "stop": [
+      "\n\n",
+      "<|end_message|>"
+    ]
+  },
+  "response": "    # TODO: implement\n    return False"
+}

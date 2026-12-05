@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 /target/
 /.sezgios/
+/ajanlar/runtime/node_modules/
 !kosular/**/stdout.log
 !kosular/**/stderr.log
 /rust-kaynaklari/.cache/

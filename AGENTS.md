@@ -1,6 +1,6 @@
 # Projede çalışma
 
-[English instructions](AGENTS.en.md) · [Kod haritası](MAP.md) · [Rust kılavuzu](rust-kaynaklari/README.md)
+[English instructions](AGENTS.en.md) · [Kod haritası](MAP.md) · [Rust kılavuzu](rust-kaynaklari/README.md) · [Yerel ajan rolleri](ajanlar/sezgios-rust/SKILL.md)
 
 1. Kendi dilinde kod haritasından başla. İlgili simgeyi ve testini aç. Kurulum için README, geçmiş ölçüm için GUNLUK, belirli bir kanıt için ilgili ham dosya yeterlidir.
 2. Deneyden önce soruyu ve beklenen sonucu yaz. Deneyi `python3 kayit.py calistir` ile, gerekçeyi `--neden` ile vererek çalıştır.

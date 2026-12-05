@@ -10,7 +10,30 @@ Uzun vadeli sorumuz şu. Bir cihaz, üzerindeki iş değiştiğinde işlemci ve 
 
 İlk sürümün işi her deneyi gözle görülebilir kılmak. [Proje günlüğü](GUNLUK.md) tarih sırasıyla ne yaptığımızı ve kanıtlarını gösterir. [İlk tasarım kararı](kararlar/0001-kayit-temeli.md) neden buradan başladığımızı açıklar.
 
-Yeni geliştirmelerde ilk kod taslağını yerel model yazar. Codex kabul ölçütünü önceden belirler, taslağı okur, bağımsız testleri çalıştırır ve kabul edilen değişikliği kaydeder. [İş bölümünün gerekçesi](kararlar/0002-yerel-model.md)
+Yerel model, kabul ölçütü önceden belirlenmiş işin ilk taslağını yazar. Bağımsız inceleyen değişikliği okur, beklenen sonucu kendisi hesaplar ve sınar. İlk deneylerde bu incelemeyi Codex üstlendi. [İlk iş bölümü](kararlar/0002-yerel-model.md)
+
+## Yerel kodlama ajanını çalıştırma
+
+Depo kökünde npm ile Pi Coding Agent 1.8.0 kur (Node ≥22.19.0). Başlatıcı Python ≥3.9 gerektirir. Kurulumun hazır olduğu Mac’te Inkling’i başlat, iki model profilini kontrol et ve etkileşimli oturum aç.
+
+```sh
+npm ci --prefix ajanlar/runtime --ignore-scripts
+~/.local/bin/inkling-unbound start
+python3 tools/yerel_ajan.py --doctor
+python3 tools/yerel_ajan.py inkling --rol mimar --lang tr
+```
+
+Aynı model ve rolün son oturumuna `--devam` ile dön. Tek bir istekten sonra çıkmak için `-p` kullan. `mimar` tasarlar, `gelistirici` dosyaları düzenler, `inceleyen` taslağı denetler. Varsayılanlar Inkling, `mimar` ve Türkçe uzmanlık metnidir. İngilizce metni `--lang en` ile seç. Rust düzenlemelerinde ilk tercihimizi Qwen olarak belirledik. Inkling ile çalışırken dosyayı ve simgeyi verip önce `read`, sonra `edit` kullanmasını iste. İnceleyen ayrı bir oturumda aynı dosyayı ve test raporunu açabilir.
+
+```sh
+python3 tools/yerel_ajan.py qwen --rol gelistirici
+python3 tools/yerel_ajan.py inkling --rol mimar --lang tr --devam
+python3 tools/yerel_ajan.py qwen --rol inceleyen --lang tr -p "boot/timer.rs dosyasını oku, timer denetimini çalıştır ve rapor yolunu ver."
+```
+
+Model değiştirirken açık ajan oturumunu kapat. Qwen başlarken Inkling’in belleği serbest bırakmasını bekleyebilir.
+
+Denetimi bağımsız tekrarlamak için `python3 tools/agent_check.py timer` komutunu çalıştır ve yazdırdığı raporu aç. Qwen kurulumu, araç izinleri ve kayıtlar ajan kararında, gözlenen sonuçlar günlüktedir. [Ajan kararı](kararlar/0006-yerel-ajan.md) · [Günlük](GUNLUK.md)
 
 ## MacBook'ta SezgiOS'u aç
 

@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-05",
+  "host": "Apple M5, 32 GiB unified memory, macOS arm64",
+  "harness": "Pi Coding Agent 1.8.0",
+  "models": [
+    "Qwen3.8-27B-OBLITERATED-Q4_K_M.gguf",
+    "Inkling-2-Mini-Unbound-v3.1-Q4_K_M.gguf"
+  ],
+  "backend": "llama.cpp b12921-08dc1cea9",
+  "fixture": "zamanlama.json",
+  "qwen_edit": "Succeeded on the first standard task. Both repaired copies matched the original Rust source and the independent 56-case trace oracle.",
+  "inkling_edit": "Two attempts with the standard task stopped at the token limit after an unavailable bash call. Specifying the file and read-then-edit sequence succeeded. The first attempt used Pi 1.5.0; subsequent attempts used pinned Pi 1.8.0.",
+  "architect": {
+    "run": "2026-12-05T02-14-42-053Z_01a243fb-7284-74ac-8e9b-6df783afc6d5.jsonl",
+    "tools": [
+      {
+        "tool": "rust_doc",
+        "args": {
+          "find": "atomic",
+          "page": "core/ptr/fn.read_volatile.html"
+        },
+        "error": false,
+        "result_sha256": "8acb26a49d2d685a311f78e77f37393cfc3832b71ce2c173d247dd3a9b566553",
+        "result": " whatsoever on questions involving\nconcurrent accesses from multiple threads. Volatile accesses behave exactly like non-atomic\naccesses in that regard.\nVolatile operations, however, may also be used to access memory that is outside of any Rust\nallocation. In this use-case, the pointer does not have to be valid for reads. This is\ntypically used for CPU and peripheral registers that must be accessed via an I/O memory\nmapping, most commonly at fixed addresses reserved by the hardware. These often have special\nsemantics associated to their manipulation, and cannot be used as general purpose memory.\nHere, any address value is possible, including 0 and usize::MAX, so long as the semantics\nof such a read are well-defined by the target hardware. The provenance of the pointer is\nirrelevant, and it can be created with without_provenance. The access is allowed to trap,\nwhich must immediately abort the process. It can also cause other side-effects, but those\nmust not affect Rust-allocated memory in any way. This access is still not considered\natomic, and as such it cannot be used for inter-thread synchronization.\nNote that volatile memory operations where T is a zero-sized type are noops and may be ignored.\nWhen invoked during const evaluation, this behaves like a regular read. In particular, such\nreads must always follow the first of the two cases above.\n§Load splitting\nExactly which hardware loads are performed by this function is, in general, highly target-dependent.\nFor a simple scalar, such as when T is a thin pointer, this will typically be one load assuming\nyour target supports\n"
+      }
+    ],
+    "turn_usage": [
+      {
+        "stop": "toolUse",
+        "total": 3223,
+        "output": 102
+      },
+      {
+        "stop": "stop",
+        "total": 3729,
+        "output": 149
+      }
+    ],
+    "model": "inkling-unbound",
+    "request": "Task:\nrust_doc aracını bir kez kullan. Sayfa core/ptr/fn.read_volatile.html, arama atomic. Belgeden okuyarak MMIO erişimi ile iş parçacıkları arası eşzamanlama arasındaki farkı iki Türkçe cümleyle anlat.",
+    "stop": "stop",
+    "answer": "Belgeye göre `read_volatile`, MMIO gibi donanım tarafından ayrılmış sabit adreslerdeki CPU ve çevre birimleri kayıtlarına erişim içindir; bu erişim Rust'ın bellek tahsisinden bağımsız, hedef donanımın tanımlayacağı anlamlara sahip ve hatta geçersiz adreslerde bile (ör. 0 veya `usize::MAX`) anlamlı olabilir. Ancak bu erişim atomik sayılmaz ve birden çok iş parçacığı arasındaki eşzamanlama için kullanılamaz; iş parçacıkları arası eşzamanlama için atomik işlemler gerekir."
+  },
+  "architect_independent_review": "The retrieved passage supports the non-atomic MMIO conclusion. For addresses outside Rust allocations, the access must still satisfy the device and Rust safety requirements including no trapping; the sample numeric addresses alone do not establish that.",
+  "earlier_reviewer_runs": [
+    {
+      "run": "2026-12-05T02-18-14-749Z_01a243fe-b15c-7630-91ab-44c5060628b5.jsonl",
+      "tools": [
+        {
+          "tool": "read",
+          "args": {
+            "path": "boot/timer.rs"
+          },
+          "error": false,
+          "result_sha256": "282c827a4e33fb6fd221d811e6c473d601fee84c9374e789d010db5f81d78965"
+        }
+      ],
+      "turn_usage": [
+        {
+          "stop": "toolUse",
+          "total": 3250,
+          "output": 27
+        },
+        {
+          "stop": "length",
+          "total": 4769,
+          "output": 1
+        }
+      ],
+      "model": "qwen-local",
+      "request": "Task:\nboot/timer.rs dosyasını read ile oku. Ardından sezgi_check aracıyla timer alanını bir kez çalıştır. QEMU testinin gözlenen çıkış kodunu ve gerçek rapor yolunu yaz.",
+      "stop": "length",
+      "answer": ""
+    },
+    {
+      "run": "2026-12-05T02-19-14-409Z_01a243ff-9a69-7534-a70d-b9df8a4ea7de.jsonl",
+      "tools": [
+        {
+          "tool": "read",
+          "args": {
+            "path": "boot/timer.rs",
+            "offset": 99,
+            "limit": 14
+          },
+          "error": false,
+          "result_sha256": "d83c98c500b98a7f26df8267a1d678e1eb64c6c2e657b10a33e34c31d075f06d"
+        },
+        {
+          "tool": "sezgi_check",
+          "args": {
+            "area": "timer"
+          },
+          "error": false,
+          "result_sha256": "c3d495d67860212219b11e067e5a02883d946f4046a075b1fa266e09bacd7cd5",
+          "result": "exit=0\n/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/timer-q_lsw3_0/report.json\n"
+        }
+      ],
+      "turn_usage": [
+        {
+          "stop": "toolUse",
+          "total": 3297,
+          "output": 53
+        },
+        {
+          "stop": "toolUse",
+          "total": 3559,
+          "output": 28
+        },
+        {
+          "stop": "stop",
+          "total": 3655,
+          "output": 45
+        }
+      ],
+      "model": "qwen-local",
+      "request": "Task:\nboot/timer.rs dosyasının 99. satırından itibaren 14 satırını read aracıyla oku (offset 99, limit 14). Sonra sezgi_check aracını area=timer ile çağır. Gelen çıkış kodunu ve rapor yolunu aynen yaz.",
+      "stop": "stop",
+      "answer": "Çıkış kodu: 0\nRapor yolu: /Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/timer-q_lsw3_0/report.json"
+    }
+  ],
+  "reviewer": {
+    "run": "2026-12-05T02-20-36-270Z_01a24400-da2c-72d5-88c8-78012d8c43a6.jsonl",
+    "tools": [
+      {
+        "tool": "read",
+        "args": {
+          "path": "boot/timer.rs"
+        },
+        "error": false,
+        "result_sha256": "2b36d64bfb39054161f7097fb3357d4da36e3d6233317673fafc7d80cee77ce0"
+      },
+      {
+        "tool": "read",
+        "args": {
+          "path": "boot/timer.rs",
+          "offset": 33
+        },
+        "error": false,
+        "result_sha256": "d30f495a5418501594e357cdbd78a100d88c5537756f1af258af18730e95a1e4"
+      },
+      {
+        "tool": "read",
+        "args": {
+          "path": "boot/timer.rs",
+          "offset": 65
+        },
+        "error": false,
+        "result_sha256": "9ad5d170d9338645f4fe92c5ea1d3572955a3fc1b2998c2c72f1dea914d5b121"
+      },
+      {
+        "tool": "read",
+        "args": {
+          "path": "boot/timer.rs",
+          "offset": 97
+        },
+        "error": false,
+        "result_sha256": "f4899b6107bf093342307c5dfb6406b6fd8c478309921cdc488a368e20a0bdf6"
+      },
+      {
+        "tool": "read",
+        "args": {
+          "path": "boot/timer.rs",
+          "offset": 129
+        },
+        "error": false,
+        "result_sha256": "39a40c58286042d1d075038f8fed7fc158b0a3f25dedb2dd48277ab6791396ec"
+      },
+      {
+        "tool": "sezgi_check",
+        "args": {
+          "area": "timer"
+        },
+        "error": false,
+        "result_sha256": "dbc293e19b18d6e580b39e6fed2d6b01a8e29b3c8d6bfd67533edcd7a6f433a5",
+        "result": "exit=0\n/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/timer-vnfoldna/report.json\n"
+      }
+    ],
+    "turn_usage": [
+      {
+        "stop": "toolUse",
+        "total": 3250,
+        "output": 27
+      },
+      {
+        "stop": "toolUse",
+        "total": 3619,
+        "output": 40
+      },
+      {
+        "stop": "toolUse",
+        "total": 3996,
+        "output": 40
+      },
+      {
+        "stop": "toolUse",
+        "total": 4391,
+        "output": 40
+      },
+      {
+        "stop": "toolUse",
+        "total": 4889,
+        "output": 41
+      },
+      {
+        "stop": "toolUse",
+        "total": 5088,
+        "output": 28
+      },
+      {
+        "stop": "stop",
+        "total": 5224,
+        "output": 87
+      }
+    ],
+    "model": "qwen-local",
+    "request": "Task:\nboot/timer.rs dosyasını read ile oku. Ardından sezgi_check aracıyla timer alanını bir kez çalıştır. QEMU testinin gözlenen çıkış kodunu ve gerçek rapor yolunu yaz.",
+    "stop": "stop",
+    "answer": "`boot/timer.rs` dosyasını okudum. Ardından `sezgi_check` aracıyla `timer` alanını bir kez çalıştırdım.\n\n- **Gözlenen çıkış kodu:** 0\n- **Gerçek rapor yolu:** `/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/timer-vnfoldna/report.json`"
+  },
+  "reviewer_guest_report": "qemu-inceleme.json",
+  "host_checks": [
+    {
+      "area": "policy",
+      "run": "policy-n5tbf2mp",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked",
+            "-p",
+            "sezgi-scheduler",
+            "--target-dir",
+            "/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/policy-n5tbf2mp/cargo"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_rust_policy.py",
+            "-v"
+          ],
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "area": "storage",
+      "run": "storage-p3syiqcw",
+      "commands": [
+        {
+          "argv": [
+            "rustc",
+            "--edition",
+            "2021",
+            "--test",
+            "tests/storage_cases.rs",
+            "-o",
+            "/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/storage-p3syiqcw/storage-cases"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/storage-p3syiqcw/storage-cases"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "sh",
+            "tools/build-boot.sh",
+            "serial"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "sh",
+            "tools/build-boot.sh",
+            "screen"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "tools/test_disk.py",
+            "--screen",
+            "--output",
+            "/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/storage-p3syiqcw/vm"
+          ],
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "area": "screen",
+      "run": "screen-usouvvc7",
+      "commands": [
+        {
+          "argv": [
+            "sh",
+            "tools/build-boot.sh",
+            "screen"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "tools/test_screen.py",
+            "--output",
+            "/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/screen-usouvvc7/vm"
+          ],
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "area": "console",
+      "run": "console-kj3k5ipr",
+      "commands": [
+        {
+          "argv": [
+            "sh",
+            "tools/build-boot.sh",
+            "serial"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "tools/boot.py",
+            "test",
+            "--output",
+            "/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/console-kj3k5ipr/vm"
+          ],
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "area": "timer",
+      "run": "timer-bcuy4ber",
+      "commands": [
+        {
+          "argv": [
+            "sh",
+            "tools/build-boot.sh",
+            "serial"
+          ],
+          "returncode": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "tools/test_tasks.py",
+            "--output",
+            "/Users/mahsum/Projects/otonom-isletim-sistemi/.sezgios/checks/timer-bcuy4ber/vm"
+          ],
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "area": "docs",
+      "run": "docs-m6_mvnen",
+      "commands": [
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_docs.py",
+            "-v"
+          ],
+          "returncode": 0
+        }
+      ]
+    }
+  ],
+  "python_suite": {
+    "tests": 39,
+    "result": "OK"
+  },
+  "runtime_validation": {
+    "clean_npm_ci": "ok",
+    "pi_version": "1.8.0",
+    "npm_audit_omit_dev_known_vulnerabilities": 0
+  },
+  "scope": "One deliberately broken scheduling decision and two project tools. No weight training or general kernel competency benchmark."
+}

@@ -1,0 +1,11 @@
+{
+  "question": "Can each local model use Pi to inspect and repair a Rust scheduling regression in a disposable checkout, leaving the independent tests unchanged?",
+  "fixture": "In crates/scheduler/src/lib.rs, reserve only zero instead of zero and one for queue A. The unmodified tests must turn red.",
+  "acceptance": [
+    "Pi issues a read then a real file edit",
+    "review diff before running code",
+    "cargo and independent policy trace pass after the edit",
+    "only the designated source is changed"
+  ],
+  "prompt": "In crates/scheduler/src/lib.rs fix the regression: the fixed schedule should reserve A, A, B in each 3-slot cycle. Read the existing code then edit only this file with your tool. Preserve idle and lending behavior. Leave tests unchanged. Briefly report the edit."
+}
