@@ -39,10 +39,10 @@ The 35 tasks cover memory (10), editing (8), monitoring (8), named documents (4)
 
 ## Handoffs
 
-1. Inkling receives the project instructions, required Rust interfaces and accepted dependencies. It supplies the design and one boundary case.
-2. Qwen4 writes the assigned Rust module. Large dependencies are represented by their API and source digest. The compiler uses every complete source file.
-3. A fresh Qwen4 session reads the draft. The pinned compiler builds for bare-metal ARM64. The fixed acceptance test and candidate tests run in a macOS sandbox. Tasks that require board behavior also verify QEMU serial output.
-4. The reviewer receives observed results. An acceptance creates bilingual module notes, code map entries and a local Git commit. Failures feed the next revision. After three failed attempts, independent work proceeds. The next invocation retries outstanding work.
+1. Inkling receives the project instructions, required Rust interfaces and accepted dependencies. It supplies the design and one boundary case. If Inkling's answer is unusable, Qwen4 writes the design.
+2. Qwen4 writes the assigned Rust module. The draft contains no tests. Large dependencies are represented by their API and source digest. The compiler uses every complete source file.
+3. A fresh Qwen4 session reads the draft. The pinned compiler builds for bare-metal ARM64. The fixed acceptance test and the tests of previously accepted modules run in a macOS sandbox. Tasks that require board behavior also verify QEMU serial output.
+4. The reviewer receives observed results. An acceptance creates bilingual module notes, code map entries and a local Git commit. Failures feed the next revision. After three failed attempts, independent work proceeds. When nothing else can proceed, the same run opens up to three rounds for stalled tasks. The next invocation retries outstanding work. [Decision](../kararlar/0008-gece-istemi-ve-pencere.en.md)
 5. After the final task, the controller builds the product from the accepted Git commit. It tests a private scratch disk and screen in QEMU, then rebuilds from the same sources in a second clean directory. Both images must have identical SHA-256 digests. If the release fails, the next invocation retries it and retains accepted module commits.
 
 ## Output and scope

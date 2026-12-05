@@ -171,6 +171,12 @@ class GeceModelTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "installed inkling or qwen4"):
             model.complete("mimar", self.logs, [], 10, profile="bonsai")
 
+    def test_architect_is_asked_for_a_short_design_without_code(self):
+        self.ask("mimar", {"design": "Call parse, then apply."})
+        request = json.loads(next(self.logs.glob("mimar-*/request.json")).read_text())
+        self.assertIn("at most 150 words of plain text, no code blocks and no tests", request["messages"][0]["content"])
+        self.assertEqual(request["max_tokens"], 900)
+
     def test_private_model_lock_is_never_created(self):
         lock = self.work / "missing-parent" / "absent.lock"
         with patch.object(local, "LOCK", lock), self.assertRaises(FileNotFoundError):

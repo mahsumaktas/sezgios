@@ -39,10 +39,10 @@ Başlatmak için Finder’da [Gece.command](../Gece.command) dosyasına çift t�
 
 ## Görevi kim devralır?
 
-1. Inkling, proje kurallarını, gereken Rust arayüzlerini ve önceki kabul edilmiş kaynakları okur. Bir tasarım ve bir sınır örneği üretir.
-2. Qwen4 görevde tanımlanan Rust modülünü yazar. Büyük bağımlılıklar için arayüz ve kaynak özeti kullanılır. Derleyici dosyaların tamamını kullanır.
-3. Ayrı Qwen4 oturumu taslağı okur. Sabit derleyici ARM64 hedefine derler. Mac’teki korumalı ortamda önceden yazılmış kabul testi ve modülün kendi testleri çalışır. Kart davranışı gereken görevlerde QEMU seri port çıktısı da aranır.
-4. İnceleyen gerçek sonuçları okur. Kabulde iki dilde modül notu, kod haritaları ve yerel Git kaydı oluşur. Hata çıktısı düzeltme turuna aktarılır. Üç başarısız denemeden sonra bağımsız işler ilerler. Aynı komut sonraki oturumda kalan işleri tekrar dener.
+1. Inkling, proje kurallarını, gereken Rust arayüzlerini ve önceki kabul edilmiş kaynakları okur. Bir tasarım ve bir sınır örneği üretir. Inkling'in yanıtı kullanılamazsa tasarımı Qwen4 yapar.
+2. Qwen4 görevde tanımlanan Rust modülünü yazar. Taslak test içermez. Büyük bağımlılıklar için arayüz ve kaynak özeti kullanılır. Derleyici dosyaların tamamını kullanır.
+3. Ayrı Qwen4 oturumu taslağı okur. Sabit derleyici ARM64 hedefine derler. Mac’teki korumalı ortamda önceden yazılmış kabul testi ve daha önce kabul edilmiş modüllerin testleri çalışır. Kart davranışı gereken görevlerde QEMU seri port çıktısı da aranır.
+4. İnceleyen gerçek sonuçları okur. Kabulde iki dilde modül notu, kod haritaları ve yerel Git kaydı oluşur. Hata çıktısı düzeltme turuna aktarılır. Üç başarısız denemeden sonra bağımsız işler ilerler. İlerleyecek iş kalmazsa aynı çalıştırma takılan görevlere en çok üç tur açar. Aynı komut sonraki oturumda kalan işleri tekrar dener. [Karar](../kararlar/0008-gece-istemi-ve-pencere.md)
 5. Son görevden sonra çalıştırıcı kabul edilen Git kaydından ürün imajını derler. Geçici diskle QEMU testini ve ekran denetimini yapar. Aynı kaynakları ikinci, temiz bir dizinde derler. İki imajın SHA-256 özeti eşleşince sürümü kabul eder. Ürün testi başarısızsa tekrar başlatınca kabul edilmiş modülleri koruyarak sürümü yeniden sınar.
 
 ## Çıktılar ve kapsam

@@ -21,7 +21,10 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = {
-    "mimar": 'Return {"design":"..."} with a small implementable design and independent acceptance example.',
+    # On 5 Dec 2026 both architects wrote whole modules with tests into the design and ran out of
+    # the 650-token answer for alpha-note-app and alpha-note-pack; the developer writes the code.
+    "mimar": 'Return {"design":"..."}: at most 150 words of plain text, no code blocks and no tests. Name the '
+             'functions to call, the order of checks and one boundary case with its expected result.',
     "gelistirici": 'Return {"files":[{"path":"...","content":"..."}]} containing the complete UTF-8 '
                    'text for EVERY authorized file, using actual newlines inside the decoded content.',
     "inceleyen": 'Read every candidate and the supplied independent gate results. Select an additional '
@@ -95,7 +98,7 @@ def complete(role, folder, messages, deadline, profile=None):
     if profile not in ("inkling", "qwen4"):
         raise ValueError("Unattended runs use the installed inkling or qwen4 profile")
     alias = local_backend.INKLING if profile == "inkling" else local_backend.LOCAL_ALIASES[profile]
-    budget = {"mimar": 650, "gelistirici": 3300, "inceleyen": 750}[role]
+    budget = {"mimar": 900, "gelistirici": 3300, "inceleyen": 750}[role]
     kwargs = {"reasoning_effort": "none"} if profile == "inkling" else {"enable_thinking": False}
     request = {"model": alias, "messages": messages, "temperature": 0.1, "max_tokens": budget,
                "response_format": {"type": "json_object"}, "chat_template_kwargs": kwargs}
