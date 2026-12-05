@@ -1,0 +1,233 @@
+{
+  "start": "2026-12-05",
+  "end": "2027-02-04",
+  "weeks": [
+    {
+      "label_tr": "Sayfa sınırları",
+      "label_en": "Page boundaries",
+      "start": "2026-12-05",
+      "end": "2026-12-11",
+      "goal_tr": "Tam sayfayı seç ve tükenene kadar sırayla ayır.",
+      "goal_en": "Select complete pages in order until the range is exhausted."
+    },
+    {
+      "label_tr": "Sayfa sahipliği",
+      "label_en": "Frame ownership",
+      "start": "2026-12-12",
+      "end": "2026-12-18",
+      "goal_tr": "Çerçeveyi sahibini doğrulayarak geri ver.",
+      "goal_en": "Release frames after verifying the owner."
+    },
+    {
+      "label_tr": "Adres eşleme modeli",
+      "label_en": "Address mapping model",
+      "start": "2026-12-19",
+      "end": "2026-12-25",
+      "goal_tr": "Bir sanal sayfanın ofsetlerini fiziksel çerçeveye çevir.",
+      "goal_en": "Translate virtual page offsets into a physical frame."
+    },
+    {
+      "label_tr": "Erişim izinleri modeli",
+      "label_en": "Access permission model",
+      "start": "2026-12-26",
+      "end": "2027-01-01",
+      "goal_tr": "Sahipliği ve okuma, yazma, yürütme izinlerini sına.",
+      "goal_en": "Check ownership and read, write and execute permissions."
+    },
+    {
+      "label_tr": "Hata muhasebesi modeli",
+      "label_en": "Fault accounting model",
+      "start": "2027-01-02",
+      "end": "2027-01-08",
+      "goal_tr": "İki görev kaydında hata sayacını ve durdurmayı bağımsız izle.",
+      "goal_en": "Track faults and suspension independently for two task records."
+    },
+    {
+      "label_tr": "Bellek baskısı politikaları",
+      "label_en": "Memory pressure policies",
+      "start": "2027-01-09",
+      "end": "2027-01-15",
+      "goal_tr": "Aynı talepte sabit ve ortak kotanın verdiği sayfa sayısını ölç.",
+      "goal_en": "Measure grants under fixed and shared quotas on the same request."
+    },
+    {
+      "label_tr": "İş yükü tekrarı",
+      "label_en": "Workload replay",
+      "start": "2027-01-16",
+      "end": "2027-01-22",
+      "goal_tr": "Talep izinde sayfa kaybını, beklemeyi ve en yüksek kullanımı ölç.",
+      "goal_en": "Measure dropped pages, wait and peak usage on demand traces."
+    },
+    {
+      "label_tr": "Erişim modelini birleştirme",
+      "label_en": "Access model integration",
+      "start": "2027-01-23",
+      "end": "2027-01-29",
+      "goal_tr": "İzin, çeviri ve hata kayıtlarını birleştirip ikinci görevin erişimini doğrula.",
+      "goal_en": "Combine permissions, translation and fault records and verify the second task can still access its page."
+    },
+    {
+      "label_tr": "Kabul tekrarı",
+      "label_en": "Acceptance replay",
+      "start": "2027-01-30",
+      "end": "2027-02-04",
+      "goal_tr": "Sabit ve ortak kotanın farklarını aynı iz üzerinde sayısal olarak yeniden üret.",
+      "goal_en": "Reproduce the numerical differences between fixed and shared quotas on the same trace."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "13a-first-page",
+      "week": 1,
+      "title_tr": "İlk tam sayfayı bul",
+      "title_en": "Find the first complete page",
+      "prompt": "Implement pub fn first_page(start: u64, end: u64) -> Option<u64>. Return the lowest 4096-aligned address whose entire 4096-byte page fits in half-open [start,end). Return None for no fit, reversed bounds or overflow. Zero is a valid address.",
+      "files": [
+        "boot/first_page.rs"
+      ],
+      "context": [],
+      "probe": "gece/kabul/first_page.rs",
+      "accept_tr": "[1,8192) aralığı 4096 verir, eksik son sayfa ve adres taşması reddedilir.",
+      "accept_en": "[1,8192) yields 4096, and an incomplete last page or overflowing range is rejected.",
+      "guest": true
+    },
+    {
+      "id": "13a-page-cursor",
+      "week": 1,
+      "title_tr": "Sayfaları sırayla ayır",
+      "title_en": "Allocate successive pages",
+      "prompt": "Implement pub fn take_page(cursor: &mut u64, end: u64) -> Option<u64> using crate::first_page::first_page(start,end). On success return the selected address and advance cursor to its exclusive end. Leave cursor unchanged on failure.",
+      "files": [
+        "boot/page_cursor.rs"
+      ],
+      "context": [
+        "boot/first_page.rs"
+      ],
+      "probe": "gece/kabul/page_cursor.rs",
+      "accept_tr": "Üç ayırma üç ayrı adres döndürür ve tükenen imleç yerinde kalır.",
+      "accept_en": "Three allocations return distinct addresses and exhaustion preserves the cursor."
+    },
+    {
+      "id": "13a-frame-owner",
+      "week": 2,
+      "title_tr": "Çerçeveyi sahibine göre ayır ve bırak",
+      "title_en": "Claim and release owned frames",
+      "prompt": "Implement pub fn claim(slots: &mut [u8], owner: u8) -> Option<usize> and pub fn release(slots: &mut [u8], index: usize, owner: u8) -> bool. Zero means free and cannot be an owner. Claim the lowest free index. Release only a matching nonzero owner at a valid index. Failure leaves all slots unchanged.",
+      "files": [
+        "boot/frame_owner.rs"
+      ],
+      "context": [],
+      "probe": "gece/kabul/frame_owner.rs",
+      "accept_tr": "Yanlış sahip çerçeveyi bırakamaz ve boşalan ilk yuva yeniden ayrılır.",
+      "accept_en": "A mismatched owner cannot free a frame and the first freed slot is reused."
+    },
+    {
+      "id": "13b-page-offset",
+      "week": 3,
+      "title_tr": "Sanal sayfa içindeki ofseti çevir",
+      "title_en": "Translate an offset within a page",
+      "prompt": "Implement pub fn translate(virtual_base: u64, frame_base: u64, address: u64) -> Option<u64>. Both bases must be 4096-aligned. Accept addresses at offsets 0..=4095 from virtual_base including the final addressable page. Return frame_base plus offset, otherwise None. Pure data model.",
+      "files": [
+        "boot/page_offset.rs"
+      ],
+      "context": [],
+      "probe": "gece/kabul/page_offset.rs",
+      "accept_tr": "Her iki sayfa ucu çevrilir, dış adresler ve hizasız tabanlar reddedilir.",
+      "accept_en": "Both page endpoints translate and out-of-range addresses and unaligned bases are rejected."
+    },
+    {
+      "id": "13b-permissions",
+      "week": 4,
+      "title_tr": "Sahiplik ve erişim iznini doğrula",
+      "title_en": "Check ownership and access rights",
+      "prompt": "Implement pub fn permits(owner: u8, caller: u8, rights: u8, access: u8) -> bool. Require equal nonzero owner/caller. Mask bits R=1,W=2,X=4, no others. Reject rights combining W and X. Requested access must be exactly one known bit granted by rights. Pure software policy.",
+      "files": [
+        "boot/page_rights.rs"
+      ],
+      "context": [],
+      "probe": "gece/kabul/page_rights.rs",
+      "accept_tr": "256 izin maskesinde yalnız sahibin istediği tek geçerli izin kabul edilir.",
+      "accept_en": "Across all 256 masks, only one granted permission requested by its owner is accepted."
+    },
+    {
+      "id": "13b-fault-account",
+      "week": 5,
+      "title_tr": "Göreve özel hata ve durdurma kaydı",
+      "title_en": "Account for per-task faults and suspension",
+      "prompt": "Implement pub fn fault(counts: &mut [u8;2], halted: &mut [bool;2], task: usize, limit: u8) -> bool. If index invalid, limit zero or task already halted return false without changes. Otherwise saturating-increment only its count, halt only it when updated count >= limit and return true.",
+      "files": [
+        "boot/fault_account.rs"
+      ],
+      "context": [],
+      "probe": "gece/kabul/fault_account.rs",
+      "accept_tr": "Eşikte yalnız hatalı görev durur, sayaç 255 değerinde doyuma ulaşır.",
+      "accept_en": "At the limit only the faulting task stops and its counter saturates at 255."
+    },
+    {
+      "id": "14-page-budget",
+      "week": 6,
+      "title_tr": "Sabit kota ve ortak kapasiteyi karşılaştır",
+      "title_en": "Compare fixed quotas with shared capacity",
+      "prompt": "Implement pub fn grant(shared: bool, capacity: u16, used: [u16;2], task: usize, demand: u16) -> u16. Invalid task or total usage > capacity yields 0. Shared mode may grant up to all remaining pages. Fixed mode reserves ceil(capacity/2) for task 0 and floor(capacity/2) for task 1; also respect total remaining pages. Never grant more than demand. No arithmetic wrap.",
+      "files": [
+        "boot/page_budget.rs"
+      ],
+      "context": [],
+      "probe": "gece/kabul/page_budget.rs",
+      "accept_tr": "Beş sayfalı havuzda tek sayılık fark ilk göreve ayrılır ve hiçbir kota boş kapasiteyi aşmaz.",
+      "accept_en": "For five pages the odd page belongs to task zero and no grant exceeds free capacity."
+    },
+    {
+      "id": "14-pressure-replay",
+      "week": 7,
+      "title_tr": "Bellek talep izini yeniden oynat",
+      "title_en": "Replay a memory demand trace",
+      "prompt": "Implement pub fn replay(shared: bool, capacity: u16, events: &[(usize,i16)]) -> (u64,u64,u16) returning (dropped_pages, delayed_page_ticks, peak_used_pages). Start with zero usage and backlog per task. Every event is one tick: charge sum of outstanding backlog to delay; at a valid task apply negative delta by releasing up to its current usage, positive delta by adding requested pages to its backlog. Then use crate::page_budget::grant to admit backlog in task order 0 then 1, even on invalid-task ticks. Update peak after admission. End of trace drops remaining backlog. Backlog and delay use saturating u64; clamp backlog to u16::MAX when calling grant. Handle i16::MIN release.",
+      "files": [
+        "boot/pressure_replay.rs"
+      ],
+      "context": [
+        "boot/page_budget.rs"
+      ],
+      "probe": "gece/kabul/pressure_replay.rs",
+      "accept_tr": "Dört olaylı iz sabit kotada dört, ortak kotada iki sayfa-tik bekleme üretir.",
+      "accept_en": "A four-event trace incurs four page-ticks of wait under fixed quotas and two under shared capacity."
+    },
+    {
+      "id": "13b-model-access",
+      "week": 8,
+      "title_tr": "Modelde sayfa erişimini ve hata sonucunu birleştir",
+      "title_en": "Integrate model access and fault handling",
+      "prompt": "Implement pub fn access(counts: &mut [u8;2], halted: &mut [bool;2], task: usize, mapping: (u8,u64,u64,u8), address: u64, request: u8) -> Option<u64>. Mapping is (owner,virtual_base,frame_base,rights). Invalid or halted task yields None without effects. For others, caller ID = task+1. If crate::page_rights::permits and crate::page_offset::translate succeed, return translated address unchanged counters; otherwise record one fault with crate::fault_account::fault using limit 2 and return None. This operates only on model data.",
+      "files": [
+        "boot/model_access.rs"
+      ],
+      "context": [
+        "boot/page_rights.rs",
+        "boot/page_offset.rs",
+        "boot/fault_account.rs"
+      ],
+      "probe": "gece/kabul/model_access.rs",
+      "accept_tr": "İki ret ilk görevi durdurur ve ikinci görev kendi sayfasının son baytına hâlâ erişebilir.",
+      "accept_en": "Two denials suspend the first task and the second task can still access the last byte of its page."
+    },
+    {
+      "id": "14-compare-replay",
+      "week": 9,
+      "title_tr": "İki politikanın ölçüm farkını tekrarla",
+      "title_en": "Reproduce the differences between policies",
+      "prompt": "Implement pub fn difference(capacity: u16, events: &[(usize,i16)]) -> (i128,i128,i128). Run crate::pressure_replay::replay separately with fixed and shared policy on the same immutable trace. Return signed shared minus fixed differences for dropped pages, delayed page-ticks and peak used pages in that order. No change to either replay implementation.",
+      "files": [
+        "boot/compare_replay.rs"
+      ],
+      "context": [
+        "boot/page_budget.rs",
+        "boot/pressure_replay.rs"
+      ],
+      "probe": "gece/kabul/compare_replay.rs",
+      "accept_tr": "Aynı dört olaylı iz iki çalıştırmada aynı (0,−2,0) farkını verir.",
+      "accept_en": "The same four-event trace produces the same (0,−2,0) difference in two runs.",
+      "guest": true
+    }
+  ]
+}

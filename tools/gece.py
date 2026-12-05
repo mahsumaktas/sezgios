@@ -1,0 +1,335 @@
+"""Run or resume the bounded SezgiOS development queue, entirely inside the project."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from tools.gece_guest import guest_check
+from tools.gece_kabul import verify
+from tools.gece_model import ask
+
+MAX_ATTEMPTS = 3
+STATE = "durum.json"
+
+
+def git(folder, *args):
+    env = {"PATH": os.defpath, "HOME": str(folder), "LC_ALL": "C",
+           "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
+           "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0",
+           "GIT_AUTHOR_NAME": "SezgiOS", "GIT_AUTHOR_EMAIL": "gece@localhost",
+           "GIT_COMMITTER_NAME": "SezgiOS", "GIT_COMMITTER_EMAIL": "gece@localhost"}
+    cmd = ["/usr/bin/git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgSign=false",
+           "-c", "core.fsmonitor=false", "-c", "gc.auto=0", *map(str, args)]
+    run = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, text=True, timeout=120)
+    if run.returncode:
+        raise RuntimeError(run.stderr.strip() or "Git command failed")
+    return run.stdout.rstrip("\n")
+
+
+def stamp():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def atomic(path, data):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(f.name, path)
+
+
+def save(folder, state):
+    state["updated"] = stamp()
+    atomic(folder / STATE, json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+
+
+def emit(folder, task, event, detail=""):
+    entry = {"utc": stamp(), "task": task, "event": event, "detail": detail}
+    with (folder / "olaylar.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    print(f"{task} · {event} {detail[:180]}", flush=True)
+
+
+def load_plan(root):
+    raw = (root / "gece/plan.json").read_bytes()
+    plan = json.loads(raw)
+    digest = hashlib.sha256(raw)
+    owners, ids = {}, set()
+    for task in plan["tasks"]:
+        name = task["id"]
+        if name in ids or not re.fullmatch(r"[a-z0-9][a-z0-9-]+", name):
+            raise ValueError("Invalid or duplicate task id")
+        ids.add(name)
+        safe = r"(?:boot|crates)/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.rs"
+        if (not task["files"] or not all(re.fullmatch(safe, p) for p in task["files"])
+                or any(p in owners for p in task["files"])
+                or any(p not in owners for p in task["context"])
+                or not re.fullmatch(r"gece/kabul/[a-z0-9_]+\.rs", task["probe"])):
+            raise ValueError(f"Invalid ownership, dependencies or acceptance probe for {name}")
+        digest.update((root / task["probe"]).read_bytes())
+        owners.update(dict.fromkeys(task["files"], name))
+    return plan, digest.hexdigest(), owners
+
+
+def new_state(root, folder, fingerprint):
+    base = git(root, "rev-parse", "HEAD")
+    repo = folder / "depo.git"
+    git(folder, "init", "--bare", repo)
+    # Fetch a single local commit. Worktrees and Git refs belong to this private repo.
+    git(repo, "fetch", "--no-tags", root, base)
+    git(repo, "update-ref", "refs/heads/kaynak", base)
+    state = {"version": 1, "base": base, "plan": fingerprint, "tip": base,
+             "tasks": {}, "last_work": None, "status": "ready"}
+    save(folder, state)
+    return state
+
+
+def current_work(folder, item):
+    path = folder / item["attempt"] / "calisma"
+    if path.resolve() != path or folder not in path.parents:
+        raise ValueError("Invalid candidate worktree path")
+    return path
+
+
+def begin(folder, state, task, item):
+    prior = item.get("attempt")
+    parent = folder / "denemeler" / task["id"]
+    parent.mkdir(parents=True, exist_ok=True)
+    attempt = Path(tempfile.mkdtemp(prefix="tur-", dir=parent))
+    work = attempt / "calisma"
+    git(folder / "depo.git", "worktree", "add", "--detach", work, state["tip"])
+    # Carry only the previous draft, including a rejected one. Other accepted work
+    # is inherited from the tip. No commands or file paths come from a model.
+    if prior:
+        previous = current_work(folder, item)
+        for name in task["files"]:
+            source = previous / name
+            if source.is_file() and source == source.resolve() and source.stat().st_size <= 48000:
+                destination = work / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                atomic(destination, source.read_text())
+    item.update(attempt=attempt.relative_to(folder).as_posix(), stage="design" if not item.get("design") else "develop")
+    save(folder, state)
+    emit(folder, task["id"], "deneme", item["attempt"])
+
+
+def hashes(work, paths):
+    result = {}
+    for name in paths:
+        p = work / name
+        if not p.is_file() or p.resolve() != p or p.stat().st_nlink != 1 or p.stat().st_size > 48000:
+            raise ValueError(f"Invalid module {name}")
+        result[name] = hashlib.sha256(p.read_bytes()).hexdigest()
+    return result
+
+
+def notes(work, task):
+    note_dir = work / "gece/notlar"
+    note_dir.mkdir(exist_ok=True)
+    paths = []
+    for language, suffix, other, label in (("tr", "", ".en", "English"), ("en", ".en", "", "Türkçe")):
+        title = task["title_" + language]
+        file = f"{task['id']}{suffix}.md"
+        sibling = f"{task['id']}{other}.md"
+        sources = " · ".join(f"[{p}](../../{p})" for p in task["files"])
+        probe = task["probe"]
+        content = f"# {title}\n\n[{label}]({sibling})\n\n{task['accept_'+language]}\n\n{sources} · [{probe}](../../{probe})\n"
+        atomic(note_dir / file, content)
+        name = "MAP" + suffix + ".md"
+        m = work / name
+        old = m.read_text()
+        row = f"| {title} | [{task['files'][0]}]({task['files'][0]}) | [{title}](gece/notlar/{file}) · [{probe}]({probe}) |\n"
+        if row not in old:
+            first = re.search(r"(?m)^\|[-| :]+\|\n", old)
+            if not first:
+                raise ValueError(f"Missing code map table in {name}")
+            atomic(m, old[:first.end()] + row + old[first.end():])
+        paths.extend([name, "gece/notlar/" + file])
+    return paths
+
+
+def publish(folder, state, task, item, work):
+    if hashes(work, task["files"]) != item["hashes"]:
+        raise ValueError("Draft changed after independent verification")
+    subject = f"SezgiOS {task['id']} · {task['title_en']}"
+    head = git(work, "rev-parse", "HEAD")
+    if head == state["tip"]:
+        paths = task["files"] + notes(work, task)
+        git(work, "add", "--", *paths)
+        staged = set(git(work, "diff", "--cached", "--name-only").splitlines())
+        if staged != set(paths) or git(work, "diff", "--name-only") or git(work, "ls-files", "--others", "--exclude-standard"):
+            raise ValueError("Candidate differs from the accepted file scope")
+        git(work, "diff", "--cached", "--check")
+        git(work, "commit", "-m", subject)
+        head = git(work, "rev-parse", "HEAD")
+    elif (git(work, "show", "-s", "--format=%P%n%s", head) != state["tip"] + "\n" + subject
+          or git(work, "status", "--porcelain")):
+        raise ValueError("Unexpected commit while resuming publication")
+    item.update(stage="accepted", commit=head)
+    state.update(tip=head, last_work=str(work.relative_to(folder)))
+    save(folder, state)
+    emit(folder, task["id"], "kabul", head)
+
+
+def evaluate(folder, state, task, item, model, check, guest):
+    name = task["id"]
+    if item["stage"] in ("new", "retry", "blocked"):
+        begin(folder, state, task, item)
+    work = current_work(folder, item)
+    evidence = work.parent
+    handoff = {"feedback": item.get("feedback", "")}
+    if item["stage"] == "design":
+        emit(folder, name, "mimar")
+        item["design"] = model("mimar", task, work, handoff, evidence / "mimar")
+        item["stage"] = "develop"
+        save(folder, state)
+    handoff["design"] = item["design"]
+    if item["stage"] == "develop":
+        emit(folder, name, "gelistirici")
+        model("gelistirici", task, work, handoff, evidence / "gelistirici")
+        item.update(stage="inspect", hashes=hashes(work, task["files"]))
+        save(folder, state)
+    if item["stage"] in ("inspect", "test", "review"):
+        if hashes(work, task["files"]) != item["hashes"]:
+            raise ValueError("Candidate changed between phases")
+    if item["stage"] == "inspect":
+        emit(folder, name, "kaynak-incelemesi")
+        review = model("inceleyen", task, work, dict(handoff, stage="source_review"), evidence / "okuma")
+        if not review.startswith("ACCEPT\n"):
+            raise ValueError(review)
+        item["stage"] = "test"
+        save(folder, state)
+    if item["stage"] == "test":
+        emit(folder, name, "bagimsiz-test")
+        log = Path(tempfile.mkdtemp(prefix="kabul-", dir=evidence))
+        passed, report = check(task, work, log)
+        if passed and Path(report).is_absolute() and Path(report).parent == log:
+            lines = Path(report).read_text().splitlines()
+            report = "\n".join(s for s in lines if s.startswith(("rustc ", "target ", "test ", "test result:")))[:1600]
+        if passed and task.get("guest"):
+            passed, serial = guest(log)
+            report += "\n" + serial
+        atomic(log / "sonuc.json", json.dumps({"passed": passed, "result": report}, ensure_ascii=False) + "\n")
+        if not passed:
+            raise ValueError("Independent acceptance: " + report)
+        item.update(stage="review", gate=report, gate_folder=log.relative_to(folder).as_posix())
+        save(folder, state)
+    if item["stage"] == "review":
+        emit(folder, name, "son-inceleme")
+        review = model("inceleyen", task, work, dict(handoff, stage="verified", gate=item["gate"]), evidence / "inceleyen")
+        if not review.startswith("ACCEPT\n"):
+            raise ValueError(review)
+        item.update(stage="publish", verdict=review)
+        save(folder, state)
+    publish(folder, state, task, item, work)
+
+
+def report(folder, state, tasks):
+    rows = []
+    for task in tasks:
+        item = state["tasks"].get(task["id"], {})
+        rows.append(f"| {task['id']} | {task['title_tr']} / {task['title_en']} | {item.get('stage','pending')} "
+                    f"| {item.get('commit','')[:10]} |")
+    body = "# SezgiOS · Durum / Status\n\n" + state["status"] + "\n\n"
+    if state.get("last_work"):
+        body += f"[Son kabul edilen çalışma / Latest accepted tree]({state['last_work']}/)\n\n"
+    body += "| ID | Görev / Task | Aşama / Stage | Git |\n|---|---|---|---|\n" + "\n".join(rows) + "\n"
+    for name, item in state["tasks"].items():
+        if item.get("feedback") and item["stage"] != "accepted":
+            body += f"\n{name}\n\n{item['feedback'][:1500]}\n"
+    atomic(folder / "RAPOR.md", body)
+
+
+def drive(root, folder, limit=None, pilot=False, model=ask, check=verify, guest=guest_check):
+    plan, fingerprint, owners = load_plan(root)
+    tasks = plan["tasks"][:1] if pilot else plan["tasks"]
+    if (folder / STATE).is_file():
+        state = json.loads((folder / STATE).read_text())
+        if state["version"] != 1 or state["plan"] != fingerprint:
+            raise ValueError("Saved run and installed plan/fixtures differ. Original evidence preserved.")
+    else:
+        state = new_state(root, folder, fingerprint)
+    for key in ("gece/plan.json", *(t["probe"] for t in tasks)):
+        if git(folder / "depo.git", "show", state["base"] + ":" + key) != (root / key).read_text().rstrip("\n"):
+            raise ValueError("Queue inputs must match the committed baseline: " + key)
+    failures = {}
+    count = 0
+    state["status"] = "running"
+    save(folder, state)
+    try:
+        while limit is None or count < limit:
+            done = {name for name, v in state["tasks"].items() if v["stage"] == "accepted"}
+            ready = [t for t in tasks if t["id"] not in done and failures.get(t["id"], 0) < MAX_ATTEMPTS
+                     and all(owners[p] in done for p in t["context"])]
+            if not ready:
+                state["status"] = "complete" if len(done) == len(tasks) else "blocked"
+                break
+            task = ready[0]
+            name = task["id"]
+            item = state["tasks"].setdefault(name, {"stage": "new"})
+            try:
+                evaluate(folder, state, task, item, model, check, guest)
+            except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as error:
+                failures[name] = failures.get(name, 0) + 1
+                item.update(stage="blocked" if failures[name] == MAX_ATTEMPTS else "retry",
+                            feedback=str(error)[-2200:])
+                emit(folder, name, item["stage"], item["feedback"])
+                save(folder, state)
+            else:
+                count += 1
+            report(folder, state, tasks)
+        else:
+            state["status"] = "complete" if all(state["tasks"].get(t["id"], {}).get("stage") == "accepted" for t in tasks) else "limit"
+    except KeyboardInterrupt:
+        state["status"] = "paused"
+        emit(folder, "-", "duraklatildi")
+    finally:
+        save(folder, state)
+        report(folder, state, tasks)
+    print(state["status"], folder / "RAPOR.md", flush=True)
+    return 2 if state["status"] == "blocked" else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--durum", action="store_true", help="show progress without starting the queue")
+    parser.add_argument("--prova", action="store_true", help="first task in a separate persistent pilot")
+    parser.add_argument("--adet", type=int, help="stop after this many further accepted tasks")
+    args = parser.parse_args()
+    if args.adet is not None and args.adet < 1:
+        parser.error("--adet must be positive")
+    folder = ROOT / ".sezgios/gece" / ("prova" if args.prova else "ana")
+    if folder.resolve() != folder:
+        raise ValueError("Run directory must be inside the project")
+    if args.durum:
+        r = folder / "RAPOR.md"
+        print(r.read_text() if r.is_file() else "Henüz koşu yok / No run yet")
+        return 0
+    os.umask(0o077)
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / "run.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Çalıştırıcı zaten etkin / Already running", file=sys.stderr)
+            return 2
+        return drive(ROOT, folder, args.adet, args.prova)
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
+    try:
+        sys.exit(main())
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+        sys.exit(str(exc))

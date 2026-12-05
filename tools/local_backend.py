@@ -17,6 +17,7 @@ from pathlib import Path
 HOST = "127.0.0.1"
 INKLING_PORT = 8088
 INKLING = "inkling-unbound"
+INKLING_MODEL = Path.home() / "Models/Inkling-2-Mini-Unbound-v3.1/Inkling-2-Mini-Unbound-v3.1-Q4_K_M.gguf"
 LOCAL_ALIASES = {"qwen": "qwen-local", "qwen4": "qwen4-local", "bonsai": "bonsai-local"}
 PROFILES = ("inkling", *LOCAL_ALIASES)
 BONSAI_MODEL = Path.home() / "Models/sezgios/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-Q2_0.gguf"
@@ -104,8 +105,9 @@ def doctor(profile):
     raise ValueError(f"Unknown model profile: {profile}")
 
 
-def wait_for_inkling():
-    deadline = time.monotonic() + 150
+def wait_for_inkling(deadline=None):
+    maximum = time.monotonic() + 150
+    deadline = maximum if deadline is None else min(maximum, deadline)
     announced = False
     while True:
         try:
@@ -128,32 +130,45 @@ def wait_for_inkling():
 
 
 @contextmanager
-def backend(profile):
+def backend(profile, *, private_dir=None, deadline=None):
     """Yield (OpenAI base URL, alias) while the selected local backend is available."""
     if profile not in PROFILES:
         raise ValueError(f"Unknown model profile: {profile}")
-    LOCK.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with LOCK.open("a") as lock:
+    if private_dir is None:
+        LOCK.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with LOCK.open("r" if private_dir is not None else "a") as lock:
         # Concurrent Inkling clients can share its server. Managed models own the memory.
-        mode = fcntl.LOCK_SH if profile == "inkling" else fcntl.LOCK_EX
+        mode = fcntl.LOCK_SH if profile == "inkling" and private_dir is None else fcntl.LOCK_EX
         try:
             fcntl.flock(lock, mode | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise RuntimeError("Another SezgiOS model session is using local model memory.") from exc
-        if profile == "inkling":
+        if profile == "inkling" and private_dir is None:
             doctor(profile)
             yield f"http://{HOST}:{INKLING_PORT}/v1", INKLING
         else:
-            with managed_backend(profile) as endpoint:
+            with managed_backend(profile, private_dir=private_dir, deadline=deadline) as endpoint:
                 yield endpoint
 
 
 @contextmanager
-def managed_backend(profile):
-    alias = LOCAL_ALIASES[profile]
-    server, model = model_files(profile)
-    template = template_args(profile, model)
-    wait_for_inkling()
+def managed_backend(profile, *, private_dir=None, deadline=None):
+    if private_dir is not None:
+        # Unattended jobs use the installed profiles, independent of executable/env overrides.
+        configured = {"inkling": (SERVER, INKLING_MODEL, INKLING),
+                      "qwen4": (SEZGIOS_SERVER, QWEN4_MODEL, LOCAL_ALIASES["qwen4"])}
+        server, model, alias = configured[profile]
+        required = [model, QWEN4_COMPANION] if profile == "qwen4" else [model]
+        if not os.access(server, os.X_OK) or any(not p.is_file() or not p.stat().st_size for p in required):
+            raise RuntimeError(f"Installed private {profile} profile is incomplete")
+        template = []
+    else:
+        alias = LOCAL_ALIASES[profile]
+        server, model = model_files(profile)
+        template = template_args(profile, model)
+    wait_for_inkling(deadline)
+    if deadline is not None and time.monotonic() >= deadline:
+        raise TimeoutError("Model startup deadline reached")
     with socket.socket() as sock:
         sock.bind((HOST, 0))
         port = sock.getsockname()[1]
@@ -164,16 +179,28 @@ def managed_backend(profile):
     if profile == "qwen4":
         command.extend(["-ot", "per_layer_token_embd=CPU"])
     print(f"Loading local model {alias}…", file=sys.stderr, flush=True)
-    with tempfile.TemporaryFile() as log:
-        process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+    launch = {}
+    if private_dir is not None:
+        folder = str(private_dir)
+        if sys.platform != "darwin" or not Path("/usr/bin/sandbox-exec").is_file():
+            raise RuntimeError("Private Metal model runs require the macOS filesystem sandbox")
+        profile_text = ('(version 1) (allow default) (deny file-write*) '
+                        f'(allow file-write* (subpath {json.dumps(folder)})) '
+                        '(deny network-outbound) (allow network-outbound (remote ip "localhost:*"))')
+        command = ["/usr/bin/sandbox-exec", "-p", profile_text, *command]
+        launch = {"cwd": folder, "env": {"PATH": os.defpath, "HOME": folder, "CFFIXED_USER_HOME": folder,
+                                         "TMPDIR": folder, "XDG_CACHE_HOME": folder, "LC_ALL": "C"}}
+    with tempfile.TemporaryFile(dir=private_dir) as log:
+        process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log, stderr=log, **launch)
         try:
-            deadline = time.monotonic() + 180
+            maximum = time.monotonic() + 180
+            deadline = maximum if deadline is None else min(maximum, deadline)
             while process.poll() is None:
                 if ready(port, alias):
                     yield f"http://{HOST}:{port}/v1", alias
                     return
                 if time.monotonic() >= deadline:
-                    raise RuntimeError(f"{alias} did not become ready within 180 s.")
+                    raise RuntimeError(f"{alias} did not become ready before the startup deadline.")
                 time.sleep(0.5)
             log.seek(max(0, log.seek(0, os.SEEK_END) - 1500))
             raise RuntimeError(f"{alias} exited ({process.returncode}). {log.read().decode(errors='replace')}")
