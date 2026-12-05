@@ -29,3 +29,12 @@ Steps 1–7 deliver the interactive console. The later sequence can change with 
 Steps 1–12 passed on the virtual board on 5 December 2026. Six timer interrupts alternated between two EL1 tasks sharing an address space. Step 13a will test single-page allocation and its boundaries. [Serial evidence](kanit/arm64-ilk-001/seri-001/report.json) · [Graphics evidence](kanit/arm64-ekran-001/gorsel-002/report.json) · [QEMU acceptance](kanit/arm64-disk-001/vm-01/report.json) · [IRQ trace](kanit/arm64-gorev-001/vm-02/cold.irq)
 
 The 0.1-alpha plan develops memory, editable notes, named documents, resource monitoring and system-call experiments together. The release gate tests the display, disk and recovery behavior in one image. [Two-month local queue](gece/README.en.md)
+
+## Physical device steps (15–16)
+
+Local agents run the virtual board steps unattended. On a physical board, inserting media, powering on and connecting the serial cable are manual. The references the agents read appear with the `donanim/` prefix in `python3 rust-kaynaklari/oku.py --list`. [Hardware references](rust-kaynaklari/README.en.md#hardware-references)
+
+| Step | Available | Manual work or decision |
+|---|---|---|
+| 15 · Raspberry Pi 5 | RP1 peripherals, `config.txt` boot and memory options, the EEPROM boot flow, the UART page. BCM2712 addresses come from the kernel device tree: the debug UART on the 3-pin JST connector is `uart10`, PL011 compatible. Through the `soc` mapping its physical address is `0x10_7d001000`. | A Raspberry Pi 5 with its own microSD card. The board's 3-pin debug UART needs a Raspberry Pi Debug Probe or a 3.3 V USB serial adapter. |
+| 16 · Xiaomi Redmi phone | General ARM64 references. No phone-specific documents. | No target model has been chosen. Unlocking the bootloader goes through Xiaomi's account-bound, waiting-period process and resets the device. This step is the owner's decision. |

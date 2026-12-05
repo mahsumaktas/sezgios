@@ -29,3 +29,12 @@
 5 Aralık 2026 tarihinde 1–12 numaralı adımlar sanal kartta doğrulandı. Altı zamanlayıcı kesmesi, aynı adres alanını paylaşan iki EL1 görevini sırayla kesti. Sıradaki 13a adımında tek sayfa ayırma ve alan sınırları sınanacak. [Seri kayıt](kanit/arm64-ilk-001/seri-001/report.json) · [Grafik kayıt](kanit/arm64-ekran-001/gorsel-002/report.json) · [QEMU kabulü](kanit/arm64-disk-001/vm-01/report.json) · [Kesme izi](kanit/arm64-gorev-001/vm-02/cold.irq)
 
 0.1-alpha planında bellek çalışmaları, notlar, adlı belgeler, kaynak monitörü ve sistem çağrısı deneyleri birlikte ilerler. Son kabulde tek imajın ekranı, diski ve kurtarma davranışı ölçülür. [İki aylık yerel çalışma](gece/README.md)
+
+## Fiziksel cihaz adımları (15–16)
+
+Sanal karttaki adımları yerel ajanlar insansız yürütür. Fiziksel kartta kartı takmak, güç vermek ve seri kabloyu bağlamak elle yapılır. Ajanların okuyacağı belgeler `python3 rust-kaynaklari/oku.py --list` çıktısında `donanim/` önekiyle durur. [Donanım belgeleri](rust-kaynaklari/README.md#donanım-belgeleri)
+
+| Adım | Hazır olan | Elle yapılacak veya karar gereken |
+|---|---|---|
+| 15 · Raspberry Pi 5 | RP1 çevre birimleri, `config.txt` açılış ve bellek seçenekleri, EEPROM açılış akışı, UART sayfası. BCM2712 adresleri çekirdek cihaz ağacından okunur: 3 iğneli JST bağlayıcıdaki hata ayıklama UART'ı `uart10`, PL011 uyumlu. `soc` eşlemesiyle fiziksel adresi `0x10_7d001000`. | Kendi microSD kartıyla bir Raspberry Pi 5. Kart başındaki 3 iğneli hata ayıklama UART'ı için Raspberry Pi Debug Probe veya 3,3 V USB-seri dönüştürücü gerekir. |
+| 16 · Xiaomi Redmi telefon | Genel ARM64 belgeleri. Telefona özgü belge yok. | Hedef model seçilmedi. Önyükleyici kilidi Xiaomi'nin hesap bağlamalı ve bekleme süreli sürecinden geçer ve kilit açma cihazı sıfırlar. Bu adım sahibinin kararıdır. |

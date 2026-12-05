@@ -196,5 +196,218 @@
     "alpha-note-text": "1. ve 3. taslak #[no_mangle] yazdı (-F unsafe-code altında hata); kuyruğa giden özet hatanın değil notun satırını taşıdı; inceleyen 2. turdaki doğru taslağı kabul sınamasını suçlayarak reddetti; 3. taslak dondurulmuş gece/kabul yolunu da döndürdü.",
     "alpha-note-checksum": "Geliştirici FNV-1a test sabitlerini elle türetti ve yanlış buldu; son turda inceleyen aynı hesabı yaparken 750 tokenlık yanıt sınırına ulaştı (Incomplete local model answer).",
     "monitor-budget": "Taslak dondurulmuş gece/kabul yolunu da döndürdü; hata mesajı yolu adlandırmadı."
+  },
+  "yeniden_denemeler": {
+    "not": "5 Aralık 17:55 UTC sonrası olaylar. Her duraklatmadan sonra kuyruk yeni koddan yeniden başlatıldı.",
+    "kod_surumleri": [
+      {
+        "commit": "865bc24",
+        "degisiklik": "yollar, yasak öznitelikler, ilk hata satırları, tek dil, 32K pencere"
+      },
+      {
+        "commit": "5fa7363",
+        "degisiklik": "taslağa kendi testi düştüğünün söylenmesi, üretilmiş girdiler, özet test kalıbı"
+      },
+      {
+        "commit": "37ce5ff",
+        "degisiklik": "taslak test yazmaz, takılan görevlere en çok üç tur"
+      },
+      {
+        "commit": "26bf7d2",
+        "degisiklik": "kullanılamaz mimar yanıtında Qwen4 tasarımı"
+      },
+      {
+        "commit": "97f6a13",
+        "degisiklik": "mimar 150 sözcüğü aşmayan kodsuz tasarım, 900 token"
+      }
+    ],
+    "olaylar": [
+      {
+        "utc": "2026-12-05T17:56:36+00:00",
+        "gorev": "monitor-budget",
+        "olay": "kabul",
+        "ilk_satir": "cd0fe97ee8774c707bb668ebe7efd6aeb7705501"
+      },
+      {
+        "utc": "2026-12-05T17:58:12+00:00",
+        "gorev": "alpha-note-text",
+        "olay": "retry",
+        "ilk_satir": "Independent acceptance: rustc exited 1: error: expected identifier, found `65_bytes_is_invalid`"
+      },
+      {
+        "utc": "2026-12-05T17:59:42+00:00",
+        "gorev": "alpha-note-text",
+        "olay": "retry",
+        "ilk_satir": "Independent acceptance: probe exited 101: test note_text::tests::all_printable_range ... FAILED"
+      },
+      {
+        "utc": "2026-12-05T18:01:08+00:00",
+        "gorev": "alpha-note-text",
+        "olay": "blocked",
+        "ilk_satir": "REJECT"
+      },
+      {
+        "utc": "2026-12-05T18:02:45+00:00",
+        "gorev": "alpha-note-checksum",
+        "olay": "retry",
+        "ilk_satir": "Independent acceptance: probe exited 101: test note_checksum::tests::binary_all_zeros ... FAILED"
+      },
+      {
+        "utc": "2026-12-05T18:03:23+00:00",
+        "gorev": "-",
+        "olay": "duraklatildi",
+        "ilk_satir": ""
+      },
+      {
+        "utc": "2026-12-05T18:04:57+00:00",
+        "gorev": "alpha-note-checksum",
+        "olay": "retry",
+        "ilk_satir": "REJECT"
+      },
+      {
+        "utc": "2026-12-05T18:06:57+00:00",
+        "gorev": "alpha-note-text",
+        "olay": "kabul",
+        "ilk_satir": "41640797d3d1eb4cef16f827a749d312ee28da35"
+      },
+      {
+        "utc": "2026-12-05T18:09:35+00:00",
+        "gorev": "alpha-note-command",
+        "olay": "retry",
+        "ilk_satir": "Independent acceptance: rustc exited 1: error[E0308]: mismatched types"
+      },
+      {
+        "utc": "2026-12-05T18:11:15+00:00",
+        "gorev": "alpha-note-command",
+        "olay": "retry",
+        "ilk_satir": "Independent acceptance: rustc exited 1: error[E0308]: mismatched types"
+      },
+      {
+        "utc": "2026-12-05T18:12:51+00:00",
+        "gorev": "alpha-note-command",
+        "olay": "blocked",
+        "ilk_satir": "Independent acceptance: The frozen probe passed. The candidate's own unit tests failed; fix or remove the failing test: probe exited 101: test note_command::tes"
+      },
+      {
+        "utc": "2026-12-05T18:16:13+00:00",
+        "gorev": "-",
+        "olay": "duraklatildi",
+        "ilk_satir": ""
+      },
+      {
+        "utc": "2026-12-05T18:18:20+00:00",
+        "gorev": "alpha-note-buffer",
+        "olay": "kabul",
+        "ilk_satir": "b901e4ca63988ecd2b7eb885e7d983cac08efd09"
+      },
+      {
+        "utc": "2026-12-05T18:19:56+00:00",
+        "gorev": "alpha-note-command",
+        "olay": "kabul",
+        "ilk_satir": "d4c81aa02ac42dccecbedc921a130b780a1e04cb"
+      },
+      {
+        "utc": "2026-12-05T18:21:37+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "retry",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:23:10+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "retry",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:24:41+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "blocked",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:25:54+00:00",
+        "gorev": "alpha-note-checksum",
+        "olay": "kabul",
+        "ilk_satir": "5bc4deac61c37a1f3bc9a4d47250ea3a0d9b08b4"
+      },
+      {
+        "utc": "2026-12-05T18:27:20+00:00",
+        "gorev": "alpha-note-pack",
+        "olay": "retry",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:27:40+00:00",
+        "gorev": "-",
+        "olay": "duraklatildi",
+        "ilk_satir": ""
+      },
+      {
+        "utc": "2026-12-05T18:29:09+00:00",
+        "gorev": "alpha-note-pack",
+        "olay": "mimar-yedek",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:29:55+00:00",
+        "gorev": "alpha-note-pack",
+        "olay": "retry",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:31:44+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "mimar-yedek",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:32:43+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "retry",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:34:23+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "mimar-yedek",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:35:17+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "retry",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:37:02+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "mimar-yedek",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:37:55+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "blocked",
+        "ilk_satir": "Incomplete local model answer"
+      },
+      {
+        "utc": "2026-12-05T18:38:02+00:00",
+        "gorev": "-",
+        "olay": "duraklatildi",
+        "ilk_satir": ""
+      },
+      {
+        "utc": "2026-12-05T18:41:38+00:00",
+        "gorev": "alpha-note-pack",
+        "olay": "kabul",
+        "ilk_satir": "21c83d53eb350af0ff2c92b5c17c390e364bed52"
+      },
+      {
+        "utc": "2026-12-05T18:44:38+00:00",
+        "gorev": "alpha-note-app",
+        "olay": "kabul",
+        "ilk_satir": "561c62afe1d7c09fa71fa01329a6fbccc74bd8d5"
+      }
+    ]
   }
 }
