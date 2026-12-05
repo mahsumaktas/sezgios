@@ -1,69 +1,71 @@
 # SezgiOS
 
-[English](README.en.md) · [Kod haritası ve arama](MAP.md) · [Rust kılavuzu](rust-kaynaklari/README.md)
+[Türkçe](README.tr.md) · [Code map and search](MAP.en.md) · [Rust guide](rust-kaynaklari/README.en.md)
 
-SezgiOS projenin çalışma adıdır.
+SezgiOS is a small ARM64 operating system written in Rust. It is also an experiment in building system software with small local AI models: they draft each module, a frozen acceptance probe that the model cannot edit decides whether the draft is accepted, and every request, answer and failure is recorded.
 
-Sanal ARM64 kartta kendi Rust imajıyla açılan bir SezgiOS konsolu var. Komutlar gerçek seri port sürücüsünden geçer. İş kuyrukları zamanlama kuralını denemek için kullanılan sayaçlardır. [Küçük adımlarla yol haritası](YOL.md)
+**Status, December 2026.** SezgiOS boots on QEMU's `virt` board with the MMU off. Two EL1 tasks share one address space and alternate on timer interrupts. It has a serial console, a framebuffer and a virtio disk. Process isolation is not done: the first two-address-space experiment printed `SEZGI EL0 MMU FAIL`. It has not run on real hardware. The 0.1-alpha queue keeps the modules it accepts in a local Git store until the release passes its own acceptance. [Project journal](GUNLUK.en.md) · [Alpha plan](gece/README.en.md)
 
-Uzun vadeli sorumuz şu. Bir cihaz, üzerindeki iş değiştiğinde işlemci ve belleği nasıl paylaştıracağını kendisi seçerse kullanıcı daha az bekler mi?
+SezgiOS boots its own Rust image on a virtual ARM64 board. Commands use the guest serial driver. The work queues are counters that exercise the scheduling policy. [Step-by-step roadmap](YOL.en.md)
 
-İlk sürümün işi her deneyi gözle görülebilir kılmak. [Proje günlüğü](GUNLUK.md) tarih sırasıyla ne yaptığımızı ve kanıtlarını gösterir. [İlk tasarım kararı](kararlar/0001-kayit-temeli.md) neden buradan başladığımızı açıklar.
+Our long-term question is whether a device can reduce the time its users wait by adjusting how it shares CPU and memory as its workload changes.
 
-Yerel model, kabul ölçütü önceden belirlenmiş işin ilk taslağını yazar. Bağımsız inceleyen değişikliği okur, beklenen sonucu kendisi hesaplar ve sınar. İlk deneylerde bu incelemeyi Codex üstlendi. [İlk iş bölümü](kararlar/0002-yerel-model.md)
+This first version makes each experiment inspectable. The project journal records what we did, in order, and links to the evidence. The first design decision explains why we started here. [Project journal](GUNLUK.en.md) · [First design decision](kararlar/0001-kayit-temeli.en.md)
 
-## İki aylık yerel geliştirmeyi başlat
+A local model writes the first draft against agreed acceptance criteria. An independent reviewer reads the changes, derives an expected result and checks it. Codex performed this review in the first experiments. [Original division of work](kararlar/0002-yerel-model.en.md)
 
-Mac’te [Gece.command](Gece.command) dosyasına çift tıkla veya depo kökünde `./Gece.command` çalıştır. Ctrl+C duraklatır. Aynı komut kaldığı yerden sürdürür. `--onizleme` doğrulanmış örnek sisteme girer, `--plan` 35 görevi listeler, `--durum` ilerlemeyi gösterir, `--ac` kabul edilen sürümü açar. [5 Aralık–4 Şubat planı](gece/README.md)
+## Start the two-month local development queue
 
-## Yerel kodlama ajanını çalıştırma
+On the Mac, double-click [Gece.command](Gece.command) or run `./Gece.command` from the checkout. Ctrl+C pauses it. The same command resumes its checkpoint. Use `--onizleme` for the verified reference preview, `--plan` to list 35 tasks, `--durum` for progress and `--ac` to open the accepted release. [5 December–4 February plan](gece/README.en.md)
 
-Depo kökünde npm ile Pi Coding Agent 1.8.0 kur (Node ≥22.19.0). Başlatıcı Python ≥3.9 gerektirir. Bu Mac’te dört yerel profil var. `qwen4` Qwen4-35B-A3B, `qwen` Qwen3.8-27B, `bonsai` Ternary-Bonsai-2.5-27B ve `inkling` Inkling-2-Mini kullanır. Aşağıdaki komutlar kurulumu denetler ve bir mimari oturum açar.
+## Run a local coding agent
+
+From the repository root, install Pi Coding Agent 1.8.0 with npm (Node ≥22.19.0). The launcher requires Python ≥3.9. There are four local profiles on this Mac. `qwen4` runs Qwen4-35B-A3B, `qwen` runs Qwen3.8-27B, `bonsai` runs Ternary-Bonsai-2.5-27B and `inkling` runs Inkling-2-Mini. The commands below check the installation and start an architect session.
 
 ```sh
 npm ci --prefix ajanlar/runtime --ignore-scripts
 ~/.local/bin/inkling-unbound start
 python3 tools/yerel_ajan.py --doctor
-python3 tools/yerel_ajan.py inkling --rol mimar --lang tr
+python3 tools/yerel_ajan.py inkling --rol mimar --lang en
 ```
 
-Aynı model ve rolün son oturumuna `--devam` ile dön. Tek bir istekten sonra çıkmak için `-p` kullan. `mimar` tasarlar, `gelistirici` dosyaları düzenler, `inceleyen` taslağı denetler. Model seçmeden çalıştırırsan `mimar` Inkling’i, `gelistirici` ve `inceleyen` Qwen4’ü açar. Rol belirtilmezse Türkçe mimar oturumu başlar. Önceki bir oturuma dönerken kullandığın modeli ve rolü belirt. İngilizce metni `--lang en` ile seç. Bir geliştirme isteğinde dosyayı, Rust simgesini ve bağımsız kabul örneğini belirt. Yeni modülün notları ve kod haritası girdileri iki dilde tutulur. İnceleyen ayrı bir oturumda aynı dosyayı ve test raporunu açabilir.
+Resume the latest session for the same model and role with `--devam`. Use `-p` for one request. The role names are Turkish in both languages. `mimar` designs, `gelistirici` edits and `inceleyen` reviews. With no explicit model, `mimar` opens Inkling and `gelistirici` and `inceleyen` open Qwen4. With no arguments, the launcher opens a Turkish architect session. To resume an earlier session, specify its original model and role. For an implementation task, give the file, Rust symbol and an independent acceptance example. Each new module has notes and code map entries in both languages. A reviewer in a separate session can open the same file and test report.
 
 ```sh
-python3 tools/yerel_ajan.py qwen4 --rol gelistirici --lang tr
-python3 tools/yerel_ajan.py inkling --rol mimar --lang tr --devam
-python3 tools/yerel_ajan.py --rol inceleyen --lang tr -p "boot/timer.rs dosyasını oku, timer denetimini çalıştır ve rapor yolunu ver."
+python3 tools/yerel_ajan.py qwen4 --rol gelistirici --lang en
+python3 tools/yerel_ajan.py inkling --rol mimar --lang en --devam
+python3 tools/yerel_ajan.py --rol inceleyen --lang en -p "Read boot/timer.rs, run the timer check and cite its report."
 ```
 
-Model değiştirirken açık ajan oturumunu kapat. Başlatıcı, gerektiğinde Inkling’in belleği serbest bırakmasını bekler.
+Close the active agent session before switching models. The launcher waits for Inkling to release memory when necessary.
 
-Denetimi bağımsız tekrarlamak için `python3 tools/agent_check.py timer` komutunu çalıştır ve yazdırdığı raporu aç. Dört modelin sonuçları ve hangi işte hangisini kullanacağımız karşılaştırma kararında kayıtlıdır. [Modeller ve seçim](kararlar/0007-model-secimi.md) · [Ajan kararı](kararlar/0006-yerel-ajan.md) · [Günlük](GUNLUK.md)
+To repeat the check independently, run `python3 tools/agent_check.py timer` and open the report path it prints. The comparison records all four profiles and which tasks each one is suited to. [Models and selection](kararlar/0007-model-secimi.en.md) · [Agent decision](kararlar/0006-yerel-ajan.en.md) · [Journal](GUNLUK.en.md)
 
-## MacBook'ta SezgiOS'u aç
+## Open SezgiOS on the MacBook
 
-Bu Mac'te Finder'dan [SezgiOS.command](SezgiOS.command) dosyasını çift tıkla. Bir Terminal ve SezgiOS'un 640×480 grafik penceresi açılır. **B EKLE** düğmesine bir kez tıkla. B sayacı 1 olur. Terminal'de `next` yazıp Enter'a bas. Sabit kural ilk sırayı boş A'ya ayırdığı için B bekler. Sonra `lend` ve `next` gir. B seçilir, ekrandaki B sayacı sıfıra iner. `help` tüm komutları gösterir. Çıkmak için Terminal'de Ctrl+A'ya bas, bırak ve küçük `x` tuşuna bas. Kuyruklar bu sürümde RAM'dedir.
+Double-click [SezgiOS.command](SezgiOS.command) in Finder on this Mac. Terminal and the 640×480 SezgiOS display open. Click **B EKLE** once to enqueue a job in B. Its count becomes 1. In Terminal, enter `next`. The fixed policy reserves the first slot for empty A, so B waits. Enter `lend`, then `next`. B is selected and the display drops its count to zero. Enter `help` for the commands. To exit, press Ctrl+A in Terminal, release, then press lowercase `x`. Queues live in RAM in this version.
 
-Aynı Terminal'de `save 42` gir. `SAVED 42` yanıtını gördükten sonra çıkıp aynı başlatıcıyı yeniden aç. `load` komutu `VALUE 42` döndürür. İlk kayıttan önce yanıt `EMPTY` olur. Tek bir ondalık tamsayı (0–4294967295) saklanır. Başlatıcı diski bu proje kopyasında `.sezgios/disk.raw` yolunda oluşturur. [Mac başlatıcısı](kanit/arm64-disk-001/mac-baslatici.json)
+In the same Terminal, enter `save 42`. After `SAVED 42`, exit and reopen the same launcher. Enter `load` to get `VALUE 42`. Before the first save, `load` returns `EMPTY`. The disk holds one decimal integer (0–4294967295). The launcher creates it at `.sezgios/disk.raw` inside this project checkout. [Mac launcher](kanit/arm64-disk-001/mac-baslatici.json)
 
-Yeni bir Mac'te QEMU'yu (`brew install qemu`) ve çapraz derleyiciyi (`sh tools/boot-env.sh`) kur. Pencereli imajı kaynak koddan `sh tools/build-boot.sh screen` ile üret, `python3 tools/boot.py run --screen` ile aç. Yalnız seri konsol için aynı iki komutu sırasıyla `screen` ve `--screen` seçeneklerini kaldırarak çalıştır.
+On a new Mac install QEMU (`brew install qemu`) and the cross-compiler (`sh tools/boot-env.sh`). Use `sh tools/build-boot.sh screen` to build the graphical image and `python3 tools/boot.py run --screen` to open it. For the serial console alone, omit `screen` and `--screen` respectively.
 
-Seri kabul testi için `python3 tools/boot.py test`, grafik ve tıklama testi için `python3 tools/test_screen.py --output target/ekran-001` kullan. Grafik testine her defasında yeni bir kayıt klasörü ver. [Gerçek ekran görüntüsü](kanit/arm64-ekran-001/gorsel-002/03-pointer-b.png) · [Grafik deneyi](kanit/arm64-ekran-001/gorsel-002/report.json) · [Seri deneyi](kanit/arm64-ilk-001/seri-001/report.json)
+Run `python3 tools/boot.py test` for serial acceptance and `python3 tools/test_screen.py --output target/ekran-001` for graphics and clicks. Choose a new output directory for each graphics run. [Guest screenshot](kanit/arm64-ekran-001/gorsel-002/03-pointer-b.png) · [Graphics run](kanit/arm64-ekran-001/gorsel-002/report.json) · [Serial run](kanit/arm64-ilk-001/seri-001/report.json)
 
-Seri ve grafik imajlarını derledikten sonra disk kabulünü yeni bir çıktı klasörüyle çalıştır. Test geçici diskler oluşturur. [Disk kabul kaydı](kanit/arm64-disk-001/vm-01/report.json)
+After building the serial and graphical images, run disk acceptance with a fresh output directory. The test creates temporary disks. [Disk acceptance record](kanit/arm64-disk-001/vm-01/report.json)
 
 ```sh
 python3 tools/test_disk.py --screen --output target/disk-001
 ```
 
-Konsolda `tasks` yazarak iki Rust görevini çalıştır. Altı zamanlayıcı kesmesinden sonra konsol `ticks=6` ve her görevin döngü sayısını yazar. İki sayaç da sıfırdan büyüktür ve zamanlamaya göre değişir. Kabul testini tekrarlamak için seri imajı `sh tools/build-boot.sh` ile derle ve `python3 tools/test_tasks.py --output target/tasks-001` komutuna yeni bir çıktı dizini ver. [QEMU kabulü](kanit/arm64-gorev-001/vm-02/report.json)
+Enter `tasks` to run two Rust tasks. After six timer interrupts the console prints `ticks=6` and each task’s iteration count. Both counts are positive and vary with timing. To repeat the acceptance test, build the serial image with `sh tools/build-boot.sh` and run `python3 tools/test_tasks.py --output target/tasks-001` with a fresh output directory. [QEMU acceptance](kanit/arm64-gorev-001/vm-02/report.json)
 
-## Yeni bir makinede derleme
+## Build on a fresh machine
 
-Ana makine testleri Python 3.9 veya daha yenisini ve yalnızca standart kütüphaneyi ister. Git isteğe bağlıdır. `git` komutu `PATH` içindeyse kayıt aracı sürümü de saklar. Rust testleri Cargo ister. Çekirdek, Rust 1.100.0 ve `aarch64-unknown-none-softfloat` hedefini ister.
+Host checks need Python 3.9 or newer, with only the standard library. Git is optional. When `git` is on `PATH`, the recorder stores the revision. Rust tests need Cargo. The kernel needs Rust 1.100.0 and the target `aarch64-unknown-none-softfloat`.
 
-`sh tools/boot-env.sh` bu derleyiciyi `$XDG_CACHE_HOME/sezgios` altına kurar; bu değişken yoksa `~/.cache/sezgios` kullanılır. `PATH` üzerindeki varsayılan `rustc` değişmez. Kurulum, Apple Silicon ve Intel macOS ile aarch64 ve x86_64 Linux üzerinde çalışır. Başka bir ana makinede `SEZGI_RUSTC` değişkenini bu hedefe sahip bir Rust 1.100.0 derleyicisine ayarla.
+`sh tools/boot-env.sh` installs that compiler under `$XDG_CACHE_HOME/sezgios` (otherwise `~/.cache/sezgios`). It does not change the default `rustc` on `PATH`. The installer supports macOS on Apple Silicon and Intel, and Linux on aarch64 and x86_64. On another host, set `SEZGI_RUSTC` to a Rust 1.100.0 that already has this target.
 
-`qemu-system-aarch64` komutu `PATH` üzerinde olacak şekilde QEMU kur. macOS için `brew install qemu`. Debian veya Ubuntu için `sudo apt install qemu-system-arm` (bu paket ARM64 öykünücüsünü getirir). Depo kökünde:
+Install QEMU so that `qemu-system-aarch64` is on `PATH`. On macOS, `brew install qemu`. On Debian or Ubuntu, `sudo apt install qemu-system-arm` (that package provides the ARM64 emulator). From the repository root:
 
 ```sh
 sh tools/boot-env.sh
@@ -73,61 +75,69 @@ cargo test --offline --locked
 python3 -m unittest discover -s tests
 ```
 
-`SezgiOS.command` Mac pencere başlatıcısıdır ve QEMU’nun Cocoa ekranını kullanır. Linux’ta `python3 tools/boot.py run --screen` QEMU’nun varsayılan ekranını açar; bu QEMU derlemesinin bir grafik arayüzü olmalıdır.
+`SezgiOS.command` is the Mac window launcher. It uses QEMU’s Cocoa display. On Linux, `python3 tools/boot.py run --screen` uses QEMU’s default display, so that QEMU build needs a GUI.
 
-İki aylık kuyruk olan `./Gece.command` yalnız macOS’ta çalışır. Kabul derlemesi `sandbox-exec` içinde yapılır ve `/Applications/Xcode.app` altındaki Xcode araç zinciriyle bağlanır. Linux çekirdeği derleyip açabilir. Bu kabul kapısını çalıştıramaz.
+The two-month queue, `./Gece.command`, runs only on macOS. Its acceptance compiler is wrapped in `sandbox-exec` and links with the Xcode toolchain at `/Applications/Xcode.app`. Linux can build and boot the kernel. It cannot run that gate.
 
-Yerel model profilleri isteğe bağlıdır. Ana makine testleri ve QEMU onları başlatmaz. Varsayılan yollar, ajanların ölçüldüğü makinede `~/Models` altındaki ağırlıklardır. Bir profili `SEZGI_QWEN4_GGUF`, `SEZGI_BONSAI_GGUF`, `SEZGI_QWEN_GGUF`, `SEZGI_QWEN4_LLAMA_SERVER`, `SEZGI_BONSAI_LLAMA_SERVER`, `SEZGI_LLAMA_SERVER` veya `SEZGI_QWEN_TEMPLATE` ile değiştir. `inkling` profili önceden çalışan bir sunucu bekler. `SEZGI_PI`, Pi Coding Agent 1.8.0 çalıştırılabilir dosyasını seçer. Çevrimdışı Rust kılavuzu ve donanım belgeleri de isteğe bağlıdır: `python3 rust-kaynaklari/hazirla.py` ve `python3 rust-kaynaklari/donanim.py`. İkinci komut `pdftotext` ve `dtc` ister.
+Local model profiles are optional. Host tests and QEMU do not start them. The defaults are the weights under `~/Models` on the machine where the agents were measured. Override a profile with `SEZGI_QWEN4_GGUF`, `SEZGI_BONSAI_GGUF`, `SEZGI_QWEN_GGUF`, `SEZGI_QWEN4_LLAMA_SERVER`, `SEZGI_BONSAI_LLAMA_SERVER`, `SEZGI_LLAMA_SERVER` or `SEZGI_QWEN_TEMPLATE`. The `inkling` profile expects a server that is already running. `SEZGI_PI` selects the Pi Coding Agent 1.8.0 executable. The offline Rust manual and the hardware references are also optional: `python3 rust-kaynaklari/hazirla.py` and `python3 rust-kaynaklari/donanim.py`. The second command needs `pdftotext` and `dtc`.
 
-`kosular/` ve `kanit/` altındaki kayıtlar, onları üreten makinenin mutlak yollarını saklar. Bunlar kanıttır; kendi yolların için örnek değildir.
+Records under `kosular/` and `kanit/` keep the absolute paths of the machine that produced them. They are evidence, not a template for your own paths.
 
-## İlk örnek
+## First example
 
-İki kuyrukta sekiz iş var. İlk iki işlem dilimi A’ya, üçüncüsü B’ye ayrılıyor ve sıra tekrarlanıyor. Sekizinci dilimde A boş, B’de hâlâ bekleyen bir iş var. Deney bu dilimin neden boş geçtiğini kaydediyor. Bu küçük örnekte her kararı elle kontrol edebiliriz. Dilim sayısı bir benzetim çıktısıdır. Gerçek CPU süresi veya telefon hızı için ayrıca donanım ölçümü gerekir.
+Eight jobs occupy two queues. The first two processing slots belong to A and the third belongs to B. The cycle then repeats. At slot eight, A is empty and a job is still waiting in B. The experiment records why this slot went unused. All decisions are small enough to check by hand. Slots are simulation units. Measuring CPU time or phone performance requires a hardware run.
 
-## Çalıştırma
+## Run an experiment
 
-Depo kökünde Rust ve Cargo ile modülü sına. İkinci komut, A’da beş ve B’de üç iş varken dilimi hangi kuyruğun kullandığını gösterir.
+Run the module tests with Rust and Cargo from the repository root. The second command shows which queue gets each slot with five jobs in A and three in B.
 
 ```sh
 cargo test --offline --locked
 cargo run --offline --locked -p sezgi-scheduler --example check_trace -- odunc 5 3
 ```
 
-Referans deney ve kayıt aracı için Python 3.9 veya üzeri ve standart kütüphane yeterli. Git varsa kullanılan sürüm de kayda geçer. Tam test kümesi Rust karşılaştırmasını derlemek için Cargo ve Rust kullanır.
+The reference experiment and recorder require Python 3.9 or newer and its standard library. When Git is available the recorder also captures the revision. The full test suite uses Rust and Cargo to build the comparison.
 
 ```sh
 python3 kayit.py listele
-python3 kayit.py calistir deneyler/sabit_cpu.py girdiler/ornek.json --neden "Sabit sırada hangi dilim boş kalıyor?"
+python3 kayit.py calistir deneyler/sabit_cpu.py girdiler/ornek.json --neden "Which slot goes unused under the fixed schedule?"
 ```
 
-Çalıştırma ilk satırda koşu kimliğini verir. Aşağıdaki komutlarda KIMLIK yerine bu değeri yaz.
+The first line of output is the run ID. Replace KIMLIK in the following commands with that value.
 
 ```sh
 python3 kayit.py goster KIMLIK
 python3 kayit.py dogrula KIMLIK
-python3 kayit.py tekrarla KIMLIK --neden "Aynı kod ve girdi aynı kararları üretiyor mu?"
+python3 kayit.py tekrarla KIMLIK --neden "Do the same code and input produce the same decisions?"
 python3 -m unittest discover -s tests -v
 ```
 
-## Bir koşuyu okuma
+## Read a run
 
-Her çalıştırma `kosular/KIMLIK/` altında yeni bir klasör açar. Başlarken kimlik verildiği için devam eden bir koşunun dosyaları da izlenebilir.
+Each run creates a new `kosular/KIMLIK/` directory. The ID appears at startup so you can follow its files as they are written.
 
-| Merak ettiğim şey | Açacağım dosya |
+| Question | File |
 |---|---|
-| Neden çalıştırıldı? Hangi komut, sistem, Python ve Git sürümü kullanıldı? Hangi koşunun tekrarı? | `baslangic.json` |
-| Hangi adım ne zaman gerçekleşti? En son hangi adım yazıldı? | `olaylar.jsonl` |
-| Çalıştırmaya verilen kaynak ve girdi tam olarak neydi? | `deney.py`, `girdi.json`, `kayit.py` |
-| Deney hangi dosyalar üzerinde çalıştı? | `calisma/` |
-| Deney ne yazdı? Hata mesajı neydi? | `stdout.log`, `stderr.log` |
-| Her dilimde hangi iş seçildi ve neden? Sonuç neydi? | `ciktilar/kararlar.jsonl`, `ciktilar/sonuc.json` |
-| Çıkış kodu, geçen süre ve dosyaların SHA-256 değerleri ne? | `ozet.json` |
+| Why did it run? Which command, OS, Python and Git revision were used? Which run is it replaying? | `baslangic.json` |
+| When did each step happen? What was the last step written? | `olaylar.jsonl` |
+| Which code and input were provided? | `deney.py`, `girdi.json`, `kayit.py` |
+| Which copies did the experiment operate on? | `calisma/` |
+| What did the experiment print? What error did it report? | `stdout.log`, `stderr.log` |
+| Which job ran in each slot and why? What was the result? | `ciktilar/kararlar.jsonl`, `ciktilar/sonuc.json` |
+| What were the exit code, elapsed time and file hashes? | `ozet.json` |
 
-Zaman damgaları UTC’dir. Geçen süre koşuyu başlatan bilgisayarda monoton saatle ölçülür. İlk örnekteki soyut işlem dilimleri ayrı alandadır. `ozet.json` yazılana kadar durum **açık veya yarım** görünür. Hatalı bir deney de eksiksiz kaydedilebilir. `dogrula` kaydın bütünlüğünü denetler. `tekrarla` doğrulama sonrası saklanan deney ve girdiyi o anki kayıt aracı ve Python ile çalıştırır.
+Timestamps use UTC. The host measures elapsed time with a monotonic clock. Simulated slots are recorded separately. Until the summary is written the run appears as **açık veya yarım** (open or incomplete). A failed experiment can have a complete record. `dogrula` verifies that record. After verification, `tekrarla` runs the archived experiment and input with the current recorder and Python interpreter.
 
-## Kaydın kapsamı
+## Scope of a record
 
-Bugün kayıt kapsamına bu araçla başlatılan tek dosyalı Python deneyleri, açıkça verilen JSON girdisi ve deneyin ürettiği dosyalar giriyor. Yeni bir bileşen eklerken gözlemek istediğimiz olayları da tanımlayacağız. Terminal geçmişi, tüm bilgisayar trafiği veya fiziksel cihaz telemetrisi kendiliğinden kayda girmez. Deneyler çalıştıran kullanıcının dosya izinlerine sahiptir. Yalnızca inceleyip güvendiğimiz deneyleri ve paylaşılabilir girdileri kullanırız.
+The recorder captures single-file Python experiments launched through it, their explicitly supplied JSON input and the files they produce. We will define the events to observe as each component is added. Shell history, machine-wide traffic and device telemetry sit outside the current recorder. Experiments run with the invoking user's file permissions. Use reviewed experiments and inputs suitable for sharing.
 
-Ham kayıtlar bu yerel Git deposunda tutulur. Kesilen bir süreç son yazabildiği olaya kadar incelenebilir. Ani güç kaybında diske ulaşmamış veriler kaybolabilir. Makine dışı yedek ve imzalı arşiv ayrı işlerdir.
+Raw records are kept in this local Git repository. For an interrupted process, you can inspect events up to the last one written. A power failure can lose data that has yet to reach disk. Off-machine backups and signed archives are separate work.
+
+## Contributing
+
+Issues and pull requests are welcome. Each Markdown note has a Turkish `name.md` and an English `name.en.md` in the same folder. The root README is the one exception: `README.md` is English and `README.tr.md` is Turkish. `tests/test_docs.py` checks the pairs and their links. Do not edit the recorded evidence under `kosular/` and `kanit/`, or the frozen queue files under `gece/kabul/`, `gece/plan.json` and `gece/tracks/`. Never weaken a test to make a change pass. Run `cargo test --offline --locked` and `python3 -m unittest discover -s tests` before opening a pull request. The queue's macOS sandbox tests run only on a Mac. [Project rules](AGENTS.en.md) · [Publication decision](kararlar/0009-acik-kaynak-yayini.en.md)
+
+## License
+
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option. Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.

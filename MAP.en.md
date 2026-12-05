@@ -22,7 +22,7 @@
 | Running, logging, replaying and verifying an experiment | [kayit.py](kayit.py) · `ana` dispatches commands, `calistir` records a run and `dogrula` verifies it | [Recorder tests](tests/test_kayit.py) |
 | A measurement and its raw evidence | [Project journal](GUNLUK.en.md) | Follow the run ID for that entry |
 | Architecture and development decisions | [Record format](kararlar/0001-kayit-temeli.en.md) · [Local model's role](kararlar/0002-yerel-model.en.md) · [Module and language boundaries](kararlar/0003-moduller-ve-diller.en.md) | [Contributor instructions](AGENTS.en.md) |
-| Language pairs and navigation | [Reading guide](README.en.md) | [Documentation tests](tests/test_docs.py) |
+| Language pairs and navigation | [Reading guide](README.md) | [Documentation tests](tests/test_docs.py) |
 
 Use the [Rust example](crates/scheduler/examples/check_trace.rs) to inspect system policy decisions on the host. The Python experiment supplies the reference behavior on the same workload.
 

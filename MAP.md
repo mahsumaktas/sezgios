@@ -22,7 +22,7 @@
 | Deney çalıştırma, günlük, tekrar ve dosya bütünlüğü | [kayit.py](kayit.py) · `ana` komutu seçer, `calistir` kaydeder, `dogrula` doğrular | [Kayıt testleri](tests/test_kayit.py) |
 | Bir ölçümün sonucu ve ham kanıtı | [Proje günlüğü](GUNLUK.md) | İlgili satırdaki koşu kimliğini aç |
 | Mimari ve geliştirme kararları | [Kayıt biçimi](kararlar/0001-kayit-temeli.md) · [Yerel modelin görevi](kararlar/0002-yerel-model.md) · [Modül ve dil sınırları](kararlar/0003-moduller-ve-diller.md) | [Katkı kuralları](AGENTS.md) |
-| Belge çiftleri ve gezinme | [Okuma kılavuzu](README.md) | [Belge testleri](tests/test_docs.py) |
+| Belge çiftleri ve gezinme | [Okuma kılavuzu](README.tr.md) | [Belge testleri](tests/test_docs.py) |
 
 Sistem politikasını geliştirme bilgisayarında izlemek için [Rust örneğini](crates/scheduler/examples/check_trace.rs) kullan. Python deneyi aynı iş yükünde referans davranışı sağlar.
 
