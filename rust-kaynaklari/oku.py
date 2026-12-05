@@ -2,9 +2,11 @@
 
 import argparse
 import re
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 
+from donanim import DIRECTORY as HARDWARE, TITLES as HARDWARE_TOPICS
 from hazirla import CACHE, VERSION
 
 
@@ -18,6 +20,8 @@ TOPICS = {
     "asm": "reference/inline-assembly.html",
 }
 LIMIT = 1600
+PREFIX = "donanim/"
+LEADERS = re.compile(r"(\.\s*){5,}|(\s\.)+\s+\d+\s*$")
 
 
 class Article(HTMLParser):
@@ -57,6 +61,48 @@ class Article(HTMLParser):
         return "\n".join(line for line in lines if line)
 
 
+def clean(raw):
+    lines = (" ".join(line.split()) for line in unicodedata.normalize("NFKC", raw).splitlines())
+    return "\n".join(line for line in lines if line)
+
+
+def hardware(parser, topic, find):
+    """Read a prepared hardware text (installed by donanim.py) without loading it all."""
+    name = topic[len(PREFIX):]
+    if name not in HARDWARE_TOPICS:
+        parser.error(f"unknown hardware topic: {name!r} (see --list)")
+    root = HARDWARE.resolve()
+    page = (HARDWARE / f"{name}.txt")
+    if page.is_symlink() or page.resolve().parent != root:
+        parser.error("expected a regular hardware text inside the hardware cache")
+    if not page.is_file():
+        parser.exit(1, "Missing hardware text. Run: python3 rust-kaynaklari/donanim.py\n")
+    raw = page.read_text(encoding="utf-8", errors="replace")
+    if find is None:
+        text = clean(raw[:LIMIT * 12])
+        if not text:
+            parser.exit(1, f"No text in {topic}\n")
+        return text[:LIMIT - 1].rstrip()
+    words = find.split()
+    if not words:
+        parser.error("--find requires nonempty text")
+    pattern = re.compile(r"\s+".join(re.escape(word) for word in words), re.IGNORECASE)
+    hit = None
+    for match in pattern.finditer(raw):
+        line = raw[raw.rfind("\n", 0, match.start()) + 1:raw.find("\n", match.end())]
+        if hit is None:
+            hit = match
+        if not LEADERS.search(line):  # skip table-of-contents lines
+            hit = match
+            break
+    if hit is None:
+        parser.exit(1, f"No match in {topic}\n")
+    window = clean(raw[max(0, hit.start() - 600):hit.start() + LIMIT * 6])
+    inner = pattern.search(window)
+    start = max(0, inner.start() - 120) if inner else 0
+    return window[start:start + LIMIT - 1].rstrip()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("topic", nargs="?", help="topic or HTML path relative to the docs root")
@@ -68,9 +114,14 @@ def main():
             parser.error("--list takes no topic or search term")
         for name, path in TOPICS.items():
             print(name, path, sep="\t")
+        for name, title in HARDWARE_TOPICS.items():
+            print(PREFIX + name, title, sep="\t")
         return
     if not args.topic:
         parser.error("choose a topic or HTML path (see --list)")
+    if args.topic.startswith(PREFIX):
+        print(hardware(parser, args.topic, args.find))
+        return
     relative = Path(TOPICS.get(args.topic, args.topic))
     root = ROOT.resolve()
     page = (root / relative).resolve()

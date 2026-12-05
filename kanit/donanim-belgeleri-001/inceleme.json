@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-05",
+  "script": "rust-kaynaklari/donanim.py",
+  "note": "Arm developer.arm.com refuses automated access; PDFs come from documentation-service.arm.com static ids found via its document API. virtio v1.3 is only a committee draft, so v1.2 is pinned. Derived text files stay in .cache (not in git).",
+  "documents": [
+    {
+      "name": "arm-arm",
+      "title": "Arm Architecture Reference Manual for A-profile architecture (DDI0487)",
+      "status": "indirildi",
+      "url": "https://documentation-service.arm.com/static/6abbec2a6db85c5e6614a4a1",
+      "version": "M.d",
+      "bytes": 129014701,
+      "sha256": "80d589a4645feba6bdb9d77edfaf04d4394d5d5444a4c41f97cf4fdd20eee3d5",
+      "license": "Arm non-confidential document. Arm's proprietary notice allows review and use for development, not redistribution. Kept out of git.",
+      "text_sha256": "86fbb5c06621140f1e5da3ff22163e1056714f648aed8bf051e3294668e5c0cb",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "devicetree",
+      "title": "Devicetree Specification",
+      "status": "indirildi",
+      "url": "https://github.com/devicetree-org/devicetree-specification/releases/download/v0.4/devicetree-specification-v0.4.pdf",
+      "version": "v0.4",
+      "bytes": 422295,
+      "sha256": "c141dd78af0971fffed19433f84af5beab6aa058cfff2e33076805cef9f92e02",
+      "license": "devicetree.org release asset. The project's specification repository is Apache-2.0; see the document's own notice.",
+      "text_sha256": "96c7b6d2a7865e0e6a4970d91053dda22695faef692fa7ff9500e22e5c826f16",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "exceptions",
+      "title": "Learn the architecture - AArch64 Exception Model (102412)",
+      "status": "indirildi",
+      "url": "https://documentation-service.arm.com/static/67ac57fb091bfc3e0a9479cc",
+      "version": "1.3",
+      "bytes": 381518,
+      "sha256": "147c6be114189e7764ed467a377c28185d36db75fd5ddf474041a9dc682db7f9",
+      "license": "Arm non-confidential document. Arm's proprietary notice allows review and use for development, not redistribution. Kept out of git.",
+      "text_sha256": "70c0046fc9b9a32e48986f8b1f1ba7e62ae5be72d0cbdd967d37466eca48e716",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "gicv2",
+      "title": "Arm Generic Interrupt Controller Architecture Specification v2.0 (IHI0048B.b)",
+      "status": "indirildi",
+      "url": "https://documentation-service.arm.com/static/5f8ff196f86e16515cdbf969",
+      "version": "2.0 (B.b)",
+      "bytes": 1245215,
+      "sha256": "ab1874e354b3ca1c522ea0f53f8cb6174b6caeff1e4d055dcdf18bca5bc20ce1",
+      "license": "Arm non-confidential document. Arm's proprietary notice allows review and use for development, not redistribution. Kept out of git.",
+      "text_sha256": "ba74fa413328c20427c0615629c8068ab8bd0e435a29a8aee3f97950a5492e03",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "mmu",
+      "title": "Learn the architecture - AArch64 Memory Management Guide (101811)",
+      "status": "indirildi",
+      "url": "https://documentation-service.arm.com/static/6ac508d3f59e042617c76666",
+      "version": "1.6",
+      "bytes": 700989,
+      "sha256": "748b8d1889be9b0fa9e75324dd0f584e0747687ce0142b451ecd6f4f418ea2c6",
+      "license": "Arm non-confidential document. Arm's proprietary notice allows review and use for development, not redistribution. Kept out of git.",
+      "text_sha256": "47d9f84719f63a689f8ab053e0d4646bc9fa5fef04b892c284e6459c61aae47a",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "pl011",
+      "title": "Arm PrimeCell UART (PL011) Technical Reference Manual (DDI0183G)",
+      "status": "indirildi",
+      "url": "https://documentation-service.arm.com/static/5e8e36c2fd977155116a90b5",
+      "version": "r1p5",
+      "bytes": 594069,
+      "sha256": "9cfe1a296ebe7accd905fb569e4c545ed9ca01d8341603568017319abe7e51e7",
+      "license": "Arm non-confidential document. Arm's proprietary notice allows review and use for development, not redistribution. Kept out of git.",
+      "text_sha256": "e6687182f98d2a1f48fade5b5c87b1a413c39bb83c5dde5c3658a0cdc5513d02",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "qemu-virt",
+      "title": "QEMU 'virt' board documentation (docs/system/arm/virt.rst)",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/qemu/qemu/v11.1.4/docs/system/arm/virt.rst",
+      "version": "QEMU v11.1.4",
+      "bytes": 14770,
+      "sha256": "9fbcc9fc3040ef695e3058cd4bab05e10f6282ab7ba0846a93ee9f524933e3e1",
+      "license": "QEMU source tag v11.1.4 matching the installed QEMU; QEMU is GPL-2.0-or-later.",
+      "text_sha256": "9fbcc9fc3040ef695e3058cd4bab05e10f6282ab7ba0846a93ee9f524933e3e1",
+      "converter": "verbatim copy"
+    },
+    {
+      "name": "qemu-virt-dts",
+      "title": "QEMU virt device tree for the machine used by tools/boot.py",
+      "status": "uretildi",
+      "text_sha256": "3b4916213b6c528684ead3c1f16fcddd24a679d595380776a909b09637eb3d34",
+      "qemu_version": "QEMU emulator version 11.1.4",
+      "command": "qemu-system-aarch64 -no-user-config -nodefaults -machine virt-10.0,gic-version=2 -cpu cortex-a53 -accel tcg -m 128M -smp 1 -nic none -monitor none,dumpdtb=<file>",
+      "dtc_version": "Version: DTC 1.8.1",
+      "dtb_sha256": "9483c2046b8668c9409b27fec3b199c1197bc7d0d8dbc2e39b7a92ec19d2d817",
+      "note": "Authoritative memory map for this installed QEMU; generated, not downloaded."
+    },
+    {
+      "name": "rp1",
+      "title": "RP1 Peripherals (Raspberry Pi 5 I/O controller)",
+      "status": "indirildi",
+      "url": "https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf",
+      "version": "build 2023-11-07",
+      "bytes": 3513008,
+      "sha256": "87fb7b24e8d9add075b849d095a107827610c0409ea194785af624c1ea986c3d",
+      "license": "Copyright Raspberry Pi Ltd 2023. CC BY-ND 4.0: keep unmodified; the text is a derived local copy for lookup only.",
+      "text_sha256": "7b3ee34e5b4689e6795acf10a3f742357d734b156466b7c6711c1da237d417e0",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "rpi-boot",
+      "title": "Raspberry Pi config.txt boot options (config_txt/boot.adoc)",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/raspberrypi/documentation/dca9d9cedacc285d6376b89a3079dfea04a304d2/documentation/asciidoc/computers/config_txt/boot.adoc",
+      "version": "commit dca9d9c",
+      "bytes": 23602,
+      "sha256": "d4be7bf9a1e29c09c4592176d04cd8bc4ff146d8f38fe03108e738fa5aa1fee3",
+      "license": "Raspberry Pi documentation repository, pinned commit dca9d9c (2026-12-02). CC BY-SA 4.0.",
+      "text_sha256": "d4be7bf9a1e29c09c4592176d04cd8bc4ff146d8f38fe03108e738fa5aa1fee3",
+      "converter": "verbatim copy"
+    },
+    {
+      "name": "rpi-bootflow",
+      "title": "Raspberry Pi EEPROM boot flow (raspberry-pi/bootflow-eeprom.adoc)",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/raspberrypi/documentation/dca9d9cedacc285d6376b89a3079dfea04a304d2/documentation/asciidoc/computers/raspberry-pi/bootflow-eeprom.adoc",
+      "version": "commit dca9d9c",
+      "bytes": 6150,
+      "sha256": "ce56f9359d2a0535a9aa4020784c5ff32e5a996f5736d173b3b7024bed06c461",
+      "license": "Raspberry Pi documentation repository, pinned commit dca9d9c (2026-12-02). CC BY-SA 4.0.",
+      "text_sha256": "ce56f9359d2a0535a9aa4020784c5ff32e5a996f5736d173b3b7024bed06c461",
+      "converter": "verbatim copy"
+    },
+    {
+      "name": "rpi-config",
+      "title": "What is config.txt (config_txt/what_is_config_txt.adoc)",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/raspberrypi/documentation/dca9d9cedacc285d6376b89a3079dfea04a304d2/documentation/asciidoc/computers/config_txt/what_is_config_txt.adoc",
+      "version": "commit dca9d9c",
+      "bytes": 2771,
+      "sha256": "e42b112f7e45d88b31d1cb94aa0b13bf64718f85b0aa20959bb87daeaa60259c",
+      "license": "Raspberry Pi documentation repository, pinned commit dca9d9c (2026-12-02). CC BY-SA 4.0.",
+      "text_sha256": "e42b112f7e45d88b31d1cb94aa0b13bf64718f85b0aa20959bb87daeaa60259c",
+      "converter": "verbatim copy"
+    },
+    {
+      "name": "rpi-memory",
+      "title": "Raspberry Pi config.txt memory options (config_txt/memory.adoc)",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/raspberrypi/documentation/dca9d9cedacc285d6376b89a3079dfea04a304d2/documentation/asciidoc/computers/config_txt/memory.adoc",
+      "version": "commit dca9d9c",
+      "bytes": 455,
+      "sha256": "417d7ed1624d7facce253cdc95f9cfe92bdf11a2498f538d366948989ccc1f07",
+      "license": "Raspberry Pi documentation repository, pinned commit dca9d9c (2026-12-02). CC BY-SA 4.0.",
+      "text_sha256": "417d7ed1624d7facce253cdc95f9cfe92bdf11a2498f538d366948989ccc1f07",
+      "converter": "verbatim copy"
+    },
+    {
+      "name": "rpi-uart",
+      "title": "Raspberry Pi interfaces including UART (configuration/interfaces.adoc)",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/raspberrypi/documentation/dca9d9cedacc285d6376b89a3079dfea04a304d2/documentation/asciidoc/computers/configuration/interfaces.adoc",
+      "version": "commit dca9d9c",
+      "bytes": 26089,
+      "sha256": "20c0c5f8dcf2ba501ec7888028aa576be2c965f9b06dd04022e3c9d187b33cef",
+      "license": "Raspberry Pi documentation repository, pinned commit dca9d9c (2026-12-02). CC BY-SA 4.0.",
+      "text_sha256": "20c0c5f8dcf2ba501ec7888028aa576be2c965f9b06dd04022e3c9d187b33cef",
+      "converter": "verbatim copy"
+    },
+    {
+      "name": "timer",
+      "title": "Learn the architecture - Generic Timer (102379)",
+      "status": "indirildi",
+      "url": "https://documentation-service.arm.com/static/66c4754f32f35b31ceb317ff",
+      "version": "1.4",
+      "bytes": 368562,
+      "sha256": "c8fb557a14970b8302e2f12560fc9038d650da9aaaf97d4bb85327bfa401e82c",
+      "license": "Arm non-confidential document. Arm's proprietary notice allows review and use for development, not redistribution. Kept out of git.",
+      "text_sha256": "8265c1a0901ff14999b9ca334864768829c81547035ec76540fb1969b895f786",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "virtio",
+      "title": "Virtual I/O Device (VIRTIO) Version 1.2",
+      "status": "indirildi",
+      "url": "https://docs.oasis-open.org/virtio/virtio/v1.2/virtio-v1.2.pdf",
+      "version": "1.2 (OASIS Standard)",
+      "bytes": 1213207,
+      "sha256": "42c7d2b9da95b4763e5416e18eab08d9a5d715dd98390cb5fb727205c15f5e45",
+      "license": "Copyright OASIS Open 2022. OASIS IPR policy permits copying the specification with this notice. v1.3 is still a committee draft, so v1.2 is pinned.",
+      "text_sha256": "b6b2656d446b5ee0386b26efc5194ad2281170b3f61f1121bc76c117953ddeb1",
+      "converter": "pdftotext version 26.10.0"
+    },
+    {
+      "name": "bcm2712-dtsi",
+      "title": "BCM2712 SoC device tree (Raspberry Pi 5 core addresses)",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/raspberrypi/linux/c9052a63bb0e133439573d6eb78cfa98c36f19bf/arch/arm64/boot/dts/broadcom/bcm2712.dtsi",
+      "version": "commit c9052a6",
+      "bytes": 19802,
+      "sha256": "55e90e6c4da17a107ebaa631e145421b0ffbb84e0bd460acb377cfe225749a2f",
+      "license": "Raspberry Pi Linux rpi-6.18.y, pinned commit c9052a6 (2026-12-03). GPL-2.0 OR MIT. Broadcom publishes no full BCM2712 datasheet; the device tree is the address source.",
+      "text_sha256": "55e90e6c4da17a107ebaa631e145421b0ffbb84e0bd460acb377cfe225749a2f"
+    },
+    {
+      "name": "rpi5-dts",
+      "title": "Raspberry Pi 5 Model B board device tree",
+      "status": "indirildi",
+      "url": "https://raw.githubusercontent.com/raspberrypi/linux/c9052a63bb0e133439573d6eb78cfa98c36f19bf/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts",
+      "version": "commit c9052a6",
+      "bytes": 16324,
+      "sha256": "072d44b935be9041a7b18f4e8237b4940814492a5e1ad6928f6a14abcb40658e",
+      "license": "Raspberry Pi Linux rpi-6.18.y, pinned commit c9052a6 (2026-12-03). GPL-2.0 OR MIT. Broadcom publishes no full BCM2712 datasheet; the device tree is the address source.",
+      "text_sha256": "072d44b935be9041a7b18f4e8237b4940814492a5e1ad6928f6a14abcb40658e"
+    }
+  ],
+  "queries": [
+    {
+      "command": "python3 rust-kaynaklari/oku.py donanim/gicv2 --find 'GICD_CTLR'",
+      "exit": 0,
+      "first_200_chars": " page number of the referenced information if it is\nnot on the current page, for example, Distributor Control Register, GICD_CTLR on\npage 4-85\n• a link, to a chapter or appendix, or to a glossary entr"
+    },
+    {
+      "command": "python3 rust-kaynaklari/oku.py donanim/pl011 --find 'UARTFR'",
+      "exit": 0,
+      "first_200_chars": "/0 Receive Status Register/Error Clear Register,\nUARTECR UARTRSR/UARTECR on page 3-6\n0x008-0x014 - - - - Reserved\n0x018 UARTFR RO 0b-10010--- 9 Flag Register, UARTFR on page 3-8\n0x01C - - - - Reserved"
+    },
+    {
+      "command": "python3 rust-kaynaklari/oku.py donanim/qemu-virt-dts --find 'pl011'",
+      "exit": 0,
+      "first_200_chars": "8000>;\ninterrupts = <0x00 0x02 0x04>;\nreg = <0x00 0x9010000 0x00 0x1000>;\ncompatible = \"arm,pl031\", \"arm,primecell\";\n};\npl011@9000000 {\nclock-names = \"uartclk\", \"apb_pclk\";\nclocks = <0x8000 0x8000>;\ni"
+    },
+    {
+      "command": "python3 rust-kaynaklari/oku.py donanim/mmu --find 'access flag'",
+      "exit": 0,
+      "first_200_chars": "he\nfollowing faults:\n• A translation fault (unmapped address).\n• An address size fault (address outside of range).\n• An access flag fault. This generally means that when making an invalid translation "
+    },
+    {
+      "command": "python3 rust-kaynaklari/oku.py donanim/virtio --find 'virtqueue'",
+      "exit": 0,
+      "first_200_chars": "of the following\nparts:\n• Device status field\n• Feature bits\n• Notifications\n• Device Configuration space\n• One or more virtqueues\n2.1 Device Status Field\nDuring device initialization by a driver, the"
+    }
+  ]
+}

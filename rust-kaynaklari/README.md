@@ -37,6 +37,18 @@ Yerel Inkling bu sürümde çağrıyı yanlış yazdı. Doğru biçim `DropGuard
 
 FLS, Async Book, 2026 hedefleri ve Clippy kural dizini için [5 Aralık ek paketini](paket-2026-12-05.md) aç. Not, iki teknik düzeltmeyi ve kaynakların hangi sürümden geldiğini gösterir.
 
+## Donanım belgeleri
+
+ARM64 çekirdeği yazarken gereken donanım belgeleri aynı okuyucuyla aranır: Arm bellek yönetimi (`mmu`), istisna modeli (`exceptions`), Generic Timer (`timer`), GICv2 (`gicv2`), PL011 (`pl011`), Arm Architecture Reference Manual (`arm-arm`), virtio 1.2 (`virtio`), Devicetree belirtimi (`devicetree`), QEMU `virt` sayfası (`qemu-virt`), Raspberry Pi 5 için RP1 (`rp1`), sabit commit'e bağlı `rpi-*` sayfaları ve BCM2712 adreslerini veren çekirdek cihaz ağaçları (`bcm2712-dtsi`, `rpi5-dts`). Broadcom BCM2712 için tam veri sayfası yayımlamıyor. `donanim/qemu-virt-dts`, kurulu QEMU'nun `tools/boot.py` makine seçenekleriyle ürettiği cihaz ağacıdır ve bu QEMU için yetkili bellek haritasıdır. Her belgenin URL'si, sürümü, SHA-256 değeri ve lisans notu [donanim.py](donanim.py) içindedir. Arm belgeleri dağıtılamaz, bu yüzden `.cache` altında kalır ve git'e girmez.
+
+```sh
+python3 rust-kaynaklari/donanim.py
+python3 rust-kaynaklari/oku.py --find GICD_CTLR -- donanim/gicv2
+python3 rust-kaynaklari/oku.py --find pl011 -- donanim/qemu-virt-dts
+```
+
+Kurulum `pdftotext` ve `dtc` ister, ağ gerektirir (Arm PDF'leri `documentation-service.arm.com` adresinden gelir) ve ikinci çalıştırmada yalnız doğrular. İndirilemeyen belge `.cache/donanim/durum.json` dosyasına nedeniyle yazılır. `--find` içindekiler tablosu satırlarını atlayıp ilk gerçek eşleşmeyi gösterir. [Kanıt](../kanit/donanim-belgeleri-001/inceleme.json)
+
 ## Kütüphane kaynakları
 
 Üç sürümün kaynak kodu ve lisansları `rust-kaynaklari/.cache/crates/` altında hazır. Mevcut zamanlayıcının harici bağımlılık sayısı sıfır. Sabit kapasiteli bir vektörün dolduğunda ne yaptığını görmek için `rg -n 'fn push' rust-kaynaklari/.cache/crates/heapless-0.9.4/src/vec/mod.rs` çalıştır.

@@ -37,6 +37,18 @@ Local Inkling missed this API detail. The working call is `DropGuard::dismiss(gu
 
 For the FLS, Async Book, 2026 goals and Clippy lint catalog, open the [5 December supplement](paket-2026-12-05.en.md). It records two corrections and where the sources came from.
 
+## Hardware references
+
+The hardware references needed to write an ARM64 kernel are searched with the same reader: Arm memory management (`mmu`), the exception model (`exceptions`), the Generic Timer (`timer`), GICv2 (`gicv2`), PL011 (`pl011`), the Arm Architecture Reference Manual (`arm-arm`), virtio 1.2 (`virtio`), the Devicetree specification (`devicetree`), the QEMU `virt` page (`qemu-virt`), RP1 for Raspberry Pi 5 (`rp1`), the `rpi-*` pages pinned to one commit and the kernel device trees that give the BCM2712 addresses (`bcm2712-dtsi`, `rpi5-dts`). Broadcom publishes no full BCM2712 datasheet. `donanim/qemu-virt-dts` is the device tree that the installed QEMU produces with the machine options of `tools/boot.py`; it is the authoritative memory map for that QEMU. Each document's URL, version, SHA-256 and license note live in [donanim.py](donanim.py). Arm documents may not be redistributed, so they stay under `.cache` and out of git.
+
+```sh
+python3 rust-kaynaklari/donanim.py
+python3 rust-kaynaklari/oku.py --find GICD_CTLR -- donanim/gicv2
+python3 rust-kaynaklari/oku.py --find pl011 -- donanim/qemu-virt-dts
+```
+
+Setup needs `pdftotext` and `dtc`, needs the network (Arm PDFs come from `documentation-service.arm.com`) and only verifies on the second run. A document that cannot be downloaded is recorded with its reason in `.cache/donanim/durum.json`. `--find` skips table-of-contents lines and shows the first real match. [Evidence](../kanit/donanim-belgeleri-001/inceleme.json)
+
 ## Crate sources
 
 The published sources and licenses for these versions live in `rust-kaynaklari/.cache/crates/`. The current scheduler has zero external dependencies. To inspect what happens when a fixed-capacity vector fills up, run `rg -n 'fn push' rust-kaynaklari/.cache/crates/heapless-0.9.4/src/vec/mod.rs`.
