@@ -12,6 +12,10 @@ Uzun vadeli sorumuz şu. Bir cihaz, üzerindeki iş değiştiğinde işlemci ve 
 
 Yerel model, kabul ölçütü önceden belirlenmiş işin ilk taslağını yazar. Bağımsız inceleyen değişikliği okur, beklenen sonucu kendisi hesaplar ve sınar. İlk deneylerde bu incelemeyi Codex üstlendi. [İlk iş bölümü](kararlar/0002-yerel-model.md)
 
+## İki aylık yerel geliştirmeyi başlat
+
+Mac’te [Gece.command](Gece.command) dosyasına çift tıkla veya depo kökünde `./Gece.command` çalıştır. Ctrl+C duraklatır. Aynı komut kaldığı yerden sürdürür. `./Gece.command --durum` kabul edilen işleri ve rapor yolunu gösterir. [5 Aralık–4 Şubat planı](gece/README.md)
+
 ## Yerel kodlama ajanını çalıştırma
 
 Depo kökünde npm ile Pi Coding Agent 1.8.0 kur (Node ≥22.19.0). Başlatıcı Python ≥3.9 gerektirir. Bu Mac’te dört yerel profil var. `qwen4` Qwen4-35B-A3B, `qwen` Qwen3.8-27B, `bonsai` Ternary-Bonsai-2.5-27B ve `inkling` Inkling-2-Mini kullanır. Aşağıdaki komutlar kurulumu denetler ve bir mimari oturum açar.

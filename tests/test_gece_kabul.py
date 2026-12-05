@@ -1,12 +1,14 @@
 import errno
 import os
 from pathlib import Path
+import shutil
 import socket
 import tempfile
 import unittest
 from unittest import mock
 
 from tools import gece_kabul as gate
+from tools.gece_guest import guest_check
 
 
 class Acceptance(unittest.TestCase):
@@ -76,6 +78,25 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(elf[:4], b"\x7fELF")
         self.assertEqual(int.from_bytes(elf[18:20], "little"), 183)
         self.assertEqual((self.logs / "libgece_probe.rlib").read_bytes()[:8], b"!<arch>\n")
+        if shutil.which("qemu-system-aarch64"):
+            self.assertTrue(guest_check(self.logs)[0])
+            self.probe.write_text(self.probe.read_text().replace("sample::value() == 4", "false"))
+            self.logs = self.root / "negative-guest"
+            ok, detail = self.verify()
+            self.assertTrue(ok, detail)
+            ok, detail = guest_check(self.logs)
+            self.assertFalse(ok, detail)
+            self.assertEqual((self.logs / "guest.serial").read_bytes(), b"SEZGI GUEST FAIL\r\n")
+
+    @unittest.skipUnless(os.uname().sysname == "Darwin", "requires real macOS Seatbelt")
+    def test_candidate_unit_failure_blocks_independently_correct_output(self):
+        self.probe.write_text(self.probe.read_text() + "\n#[cfg(test)] fn confinement() {}\n")
+        self.source.write_text("pub fn value() -> u8 { 4 }\n#[test] fn unit() { assert_eq!(value(), 3) }")
+        ok, detail = self.verify()
+        self.assertFalse(ok, detail)
+        log = next(self.logs.glob("*.log")).read_text()
+        self.assertIn("test tests::acceptance ... ok", log)
+        self.assertIn("test sample::unit ... FAILED", log)
 
     def test_missing_sandbox(self):
         with mock.patch.object(gate, "SANDBOX", str(self.root / "missing")):

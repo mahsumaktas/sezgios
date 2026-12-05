@@ -4,6 +4,7 @@
 
 | Aradığım konu | İlk açılacak yer | Kontrol |
 |---|---|---|
+| Otonom yerel çalışma | [İki aylık plan](gece/README.md) · [Çalıştırıcı](tools/gece.py) · [Rol devri](tools/gece_model.py) | [Bağımsız kabul](tools/gece_kabul.py) · [Sanal kart deneyi](tools/gece_guest.py) · [Kesinti ve yeniden deneme](tests/test_gece_runner.py) |
 | Yerel kodlama ajanları | [Başlatıcı ve roller](tools/yerel_ajan.py) · [Model servisi](tools/local_backend.py) · [Pi araçları](tools/pi_sezgi.ts) | [Kabul aracı](tools/agent_check.py) · [Kabul aracı testleri](tests/test_agent_check.py) · [Servis testleri](tests/test_local_backend.py) · [Başlatıcı ve rol testleri](tests/test_yerel_ajan.py) |
 | Yerel model karşılaştırması | [Mac için model profilleri](kararlar/0007-model-secimi.md) · [Üç görev ve ölçütler](kanit/yerel-modeller-002/karsilastirma-plani.json) | [Çalıştırıcı](tools/agent_bench.py) · [Bağımsız kabul örnekleri](tests/test_agent_bench.py) |
 | ARM64 açılışı, klavye, konsol | [Giriş](boot/start.S) · [Rust ana döngüsü](boot/main.rs) · [Satır ve komutlar](boot/console.rs) · [PL011](boot/uart.rs) | [Derleme](tools/build-boot.sh) · [Sanal kart testi](tools/boot.py) · [Beklenen ve gözlenen](kanit/arm64-ilk-001/seri-001/report.json) |

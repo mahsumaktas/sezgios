@@ -39,7 +39,10 @@ def read_json(port, path):
         response = conn.getresponse()
         if response.status != 200:
             raise ValueError(f"{path} returned HTTP {response.status}")
-        return json.loads(response.read(1024 * 1024))
+        try:
+            return json.loads(response.read(1024 * 1024))
+        except RecursionError as exc:
+            raise ValueError(f"{path} response nested too deeply") from exc
     finally:
         conn.close()
 
@@ -129,6 +132,15 @@ def wait_for_inkling(deadline=None):
         time.sleep(2)
 
 
+def check_private_lock():
+    try:
+        with LOCK.open("r"):
+            pass
+    except OSError as exc:
+        raise RuntimeError(f"Private model runs require a readable shared lock at {LOCK}. "
+                           "Initialize it by starting a manual local model session.") from exc
+
+
 @contextmanager
 def backend(profile, *, private_dir=None, deadline=None):
     """Yield (OpenAI base URL, alias) while the selected local backend is available."""
@@ -139,16 +151,37 @@ def backend(profile, *, private_dir=None, deadline=None):
     with LOCK.open("r" if private_dir is not None else "a") as lock:
         # Concurrent Inkling clients can share its server. Managed models own the memory.
         mode = fcntl.LOCK_SH if profile == "inkling" and private_dir is None else fcntl.LOCK_EX
-        try:
-            fcntl.flock(lock, mode | fcntl.LOCK_NB)
-        except BlockingIOError as exc:
-            raise RuntimeError("Another SezgiOS model session is using local model memory.") from exc
+        limit = time.monotonic() + 150
+        if deadline is not None:
+            limit = min(deadline, limit)
+        delay = 0.25
+        while True:
+            try:
+                fcntl.flock(lock, mode | fcntl.LOCK_NB)
+                break
+            except BlockingIOError as exc:
+                remaining = limit - time.monotonic()
+                if private_dir is None or remaining <= 0:
+                    raise RuntimeError("Another SezgiOS model session is using local model memory.") from exc
+                time.sleep(min(delay, remaining))
+                delay = min(2.0, delay * 2)
         if profile == "inkling" and private_dir is None:
             doctor(profile)
             yield f"http://{HOST}:{INKLING_PORT}/v1", INKLING
         else:
             with managed_backend(profile, private_dir=private_dir, deadline=deadline) as endpoint:
                 yield endpoint
+
+
+def private_profile(folder, runtime, weights):
+    home = json.dumps(str(Path.home().resolve()))
+    folder = json.dumps(str(Path(folder).resolve()))
+    runtime = json.dumps(str(runtime.resolve()))
+    models = " ".join(f"(literal {json.dumps(str(path.resolve()))})" for path in weights)
+    return (f"(version 1) (allow default) (deny file-read* (subpath {home})) "
+            f"(allow file-read* (subpath {folder}) (subpath {runtime}) {models}) "
+            f"(deny file-write*) (allow file-write* (subpath {folder})) "
+            '(deny network-outbound) (allow network-outbound (remote ip "localhost:*"))')
 
 
 @contextmanager
@@ -184,9 +217,7 @@ def managed_backend(profile, *, private_dir=None, deadline=None):
         folder = str(private_dir)
         if sys.platform != "darwin" or not Path("/usr/bin/sandbox-exec").is_file():
             raise RuntimeError("Private Metal model runs require the macOS filesystem sandbox")
-        profile_text = ('(version 1) (allow default) (deny file-write*) '
-                        f'(allow file-write* (subpath {json.dumps(folder)})) '
-                        '(deny network-outbound) (allow network-outbound (remote ip "localhost:*"))')
+        profile_text = private_profile(folder, server.parent, required)
         command = ["/usr/bin/sandbox-exec", "-p", profile_text, *command]
         launch = {"cwd": folder, "env": {"PATH": os.defpath, "HOME": folder, "CFFIXED_USER_HOME": folder,
                                          "TMPDIR": folder, "XDG_CACHE_HOME": folder, "LC_ALL": "C"}}

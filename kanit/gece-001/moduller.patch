@@ -1,0 +1,274 @@
+diff --git a/boot/first_page.rs b/boot/first_page.rs
+new file mode 100644
+index 0000000..bc9191d
+--- /dev/null
++++ b/boot/first_page.rs
+@@ -0,0 +1,108 @@
++//! Find the first complete 4096-byte page in a half-open address range.
++//!
++//! Returns the lowest 4096-aligned address whose entire page fits within
++//! `[start, end)`. Returns `None` for reversed/empty bounds, no fitting
++//! page, or arithmetic overflow.
++
++const PAGE_SIZE: u64 = 4096;
++
++/// Returns the lowest 4096-aligned address whose full 4096-byte page
++/// fits inside the half-open interval `[start, end)`.
++///
++/// # Returns
++/// - `Some(aligned)` when a complete page exists.
++/// - `None` when bounds are reversed/empty, no page fits, or overflow occurs.
++///
++/// Zero is a valid address.
++pub fn first_page(start: u64, end: u64) -> Option<u64> {
++    // Reject reversed or empty ranges.
++    if start >= end {
++        return None;
++    }
++
++    // Compute the first 4096-aligned address >= start.
++    let remainder = start % PAGE_SIZE;
++    let aligned = if remainder == 0 {
++        start
++    } else {
++        // start + (PAGE_SIZE - remainder)
++        start.checked_add(PAGE_SIZE - remainder)?
++    };
++
++    // The aligned address itself must be < end (guaranteed since aligned <= start + PAGE_SIZE - 1 < end
++    // only if a full page fits). Check that aligned + PAGE_SIZE <= end without overflow.
++    let page_end = aligned.checked_add(PAGE_SIZE)?;
++    if page_end > end {
++        return None;
++    }
++
++    Some(aligned)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn test_range_yields_4096() {
++        // [1, 8192) -> first aligned is 4096, page [4096, 8192) fits.
++        assert_eq!(first_page(1, 8192), Some(4096));
++    }
++
++    #[test]
++    fn test_zero_is_valid() {
++        // [0, 4096) -> page at 0 fits exactly.
++        assert_eq!(first_page(0, 4096), Some(0));
++    }
++
++    #[test]
++    fn test_incomplete_last_page() {
++        // [0, 4095) -> no full page fits.
++        assert_eq!(first_page(0, 4095), None);
++    }
++
++    #[test]
++    fn test_incomplete_page_after_alignment() {
++        // [1, 4096) -> aligned would be 4096, but 4096+4096=8192 > 4096.
++        assert_eq!(first_page(1, 4096), None);
++    }
++
++    #[test]
++    fn test_overflow_rejected() {
++        // Near u64::MAX, aligned + PAGE_SIZE overflows.
++        assert_eq!(first_page(u64::MAX - 1, u64::MAX), None);
++    }
++
++    #[test]
++    fn test_reversed_bounds() {
++        assert_eq!(first_page(5, 5), None);
++        assert_eq!(first_page(10, 3), None);
++    }
++
++    #[test]
++    fn test_already_aligned_start() {
++        // [4096, 8192) -> already aligned, page fits.
++        assert_eq!(first_page(4096, 8192), Some(4096));
++    }
++
++    #[test]
++    fn test_large_range() {
++        // [0, u64::MAX) -> first page at 0.
++        assert_eq!(first_page(0, u64::MAX), Some(0));
++    }
++
++    #[test]
++    fn test_start_not_aligned_but_page_fits() {
++        // [1, 8193) -> aligned=4096, page_end=8192 <= 8193.
++        assert_eq!(first_page(1, 8193), Some(4096));
++    }
++
++    #[test]
++    fn test_max_aligned_no_overflow() {
++        // The largest aligned address is u64::MAX - 4095 (i.e., 0xFFFF_FFFF_FFFF_F000).
++        // page_end = 0xFFFF_FFFF_FFFF_F000 + 4096 = 0x1_0000_0000_0000_0000 which overflows.
++        let last_aligned = u64::MAX - (PAGE_SIZE - 1); // 0xFFFF_FFFF_FFFF_F000
++        // This should overflow on checked_add.
++        assert_eq!(first_page(last_aligned, u64::MAX), None);
++    }
++}
+diff --git a/boot/page_cursor.rs b/boot/page_cursor.rs
+new file mode 100644
+index 0000000..dc4242b
+--- /dev/null
++++ b/boot/page_cursor.rs
+@@ -0,0 +1,154 @@
++//! Allocate successive 4096-byte pages from a bump cursor.
++//!
++//! Each call to `take_page` finds the first complete page starting at the
++//! current cursor position (via `first_page`), advances the cursor past that
++//! page, and returns the page address. When no complete page fits before
++//! `end`, the cursor is left unchanged and `None` is returned.
++
++use crate::first_page::first_page;
++
++const PAGE_SIZE: u64 = 4096;
++
++/// Allocate the next 4096-byte page starting at `*cursor`.
++///
++/// On success, advances `*cursor` to the exclusive end of the allocated page
++/// and returns `Some(address)`. On failure (no complete page fits in
++/// `[cursor, end)` or arithmetic overflow), leaves `*cursor` unchanged and
++/// returns `None`.
++///
++/// # Arguments
++/// - `cursor` – mutable reference to the current allocation offset.
++/// - `end` – exclusive upper bound of the available address space.
++pub fn take_page(cursor: &mut u64, end: u64) -> Option<u64> {
++    let addr = first_page(*cursor, end)?;
++    let next = addr.checked_add(PAGE_SIZE)?;
++    *cursor = next;
++    Some(addr)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn test_three_allocations_distinct() {
++        let mut cursor: u64 = 0;
++        let end: u64 = 3 * 4096; // 12288
++
++        let a = take_page(&mut cursor, end);
++        let b = take_page(&mut cursor, end);
++        let c = take_page(&mut cursor, end);
++
++        assert_eq!(a, Some(0));
++        assert_eq!(b, Some(4096));
++        assert_eq!(c, Some(8192));
++
++        // All three addresses are distinct.
++        assert_ne!(a, b);
++        assert_ne!(b, c);
++        assert_ne!(a, c);
++    }
++
++    #[test]
++    fn test_exhaustion_preserves_cursor() {
++        let mut cursor: u64 = 0;
++        let end: u64 = 3 * 4096;
++
++        // Exhaust all three pages.
++        assert!(take_page(&mut cursor, end).is_some());
++        assert!(take_page(&mut cursor, end).is_some());
++        assert!(take_page(&mut cursor, end).is_some());
++
++        // Cursor should now be at 12288.
++        assert_eq!(cursor, 12288);
++
++        // Fourth call must fail and leave cursor unchanged.
++        let result = take_page(&mut cursor, end);
++        assert_eq!(result, None);
++        assert_eq!(cursor, 12288);
++    }
++
++    #[test]
++    fn test_unaligned_cursor() {
++        // Start at an unaligned address; first_page should align up.
++        let mut cursor: u64 = 1;
++        let end: u64 = 8192;
++
++        let a = take_page(&mut cursor, end);
++        assert_eq!(a, Some(4096));
++        assert_eq!(cursor, 8192);
++
++        // No room left.
++        let b = take_page(&mut cursor, end);
++        assert_eq!(b, None);
++        assert_eq!(cursor, 8192);
++    }
++
++    #[test]
++    fn test_empty_range_fails() {
++        let mut cursor: u64 = 0;
++        let result = take_page(&mut cursor, 0);
++        assert_eq!(result, None);
++        assert_eq!(cursor, 0);
++    }
++
++    #[test]
++    fn test_reversed_range_fails() {
++        let mut cursor: u64 = 100;
++        let result = take_page(&mut cursor, 50);
++        assert_eq!(result, None);
++        assert_eq!(cursor, 100);
++    }
++
++    #[test]
++    fn test_overflow_preserves_cursor() {
++        // Place cursor near u64::MAX so that addr + PAGE_SIZE overflows.
++        let mut cursor: u64 = 0;
++        // We need first_page to succeed but checked_add to overflow.
++        // first_page returns an aligned address; the largest aligned address
++        // whose page_end would overflow is u64::MAX - 4095 (0xFFFF_FFFF_FFFF_F000).
++        // But first_page itself checks page_end <= end, so if end is u64::MAX,
++        // first_page would also fail for that address. We need a scenario where
++        // first_page succeeds but our checked_add overflows.
++        // Actually, first_page already ensures page_end <= end, so if first_page
++        // returns Some(addr), then addr + PAGE_SIZE <= end <= u64::MAX, meaning
++        // no overflow is possible. The checked_add is a safety net.
++        // Let's verify that normal operation never overflows.
++        let mut cursor: u64 = u64::MAX - 2 * 4096;
++        let end: u64 = u64::MAX;
++        let a = take_page(&mut cursor, end);
++        // cursor = u64::MAX - 8192, aligned = u64::MAX - 8192 (if aligned),
++        // page_end = u64::MAX - 4096 <= u64::MAX. Should succeed.
++        assert!(a.is_some());
++        let addr = a.unwrap();
++        assert_eq!(cursor, addr + 4096);
++    }
++
++    #[test]
++    fn test_single_page_exact() {
++        let mut cursor: u64 = 0;
++        let end: u64 = 4096;
++
++        let a = take_page(&mut cursor, end);
++        assert_eq!(a, Some(0));
++        assert_eq!(cursor, 4096);
++
++        let b = take_page(&mut cursor, end);
++        assert_eq!(b, None);
++        assert_eq!(cursor, 4096);
++    }
++
++    #[test]
++    fn test_large_end() {
++        let mut cursor: u64 = 0;
++        let end: u64 = u64::MAX;
++
++        let a = take_page(&mut cursor, end);
++        assert_eq!(a, Some(0));
++        assert_eq!(cursor, 4096);
++
++        let b = take_page(&mut cursor, end);
++        assert_eq!(b, Some(4096));
++        assert_eq!(cursor, 8192);
++    }
++}

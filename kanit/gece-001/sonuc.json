@@ -1,0 +1,247 @@
+{
+  "experiment": "two dependent Rust tasks on the local Apple Silicon Mac",
+  "production_queue_started": false,
+  "scope": "Host unit tests, bare-metal ARM64 build, and a QEMU guest for the first task. No physical device measurement.",
+  "local_evidence_root": ".sezgios/gece/prova",
+  "plan_sha256_with_probes": "d309cb3bac189bf4ba32f2bf6925bfea70a75ca13857acba1dff5c4712e5dd89",
+  "base_commit": "f9851816c5146b9d8e462614f74c81d8148a1527",
+  "tip_commit": "953f399ad2125dd159c39fd38bb7f9e2d5eb70bb",
+  "interruption_checkpoint": {
+    "stage": "inspect",
+    "attempt": "denemeler/13a-page-cursor/tur-83uhp85v",
+    "accepted": "17446807c57b624e0d3d7501fc7efb28c0bec018",
+    "utc": "2026-12-05T15:25:27+00:00",
+    "signal": "SIGTERM"
+  },
+  "events": [
+    {
+      "utc": "2026-12-05T15:20:14+00:00",
+      "task": "13a-first-page",
+      "event": "deneme",
+      "detail": "denemeler/13a-first-page/tur-cmqfzvjt"
+    },
+    {
+      "utc": "2026-12-05T15:20:14+00:00",
+      "task": "13a-first-page",
+      "event": "mimar",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:21:06+00:00",
+      "task": "13a-first-page",
+      "event": "gelistirici",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:21:59+00:00",
+      "task": "13a-first-page",
+      "event": "kaynak-incelemesi",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:22:22+00:00",
+      "task": "13a-first-page",
+      "event": "bagimsiz-test",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:22:24+00:00",
+      "task": "13a-first-page",
+      "event": "son-inceleme",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:22:49+00:00",
+      "task": "13a-first-page",
+      "event": "kabul",
+      "detail": "17446807c57b624e0d3d7501fc7efb28c0bec018"
+    },
+    {
+      "utc": "2026-12-05T15:23:11+00:00",
+      "task": "13a-page-cursor",
+      "event": "deneme",
+      "detail": "denemeler/13a-page-cursor/tur-83uhp85v"
+    },
+    {
+      "utc": "2026-12-05T15:23:11+00:00",
+      "task": "13a-page-cursor",
+      "event": "mimar",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:24:02+00:00",
+      "task": "13a-page-cursor",
+      "event": "gelistirici",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:25:27+00:00",
+      "task": "13a-page-cursor",
+      "event": "kaynak-incelemesi",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:25:27+00:00",
+      "task": "-",
+      "event": "duraklatildi",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:26:18+00:00",
+      "task": "13a-page-cursor",
+      "event": "kaynak-incelemesi",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:26:56+00:00",
+      "task": "13a-page-cursor",
+      "event": "bagimsiz-test",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:26:57+00:00",
+      "task": "13a-page-cursor",
+      "event": "son-inceleme",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T15:27:33+00:00",
+      "task": "13a-page-cursor",
+      "event": "kabul",
+      "detail": "953f399ad2125dd159c39fd38bb7f9e2d5eb70bb"
+    }
+  ],
+  "accepted": [
+    {
+      "task": "13a-first-page",
+      "commit": "17446807c57b624e0d3d7501fc7efb28c0bec018",
+      "parent": "f9851816c5146b9d8e462614f74c81d8148a1527",
+      "module_sha256": {
+        "boot/first_page.rs": "fe99aac37fd2aa51516f34edbd3ff5fb632ef1953882dc1c492515d71c5a5aab"
+      },
+      "changed_files": [
+        "MAP.en.md",
+        "MAP.md",
+        "boot/first_page.rs",
+        "gece/notlar/13a-first-page.en.md",
+        "gece/notlar/13a-first-page.md"
+      ],
+      "role_records": [
+        {
+          "phase": "mimar",
+          "alias": "inkling-unbound",
+          "path": "denemeler/13a-first-page/tur-cmqfzvjt/mimar/mimar-2ooo5iwh/request.json",
+          "request_sha256": "66977b293ee0b8ea150f3433670cf613234fba00dde7aec269f253641f906747",
+          "visible_answer_sha256": "e1c6561ab7277c10a923310725fb6de634062f8c8874a56326f2e49c1ff5dc11"
+        },
+        {
+          "phase": "gelistirici",
+          "alias": "qwen4-local",
+          "path": "denemeler/13a-first-page/tur-cmqfzvjt/gelistirici/gelistirici-6zdnet96/request.json",
+          "request_sha256": "a3d58f3f0798bd7d59f1d6f8bc4e59485e597cdfeb3700b7716b1c1e7078088e",
+          "visible_answer_sha256": "032c50a355c1163bb62462f3cf8f7a56b7f16d8afb83a8b664f6949af9674d20"
+        },
+        {
+          "phase": "okuma",
+          "alias": "qwen4-local",
+          "path": "denemeler/13a-first-page/tur-cmqfzvjt/okuma/inceleyen-bbpzifw8/request.json",
+          "request_sha256": "9a9cef69e3eb84f57dcb71f8568e3bc74160f5fad60fdf0de4e0859a6a0638ec",
+          "visible_answer_sha256": "9c01b5fb6795ef54240485d35a9dc2f49e4aae86dc90b79c99fe7bfbf3ce7ef0"
+        },
+        {
+          "phase": "inceleyen",
+          "alias": "qwen4-local",
+          "path": "denemeler/13a-first-page/tur-cmqfzvjt/inceleyen/inceleyen-pdn18xmr/request.json",
+          "request_sha256": "17be913c3735ca0f335191fde80f1a631b39a0742ac8192660f77a2f25e4e271",
+          "visible_answer_sha256": "7f54f2786d2b22fccee0d6485e5a2282e35373c0eac02713df48796b59c4e8ca"
+        }
+      ],
+      "local_gate": "denemeler/13a-first-page/tur-cmqfzvjt/kabul-val2uoqn",
+      "gate_summary": [
+        "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "target aarch64-unknown-none-softfloat",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "QEMU ARM64 serial: b'SEZGI GUEST PASS\\r\\n'"
+      ],
+      "review_verdict": "ACCEPT"
+    },
+    {
+      "task": "13a-page-cursor",
+      "commit": "953f399ad2125dd159c39fd38bb7f9e2d5eb70bb",
+      "parent": "17446807c57b624e0d3d7501fc7efb28c0bec018",
+      "module_sha256": {
+        "boot/page_cursor.rs": "a0c3df10a0d2d10a3481834db61ab4c31c3c68659ebd9a126cf1443166b35957"
+      },
+      "changed_files": [
+        "MAP.en.md",
+        "MAP.md",
+        "boot/page_cursor.rs",
+        "gece/notlar/13a-page-cursor.en.md",
+        "gece/notlar/13a-page-cursor.md"
+      ],
+      "role_records": [
+        {
+          "phase": "mimar",
+          "alias": "inkling-unbound",
+          "path": "denemeler/13a-page-cursor/tur-83uhp85v/mimar/mimar-kt12bim4/request.json",
+          "request_sha256": "ee1fc2e5d3f1d9ef6995f2f49eefed08373c62dffea8008ab79ec7fd71672157",
+          "visible_answer_sha256": "18ab8f14ddc93a6d10b60b1c6e4aa884633e80177912b53311e367ef28fc805a"
+        },
+        {
+          "phase": "gelistirici",
+          "alias": "qwen4-local",
+          "path": "denemeler/13a-page-cursor/tur-83uhp85v/gelistirici/gelistirici-gr4jvgdu/request.json",
+          "request_sha256": "257e8d051a6e37035d6b84270801699604b612257060306c37c23fb8d170a59e",
+          "visible_answer_sha256": "e38adb4b7677704051028787ba37485906a78f4d08e9f637fd5ba4a23061103f"
+        },
+        {
+          "phase": "okuma",
+          "alias": "qwen4-local",
+          "path": "denemeler/13a-page-cursor/tur-83uhp85v/okuma/inceleyen-3b_1pbov/request.json",
+          "request_sha256": "582e13789073e0e793f1b3101703de5aa7f3209e40da0e46fda6b3374ff4eb25",
+          "visible_answer_sha256": "d7407478b56f59f851c4c4331ed5dcc05333862404b3accc0cbe58221c73ae27"
+        },
+        {
+          "phase": "okuma",
+          "alias": "qwen4-local",
+          "path": "denemeler/13a-page-cursor/tur-83uhp85v/okuma/inceleyen-bmw0x21w/request.json",
+          "request_sha256": "582e13789073e0e793f1b3101703de5aa7f3209e40da0e46fda6b3374ff4eb25",
+          "visible_answer_sha256": null
+        },
+        {
+          "phase": "inceleyen",
+          "alias": "qwen4-local",
+          "path": "denemeler/13a-page-cursor/tur-83uhp85v/inceleyen/inceleyen-65ty99f7/request.json",
+          "request_sha256": "e179cc04e9d5e259f0b16570b030122bd23d18add09bb227a92ba2edad93cc94",
+          "visible_answer_sha256": "e7ff03955ef68b74e1c0300066fb863ed982bc875af4039ef4a81c6a88b14be5"
+        }
+      ],
+      "local_gate": "denemeler/13a-page-cursor/tur-83uhp85v/kabul-yjgitavt",
+      "gate_summary": [
+        "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "target aarch64-unknown-none-softfloat",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s",
+        "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "review_verdict": "ACCEPT"
+    }
+  ],
+  "closed_queue_relaunch": {
+    "events_before": 16,
+    "events_after": 16
+  },
+  "frozen_guest_retest": {
+    "board": "virt-10.0",
+    "engine": "tcg",
+    "elf_sha256": "a4920502615b1804382143ec8c0f9e2ca27ceaaa03f32257cecdb358c50318c4",
+    "expected": "SEZGI GUEST PASS\r\n",
+    "observed": "SEZGI GUEST PASS\r\n",
+    "passed": true
+  },
+  "source_patch": {
+    "path": "moduller.patch",
+    "sha256": "127d577def87abcf9380cc5d4b73e8e6a267ab375d78076bad260bc9207676d2"
+  },
+  "serial": "ilk.serial"
+}

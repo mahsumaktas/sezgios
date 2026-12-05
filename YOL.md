@@ -27,3 +27,5 @@
 İlk yedi adımın hedefi etkileşimli konsoldur. Sonraki adımlar deney sonuçlarına göre yeniden sıralanabilir. Doğrulanan son adımı ve donanımı günlükte bulabilirsin.
 
 5 Aralık 2026 tarihinde 1–12 numaralı adımlar sanal kartta doğrulandı. Altı zamanlayıcı kesmesi, aynı adres alanını paylaşan iki EL1 görevini sırayla kesti. Sıradaki 13a adımında tek sayfa ayırma ve alan sınırları sınanacak. [Seri kayıt](kanit/arm64-ilk-001/seri-001/report.json) · [Grafik kayıt](kanit/arm64-ekran-001/gorsel-002/report.json) · [QEMU kabulü](kanit/arm64-disk-001/vm-01/report.json) · [Kesme izi](kanit/arm64-gorev-001/vm-02/cold.irq)
+
+13a ve bellek deneyleri için tarihli görevler, önkoşullar ve tek komutla çalıştırma kılavuzu ayrı planda tutulur. [İki aylık yerel çalışma](gece/README.md)

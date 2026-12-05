@@ -12,6 +12,10 @@ This first version makes each experiment inspectable. The project journal record
 
 A local model writes the first draft against agreed acceptance criteria. An independent reviewer reads the changes, derives an expected result and checks it. Codex performed this review in the first experiments. [Original division of work](kararlar/0002-yerel-model.en.md)
 
+## Start the two-month local development queue
+
+On the Mac, double-click [Gece.command](Gece.command) or run `./Gece.command` from the checkout. Ctrl+C pauses it. The same command resumes from its checkpoint. Use `./Gece.command --durum` to see accepted work and the report path. [5 December–4 February plan](gece/README.en.md)
+
 ## Run a local coding agent
 
 From the repository root, install Pi Coding Agent 1.8.0 with npm (Node ≥22.19.0). The launcher requires Python ≥3.9. There are four local profiles on this Mac. `qwen4` runs Qwen4-35B-A3B, `qwen` runs Qwen3.8-27B, `bonsai` runs Ternary-Bonsai-2.5-27B and `inkling` runs Inkling-2-Mini. The commands below check the installation and start an architect session.

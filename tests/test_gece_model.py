@@ -2,6 +2,8 @@ import contextlib
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -48,6 +50,19 @@ class GeceModelTest(unittest.TestCase):
             if path.is_file():
                 self.assertNotIn("hidden-internal-sentinel", path.read_text())
 
+    def test_long_accepted_dependency_retains_api_and_digest(self):
+        prior = self.work / "previous.rs"
+        prior.write_text("pub fn previous() {}\n" + "// preceding module's tests\n" * 600)
+        (self.work / "gece").mkdir()
+        contract = "Implement pub fn previous()."
+        (self.work / "gece/plan.json").write_text(json.dumps({"tasks": [
+            {"files": ["previous.rs"], "prompt": contract}]}))
+        self.ask("mimar", {"design": "Call previous once."})
+        request = json.loads(next(self.logs.glob("mimar-*/request.json")).read_text())
+        packet = json.loads(request["messages"][1]["content"])
+        self.assertEqual(packet["sources"]["previous.rs"], {
+            "accepted_api": contract, "sha256": hashlib.sha256(prior.read_bytes()).hexdigest()})
+
     def test_reject_before_writing_any_file(self):
         valid = {"path": "boot/pure.rs", "content": "valid"}
         for files in [[], [valid, valid], [valid, {"path": "../outside", "content": "bad"}],
@@ -55,6 +70,15 @@ class GeceModelTest(unittest.TestCase):
             with self.subTest(files=files), self.assertRaises(ValueError):
                 self.ask("gelistirici", {"files": files})
             self.assertFalse((self.work / "boot").exists())
+
+    def test_resumed_developer_records_identical_file_without_rewriting(self):
+        path = self.work / "boot/pure.rs"
+        reply = {"files": [{"path": "boot/pure.rs", "content": "pub fn unit() {}\n"}]}
+        first = json.loads(self.ask("gelistirici", reply))["boot/pure.rs"]
+        inode = path.stat().st_ino
+        repeated = json.loads(self.ask("gelistirici", reply))["boot/pure.rs"]
+        self.assertEqual(repeated, {"before": first["after"], "after": first["after"], "outcome": "unchanged"})
+        self.assertEqual(path.stat().st_ino, inode)
 
     def test_rejects_symlink_traversal_and_duplicate_context(self):
         outside = self.work.parent / "outside"
@@ -106,6 +130,58 @@ class GeceModelTest(unittest.TestCase):
             with local.backend("inkling", private_dir=self.logs):
                 self.fail()
         self.assertFalse(lock.parent.exists())
+        with patch.object(local, "LOCK", lock), self.assertRaisesRegex(RuntimeError, "readable shared lock"):
+            local.check_private_lock()
+        self.assertFalse(lock.parent.exists())
+
+    def test_malformed_local_responses_fail_one_turn(self):
+        self.logs.mkdir()
+        prompt = {"prompt": "text"}
+        tokens = {"tokens": [1]}
+        cases = [[None], [{}], [prompt, []], [prompt, {"tokens": "wrong"}],
+                 [prompt, tokens, None], [prompt, tokens, {"model": local.INKLING, "choices": [None]}],
+                 [prompt, tokens, {"model": local.INKLING, "choices": [{"message": []}]}]]
+        for replies in cases:
+            with self.subTest(replies=replies), patch.object(local, "backend", return_value=contextlib.nullcontext(
+                    ("http://127.0.0.1:2345/v1", local.INKLING))), patch.object(model, "post", side_effect=replies), \
+                    self.assertRaises(ValueError):
+                model.complete("mimar", self.logs, [], 10)
+
+    def test_private_lock_retries_contention_until_deadline(self):
+        lock = self.work / "existing.lock"
+        lock.touch()
+        with patch.object(local, "LOCK", lock), patch.object(local.fcntl, "flock", side_effect=[BlockingIOError, None]), \
+             patch.object(local.time, "monotonic", return_value=1), patch.object(local.time, "sleep") as sleep, \
+             patch.object(local, "managed_backend", return_value=contextlib.nullcontext("available")):
+            with local.backend("inkling", private_dir=self.logs, deadline=2) as result:
+                self.assertEqual(result, "available")
+            sleep.assert_called_once_with(0.25)
+        with patch.object(local, "LOCK", lock), patch.object(local.fcntl, "flock", side_effect=BlockingIOError), \
+             patch.object(local.time, "monotonic", side_effect=[1, 1.5, 2]), patch.object(local.time, "sleep") as sleep, \
+             self.assertRaisesRegex(RuntimeError, "Another SezgiOS model session"):
+            with local.backend("inkling", private_dir=self.logs, deadline=2):
+                self.fail()
+        sleep.assert_called_once_with(0.25)
+
+    @unittest.skipUnless(sys.platform == "darwin", "macOS sandbox")
+    def test_private_sandbox_restricts_home_reads_and_writes(self):
+        self.logs.mkdir()
+        runtime = self.work / "runtime"
+        runtime.mkdir()
+        library = runtime / "lib"
+        weights = self.work / "weights.gguf"
+        private = self.logs / "allowed"
+        for path in [library, weights, private]:
+            path.write_text("sample")
+        sibling = self.work / "previous.rs"
+        command = ["/usr/bin/sandbox-exec", "-p", local.private_profile(self.logs, runtime, [weights])]
+        for path in [library, weights, private]:
+            result = subprocess.run([*command, "/bin/cat", str(path)], capture_output=True)
+            self.assertEqual((result.returncode, result.stdout), (0, b"sample"))
+        self.assertNotEqual(subprocess.run([*command, "/bin/cat", str(sibling)], capture_output=True).returncode, 0)
+        for path in [weights, sibling, library]:
+            self.assertNotEqual(subprocess.run([*command, "/usr/bin/touch", str(path)], capture_output=True).returncode, 0)
+        subprocess.run([*command, "/usr/bin/touch", str(self.logs / "output")], check=True)
 
     def test_private_server_uses_only_installed_profile_and_private_environment(self):
         lock = self.work / "existing.lock"

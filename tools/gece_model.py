@@ -69,7 +69,9 @@ def post(port, path, data, deadline):
         body = response.read(262145)
         if response.status != 200 or len(body) > 262144:
             raise RuntimeError(f"Local {path} failed (HTTP {response.status}, {len(body)} bytes)")
-        return json.loads(body)
+        return json.loads(body, object_pairs_hook=unique)
+    except (http.client.HTTPException, RecursionError) as exc:
+        raise ValueError(f"Invalid local response from {path}") from exc
     finally:
         conn.close()
 
@@ -88,7 +90,12 @@ def complete(role, folder, messages, deadline):
                 or base != f"http://127.0.0.1:{endpoint.port}/v1"):
             raise ValueError("Unexpected local endpoint or model alias")
         template = post(endpoint.port, "/apply-template", {"messages": messages, "chat_template_kwargs": kwargs}, deadline)
+        if not isinstance(template, dict) or not isinstance(template.get("prompt"), str):
+            raise ValueError("Invalid local prompt response")
         tokens = post(endpoint.port, "/tokenize", {"content": template["prompt"], "parse_special": True}, deadline)
+        if (not isinstance(tokens, dict) or not isinstance(tokens.get("tokens"), list)
+                or any(type(token) is not int for token in tokens["tokens"])):
+            raise ValueError("Invalid local token response")
         count = len(tokens["tokens"])
         allowed = min(budget, 8192 - count - 64)
         if allowed < min(budget, 512):
@@ -96,10 +103,15 @@ def complete(role, folder, messages, deadline):
         request["max_tokens"] = allowed
         (folder / "request.json").write_text(encode(request), encoding="utf-8")
         result = post(endpoint.port, "/v1/chat/completions", request, deadline)
-    if result.get("model") != alias:
+    if not isinstance(result, dict) or result.get("model") != alias:
         raise ValueError("Unexpected response model")
-    choice, = result["choices"]
-    message = choice["message"]
+    choices = result.get("choices")
+    if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
+        raise ValueError("Expected one local model choice")
+    choice = choices[0]
+    message = choice.get("message")
+    if not isinstance(message, dict):
+        raise ValueError("Missing local model message")
     visible = message.get("content")
     if (message.get("tool_calls") or not isinstance(visible, str)
             or re.search(r"</?(?:think|analysis)>|<\|(?:channel|start)\|>", visible, re.I)):
@@ -107,7 +119,10 @@ def complete(role, folder, messages, deadline):
     (folder / "response.txt").write_text(visible, encoding="utf-8")
     if choice.get("finish_reason") != "stop":
         raise ValueError("Incomplete local model answer")
-    return json.loads(visible, object_pairs_hook=unique)
+    try:
+        return json.loads(visible, object_pairs_hook=unique)
+    except RecursionError as exc:
+        raise ValueError("Local model answer nested too deeply") from exc
 
 
 def short_answer(value, limit):
@@ -138,16 +153,15 @@ def apply_files(reply, paths):
     for name, data in updates.items():
         path = paths[name]
         original = path.read_bytes() if path.exists() else None
+        changes[name] = {"before": hashlib.sha256(original).hexdigest() if original is not None else None,
+                         "after": hashlib.sha256(data).hexdigest(),
+                         "outcome": "unchanged" if data == original else "written"}
         if data == original:
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
             temp.write(data)
         os.replace(temp.name, path)
-        changes[name] = {"before": hashlib.sha256(original).hexdigest() if original is not None else None,
-                         "after": hashlib.sha256(data).hexdigest()}
-    if not changes:
-        raise ValueError("Developer made no changes")
     return changes
 
 
@@ -174,6 +188,14 @@ def ask(role, task, work, handoff, logdir, timeout=420):
             if not path.is_file() or path.stat().st_size > 48000:
                 raise ValueError(f"Missing or oversized source: {name}")
             sources[name] = path.read_text(encoding="utf-8")
+    # Long test suites from already accepted modules can crowd the candidate out
+    # of the 8192-token window. Their public contracts are pinned in this checkout.
+    if sum(len(sources[name].encode("utf-8")) for name in context) > 8192:
+        plan = json.loads((work / "gece/plan.json").read_text(encoding="utf-8"))
+        contracts = {name: item["prompt"] for item in plan["tasks"] for name in item["files"]}
+        for name in context:
+            sources[name] = {"accepted_api": contracts[name],
+                             "sha256": hashlib.sha256(context[name].read_bytes()).hexdigest()}
     rules = "\n".join((ROOT / name).read_text(encoding="utf-8") for name in ("AGENTS.md", "AGENTS.en.md"))
     instruction = CONTRACT[role]
     if role == "inceleyen" and isinstance(handoff, dict) and handoff.get("stage") == "source_review":

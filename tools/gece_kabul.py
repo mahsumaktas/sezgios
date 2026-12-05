@@ -62,6 +62,8 @@ def _limits():
 
 
 def _run(cmd, profile, out, log, deadline):
+    log.write("argv " + json.dumps(list(map(str, cmd))) + "\n")
+    log.flush()
     with tempfile.TemporaryFile(dir=out) as capture:
         env = {"HOME": str(out), "TMPDIR": str(out), "PATH": str(XBIN),
                "SDKROOT": str(SDK), "LC_ALL": "C", "RUST_TEST_THREADS": "1"}
@@ -84,7 +86,7 @@ def _run(cmd, profile, out, log, deadline):
         return output
 
 
-def verify(task, work, logdir, timeout=120):
+def verify(task, work, logdir, timeout=120, reference=None):
     """Return (passed, detail). The controller owns the tasks and log destination."""
     try:
         work, logdir = _path(work), _path(logdir)
@@ -94,7 +96,10 @@ def verify(task, work, logdir, timeout=120):
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf8", prefix="kabul-", suffix=".log",
                                          dir=logdir, delete=False) as log:
             try:
-                _verify(task, work, logdir, log, time.monotonic() + timeout)
+                trusted = ROOT if reference is None else _path(reference)
+                if trusted != ROOT and not trusted.is_relative_to(logdir):
+                    raise ValueError("trusted source snapshot must belong to this acceptance record")
+                _verify(task, work, logdir, log, time.monotonic() + timeout, trusted)
             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
                 log.write(f"FAIL {exc}\n")
                 return False, f"{exc} ({log.name})"
@@ -103,7 +108,7 @@ def verify(task, work, logdir, timeout=120):
         return False, str(exc)
 
 
-def _verify(task, work, logdir, log, deadline):
+def _verify(task, work, logdir, log, deadline, trusted):
     if platform.system() != "Darwin" or not Path(SANDBOX).is_file():
         raise ValueError("macOS sandbox-exec is required")
     probe = Path(task["probe"])
@@ -122,7 +127,7 @@ def _verify(task, work, logdir, log, deadline):
         stage.mkdir()
         out.mkdir()
         for name in [probe, *modules]:
-            source = _source(ROOT if name == probe else work, name)
+            source = _source(trusted if name == probe else work, name)
             destination = stage / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(source)
@@ -149,7 +154,7 @@ def _verify(task, work, logdir, log, deadline):
             guest = stage / "guest"
             guest.mkdir()
             for source in ["gece/guest/main.rs", "boot/start.S", "boot/link.ld", "boot/uart.rs"]:
-                path = _path(ROOT / source)
+                path = _path(trusted / source)
                 (guest / path.name).write_bytes(path.read_bytes())
             elf = out / "guest.elf"
             _run([compiler, "--edition=2021", "--target", TARGET, guest / "main.rs", "-Cpanic=abort",

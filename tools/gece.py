@@ -18,12 +18,13 @@ if not __package__:
 from tools.gece_guest import guest_check
 from tools.gece_kabul import verify
 from tools.gece_model import ask
+from tools.local_backend import check_private_lock
 
 MAX_ATTEMPTS = 3
 STATE = "durum.json"
 
 
-def git(folder, *args):
+def git(folder, *args, raw=False):
     env = {"PATH": os.defpath, "HOME": str(folder), "LC_ALL": "C",
            "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
            "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0",
@@ -31,10 +32,10 @@ def git(folder, *args):
            "GIT_COMMITTER_NAME": "SezgiOS", "GIT_COMMITTER_EMAIL": "gece@localhost"}
     cmd = ["/usr/bin/git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgSign=false",
            "-c", "core.fsmonitor=false", "-c", "gc.auto=0", *map(str, args)]
-    run = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, text=True, timeout=120)
+    run = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, timeout=120)
     if run.returncode:
-        raise RuntimeError(run.stderr.strip() or "Git command failed")
-    return run.stdout.rstrip("\n")
+        raise RuntimeError(run.stderr.decode(errors="replace").strip() or "Git command failed")
+    return run.stdout if raw else run.stdout.decode().rstrip("\n")
 
 
 def stamp():
@@ -134,6 +135,20 @@ def hashes(work, paths):
     return result
 
 
+def frozen_check(task, work, log):
+    # Read trusted fixtures from Git objects rather than from either working tree.
+    sources = [task["probe"]]
+    if task.get("guest"):
+        sources.extend(["gece/guest/main.rs", "boot/start.S", "boot/link.ld", "boot/uart.rs"])
+    trusted = log / "girdiler"
+    head = git(work, "rev-parse", "HEAD")
+    for name in sources:
+        path = trusted / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(git(work, "cat-file", "blob", head + ":" + name, raw=True))
+    return verify(task, work, log, reference=trusted)
+
+
 def notes(work, task):
     note_dir = work / "gece/notlar"
     note_dir.mkdir(exist_ok=True)
@@ -165,6 +180,9 @@ def publish(folder, state, task, item, work):
     subject = f"SezgiOS {task['id']} · {task['title_en']}"
     head = git(work, "rev-parse", "HEAD")
     if head == state["tip"]:
+        for name in task["context"]:
+            if (work / name).read_bytes() != git(work, "cat-file", "blob", head + ":" + name, raw=True):
+                raise ValueError("Accepted dependency changed: " + name)
         paths = task["files"] + notes(work, task)
         git(work, "add", "--", *paths)
         staged = set(git(work, "diff", "--cached", "--name-only").splitlines())
@@ -179,6 +197,7 @@ def publish(folder, state, task, item, work):
     item.update(stage="accepted", commit=head)
     state.update(tip=head, last_work=str(work.relative_to(folder)))
     save(folder, state)
+    git(folder / "depo.git", "update-ref", "refs/heads/kabul", head)
     emit(folder, task["id"], "kabul", head)
 
 
@@ -216,7 +235,10 @@ def evaluate(folder, state, task, item, model, check, guest):
         passed, report = check(task, work, log)
         if passed and Path(report).is_absolute() and Path(report).parent == log:
             lines = Path(report).read_text().splitlines()
-            report = "\n".join(s for s in lines if s.startswith(("rustc ", "target ", "test ", "test result:")))[:1600]
+            summary = [s for s in lines if s.startswith(("rustc ", "target ", "host acceptance",
+                                                         "candidate and contract", "test result:"))]
+            cases = [s for s in lines if s.startswith("test ") and not s.startswith("test result:")]
+            report = "\n".join(summary + cases)[:1600]
         if passed and task.get("guest"):
             passed, serial = guest(log)
             report += "\n" + serial
@@ -251,15 +273,16 @@ def report(folder, state, tasks):
     atomic(folder / "RAPOR.md", body)
 
 
-def drive(root, folder, limit=None, pilot=False, model=ask, check=verify, guest=guest_check):
+def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, guest=guest_check):
     plan, fingerprint, owners = load_plan(root)
-    tasks = plan["tasks"][:1] if pilot else plan["tasks"]
+    tasks = plan["tasks"][:2] if pilot else plan["tasks"]
     if (folder / STATE).is_file():
         state = json.loads((folder / STATE).read_text())
         if state["version"] != 1 or state["plan"] != fingerprint:
             raise ValueError("Saved run and installed plan/fixtures differ. Original evidence preserved.")
     else:
         state = new_state(root, folder, fingerprint)
+    git(folder / "depo.git", "update-ref", "refs/heads/kabul", state["tip"])
     for key in ("gece/plan.json", *(t["probe"] for t in tasks)):
         if git(folder / "depo.git", "show", state["base"] + ":" + key) != (root / key).read_text().rstrip("\n"):
             raise ValueError("Queue inputs must match the committed baseline: " + key)
@@ -267,6 +290,7 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=verify, guest=
     count = 0
     state["status"] = "running"
     save(folder, state)
+    report(folder, state, tasks)
     try:
         while limit is None or count < limit:
             done = {name for name, v in state["tasks"].items() if v["stage"] == "accepted"}
@@ -281,6 +305,10 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=verify, guest=
             try:
                 evaluate(folder, state, task, item, model, check, guest)
             except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as error:
+                if item["stage"] in ("accepted", "publish"):
+                    # An interrupted Git operation must be reconciled against its
+                    # existing commit before another task changes the parent tip.
+                    raise
                 failures[name] = failures.get(name, 0) + 1
                 item.update(stage="blocked" if failures[name] == MAX_ATTEMPTS else "retry",
                             feedback=str(error)[-2200:])
@@ -294,6 +322,9 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=verify, guest=
     except KeyboardInterrupt:
         state["status"] = "paused"
         emit(folder, "-", "duraklatildi")
+    except Exception:
+        state["status"] = "interrupted"
+        raise
     finally:
         save(folder, state)
         report(folder, state, tasks)
@@ -304,17 +335,29 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=verify, guest=
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--durum", action="store_true", help="show progress without starting the queue")
-    parser.add_argument("--prova", action="store_true", help="first task in a separate persistent pilot")
+    parser.add_argument("--prova", action="store_true", help="first two dependent tasks in a separate persistent pilot")
     parser.add_argument("--adet", type=int, help="stop after this many further accepted tasks")
+    parser.add_argument("--dakika", type=int, help="pause after this many minutes")
     args = parser.parse_args()
     if args.adet is not None and args.adet < 1:
         parser.error("--adet must be positive")
+    if args.dakika is not None and not 1 <= args.dakika <= 44640:
+        parser.error("--dakika must be between 1 and 44640")
     folder = ROOT / ".sezgios/gece" / ("prova" if args.prova else "ana")
     if folder.resolve() != folder:
         raise ValueError("Run directory must be inside the project")
     if args.durum:
-        r = folder / "RAPOR.md"
-        print(r.read_text() if r.is_file() else "Henüz koşu yok / No run yet")
+        record = folder / STATE
+        if record.is_file():
+            state = json.loads(record.read_text())
+            print(state["status"], state["updated"])
+            for name, item in state["tasks"].items():
+                print(name, item["stage"], item.get("commit", "")[:12])
+            if state["last_work"]:
+                print(folder / state["last_work"])
+            print(folder / "RAPOR.md")
+        else:
+            print("Henüz koşu yok / No run yet")
         return 0
     os.umask(0o077)
     folder.mkdir(parents=True, exist_ok=True)
@@ -324,7 +367,15 @@ def main():
         except BlockingIOError:
             print("Çalıştırıcı zaten etkin / Already running", file=sys.stderr)
             return 2
-        return drive(ROOT, folder, args.adet, args.prova)
+        check_private_lock()
+        if args.dakika is not None:
+            signal.signal(signal.SIGALRM, signal.default_int_handler)
+            signal.setitimer(signal.ITIMER_REAL, args.dakika * 60)
+        try:
+            return drive(ROOT, folder, args.adet, args.prova)
+        finally:
+            if args.dakika is not None:
+                signal.setitimer(signal.ITIMER_REAL, 0)
 
 
 if __name__ == "__main__":

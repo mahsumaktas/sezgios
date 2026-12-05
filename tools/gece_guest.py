@@ -1,4 +1,5 @@
 """Boot the checked ARM64 memory experiment on a diskless, headless QEMU board."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -50,4 +51,9 @@ def guest_check(folder, timeout=20):
             proc.stdout.close()
     (folder / "guest.serial").write_bytes(output)
     ok = bytes(output) == b"SEZGI GUEST PASS\r\n"
+    record = {"board": "virt-10.0", "engine": "tcg", "qemu": cmd[3:],
+              "elf_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
+              "expected": "SEZGI GUEST PASS\r\n", "observed": output.decode("ascii", errors="replace"),
+              "passed": ok}
+    (folder / "vm.json").write_text(json.dumps(record, indent=2) + "\n")
     return ok, f"QEMU ARM64 serial: {bytes(output)!r}"

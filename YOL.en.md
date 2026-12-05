@@ -27,3 +27,5 @@ The first user exercise is to open a virtual ARM64 board on the MacBook and oper
 Steps 1–7 deliver the interactive console. The later sequence can change with the evidence. The log identifies the latest verified step and the hardware used.
 
 Steps 1–12 passed on the virtual board on 5 December 2026. Six timer interrupts alternated between two EL1 tasks sharing an address space. Step 13a will test single-page allocation and its boundaries. [Serial evidence](kanit/arm64-ilk-001/seri-001/report.json) · [Graphics evidence](kanit/arm64-ekran-001/gorsel-002/report.json) · [QEMU acceptance](kanit/arm64-disk-001/vm-01/report.json) · [IRQ trace](kanit/arm64-gorev-001/vm-02/cold.irq)
+
+Working dates, task dependencies and the one-command launcher for 13a and the memory experiments are recorded in the local development plan. [Two-month local queue](gece/README.en.md)
