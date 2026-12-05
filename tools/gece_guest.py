@@ -14,7 +14,7 @@ else:
     from boot import qemu_command
 
 
-def guest_check(folder, timeout=20):
+def guest_check(folder, timeout=20, expected=b"SEZGI GUEST PASS\r\n"):
     folder = Path(folder).resolve(strict=True)
     image = folder / "guest.elf"
     binary = shutil.which("qemu-system-aarch64")
@@ -50,10 +50,10 @@ def guest_check(folder, timeout=20):
                 proc.wait()
             proc.stdout.close()
     (folder / "guest.serial").write_bytes(output)
-    ok = bytes(output) == b"SEZGI GUEST PASS\r\n"
+    ok = bytes(output) == expected
     record = {"board": "virt-10.0", "engine": "tcg", "qemu": cmd[3:],
               "elf_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
-              "expected": "SEZGI GUEST PASS\r\n", "observed": output.decode("ascii", errors="replace"),
+              "expected": expected.decode("ascii"), "observed": output.decode("ascii", errors="replace"),
               "passed": ok}
     (folder / "vm.json").write_text(json.dumps(record, indent=2) + "\n")
     return ok, f"QEMU ARM64 serial: {bytes(output)!r}"

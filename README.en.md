@@ -14,7 +14,7 @@ A local model writes the first draft against agreed acceptance criteria. An inde
 
 ## Start the two-month local development queue
 
-On the Mac, double-click [Gece.command](Gece.command) or run `./Gece.command` from the checkout. Ctrl+C pauses it. The same command resumes from its checkpoint. Use `./Gece.command --durum` to see accepted work and the report path. [5 December–4 February plan](gece/README.en.md)
+On the Mac, double-click [Gece.command](Gece.command) or run `./Gece.command` from the checkout. Ctrl+C pauses it. The same command resumes its checkpoint. Use `--onizleme` for the verified reference preview, `--plan` to list 35 tasks, `--durum` for progress and `--ac` to open the accepted release. [5 December–4 February plan](gece/README.en.md)
 
 ## Run a local coding agent
 

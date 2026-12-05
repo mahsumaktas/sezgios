@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mmu-page",
+    "week": 6,
+    "title_tr": "ARM64 veri sayfası tanımlayıcısını oluştur",
+    "title_en": "Encode an ARM64 data-page descriptor",
+    "prompt": "Implement pub fn data_page(frame: u64, user: bool) -> Option<u64>. Reject frames not aligned to 4096 bytes or above the 32-bit physical address range. For valid frames return the frame address ORed with bits 0, 1 (level-3 page), 8, 9 (inner shareable), 10 (AF), 53 (PXN), 54 (UXN). Set bit 6 (EL0 read/write access) only when user is true. All remaining attribute bits are zero.",
+    "files": [
+      "boot/mmu_page.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/mmu_page.rs",
+    "accept_tr": "Hizalama, adres sınırı, yürütme yasağı ve iki erişim düzeyi sınanır.",
+    "accept_en": "Checks alignment, address limits, execute-never and both access levels."
+  },
+  {
+    "id": "mmu-fault",
+    "week": 8,
+    "title_tr": "Erişim hatası kayıtlarını sınıflandır",
+    "title_en": "Classify access-fault records",
+    "prompt": "Implement pub fn denied_read(esr: u64, far: u64, expected_address: u64) -> bool. Accept only EC bits [31:26] equal to 0x24 (lower-EL data abort), DFSC [5:0] equal to 0x0f (level-3 permission), bits 6 (write), 7 (table walk), 8 (cache maintenance), 9 (external abort), 10 (invalid FAR) all clear, and far exactly equal to expected_address. Ignore unrelated ESR fields.",
+    "files": [
+      "boot/mmu_fault.rs"
+    ],
+    "context": [
+      "boot/mmu_page.rs"
+    ],
+    "probe": "gece/kabul/mmu_fault.rs",
+    "accept_tr": "Sınıflandırıcı örnek kaydın anlamlı bitlerini ve hata adresini ayırt eder. Bu deney tanı verisini işler.",
+    "accept_en": "The classifier checks significant bits and fault addresses in sample diagnostic records."
+  }
+]

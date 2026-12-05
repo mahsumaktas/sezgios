@@ -1,0 +1,130 @@
+[
+  {
+    "id": "monitor-input",
+    "week": 2,
+    "title_tr": "Baskıyı ve çalışabilir görev sayısını sınırla",
+    "title_en": "Clamp pressure and runnable task counts",
+    "prompt": "Implement pub fn sample(pressure: u8, runnable: u8) -> (u8,u8). Clamp pressure to 100 and runnable to 8 independently.",
+    "files": [
+      "boot/monitor_input.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/monitor_input.rs",
+    "accept_tr": "Her iki sınır tüm bayt çiftlerinde uygulanır.",
+    "accept_en": "Both limits hold across every byte pair."
+  },
+  {
+    "id": "monitor-filter",
+    "week": 3,
+    "title_tr": "Baskı örneklerini yumuşat",
+    "title_en": "Smooth successive pressure samples",
+    "prompt": "Implement pub fn smooth(previous: u16, current: u8) -> u16. Clamp each operand to 100, then return their arithmetic mean rounded down. Zero is the reset value.",
+    "files": [
+      "boot/monitor_filter.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/monitor_filter.rs",
+    "accept_tr": "İki yüksek örnek 50 ve 75 verir. Yuvarlama ve uç girdiler sınanır.",
+    "accept_en": "Two high samples yield 50 then 75. Cases cover rounding and extreme inputs."
+  },
+  {
+    "id": "monitor-mode",
+    "week": 4,
+    "title_tr": "Baskı modunu iki eşikle değiştir",
+    "title_en": "Switch pressure mode at two thresholds",
+    "prompt": "Implement pub fn constrained(was: bool, filtered: u16) -> bool. Enter constrained mode at 60 or above and leave it at 35 or below. In between retain the prior mode.",
+    "files": [
+      "boot/monitor_mode.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/monitor_mode.rs",
+    "accept_tr": "35 ve 60 dahil eşikler ve arada önceki durumun korunması sınanır.",
+    "accept_en": "The inclusive thresholds and retention between them are checked."
+  },
+  {
+    "id": "monitor-budget",
+    "week": 4,
+    "title_tr": "Çalışabilir görevlere bütçe öner",
+    "title_en": "Suggest a budget for runnable work",
+    "prompt": "Implement pub fn hint(constrained: bool, runnable: u8) -> u8. Suggest one work slot per runnable task, capped at six normally and two when constrained. This is a recommendation without scheduler side effects.",
+    "files": [
+      "boot/monitor_budget.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/monitor_budget.rs",
+    "accept_tr": "Boş kuyruk sıfır, dolu kuyruk moda göre iki veya altı yuva alır.",
+    "accept_en": "Idle demand gets zero suggested slots, a full queue two or six depending on the mode."
+  },
+  {
+    "id": "monitor-metrics",
+    "week": 5,
+    "title_tr": "Örnek ve önerilen yuva sayaçlarını tut",
+    "title_en": "Count samples and suggested slots",
+    "prompt": "Implement pub fn record(samples: &mut u16, slots: &mut u16, hint: u8). Count one sample even when idle, and add hint to slots. Saturate each counter independently.",
+    "files": [
+      "boot/monitor_metrics.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/monitor_metrics.rs",
+    "accept_tr": "Boş örnek de sayılır. Sayaçlar bağımsız doyar.",
+    "accept_en": "Idle samples count and each counter saturates independently."
+  },
+  {
+    "id": "monitor-baseline",
+    "week": 6,
+    "title_tr": "Karşılaştırma için sabit bütçe hesapla",
+    "title_en": "Compute a fixed-budget baseline",
+    "prompt": "Implement pub fn fixed(runnable: u8) -> u8. Grant one suggested work slot per runnable task up to a fixed cap of four, regardless of pressure or history.",
+    "files": [
+      "boot/monitor_baseline.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/monitor_baseline.rs",
+    "accept_tr": "Her kuyruk uzunluğu için sabit sınır dört yuvadır.",
+    "accept_en": "The fixed cap is four for every queue length."
+  },
+  {
+    "id": "monitor-app",
+    "week": 7,
+    "title_tr": "Kaynak monitörünün bir örneğini işle",
+    "title_en": "Process a resource monitor sample",
+    "prompt": "Implement pub fn update(state: &mut [u16;4], pressure: u8, runnable: u8) -> u8. Use crate-root modules monitor_input::sample, monitor_filter::smooth, monitor_mode::constrained, monitor_budget::hint and monitor_metrics::record. State is [filtered pressure, constrained flag, sample count, cumulative suggested slots], initially zeros. Smooth the clamped sample against prior pressure, then apply hysteresis (prior nonzero flag means constrained). Store the new pressure and canonical 0/1 flag. Record the current hint and return it.",
+    "files": [
+      "boot/monitor_app.rs"
+    ],
+    "context": [
+      "boot/monitor_input.rs",
+      "boot/monitor_filter.rs",
+      "boot/monitor_mode.rs",
+      "boot/monitor_budget.rs",
+      "boot/monitor_metrics.rs"
+    ],
+    "probe": "gece/kabul/monitor_app.rs",
+    "accept_tr": "Baskıya giriş ve çıkış 6, 2, 2, 6 önerir. Ayrı monitörler bağımsız çalışır.",
+    "accept_en": "Pressure onset and recovery suggest 6, 2, 2, 6 slots. Monitor instances remain independent.",
+    "guest": true
+  },
+  {
+    "id": "monitor-trace",
+    "week": 8,
+    "title_tr": "İki politikayı aynı izde karşılaştır",
+    "title_en": "Compare both policies on the same trace",
+    "prompt": "Implement pub fn compare(trace: &[(u8,u8)]) -> [u32;3]. Read (pressure,runnable) samples in order from fresh zero state on each call. Use crate::monitor_app::update and crate::monitor_baseline::fixed. Return [sum of adaptive hints, sum of fixed hints, count of intervals ending in constrained mode even when idle]. Saturate each u32 accumulator independently. Sum each returned hint, including after the u16 monitor counters saturate. Do not allocate.",
+    "files": [
+      "boot/monitor_trace.rs"
+    ],
+    "context": [
+      "boot/monitor_input.rs",
+      "boot/monitor_filter.rs",
+      "boot/monitor_mode.rs",
+      "boot/monitor_budget.rs",
+      "boot/monitor_metrics.rs",
+      "boot/monitor_baseline.rs",
+      "boot/monitor_app.rs"
+    ],
+    "probe": "gece/kabul/monitor_trace.rs",
+    "accept_tr": "Boş, sakin, baskılı ve 70.000 örnekli izler öneri toplamlarını ve baskıda geçen aralıkları doğrular.",
+    "accept_en": "Empty, quiet, pressured and 70,000-sample traces verify suggested slots and constrained intervals.",
+    "guest": true
+  }
+]

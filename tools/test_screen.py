@@ -15,7 +15,10 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from boot import BOOT, ROOT, guest, qemu_command
+if __package__:
+    from .boot import BOOT, ROOT, guest, qemu_command
+else:
+    from boot import BOOT, ROOT, guest, qemu_command
 
 
 IMAGE = ROOT / "target/sezgi-boot/screen.elf"
@@ -46,26 +49,32 @@ def monitor(path):
                 if time.monotonic() >= end:
                     raise TimeoutError("QMP socket unavailable")
                 time.sleep(0.02)
-        sock.settimeout(DEADLINE)
-        with sock.makefile("rwb", buffering=0) as wire:
-            if "QMP" not in json.loads(wire.readline()):
-                raise ValueError("missing QMP greeting")
-
-            def execute(name, **arguments):
-                message = json.dumps({"execute": name, "arguments": arguments}).encode()
-                sock.sendall(message + b"\n")
-                end = time.monotonic() + DEADLINE
-                while time.monotonic() < end:
-                    sock.settimeout(max(0.001, end - time.monotonic()))
-                    result = json.loads(wire.readline())
-                    if "return" in result:
-                        return result["return"]
-                    if "error" in result:
-                        raise ValueError(f"QMP {name}: {result['error']}")
-                raise TimeoutError(f"QMP {name} timed out")
-
-            execute("qmp_capabilities")
+        with monitor_socket(sock) as execute:
             yield execute
+
+
+@contextmanager
+def monitor_socket(sock):
+    sock.settimeout(DEADLINE)
+    with sock.makefile("rwb", buffering=0) as wire:
+        if "QMP" not in json.loads(wire.readline(65536)):
+            raise ValueError("missing QMP greeting")
+
+        def execute(name, **arguments):
+            message = json.dumps({"execute": name, "arguments": arguments}).encode()
+            sock.sendall(message + b"\n")
+            end = time.monotonic() + DEADLINE
+            while time.monotonic() < end:
+                sock.settimeout(max(0.001, end - time.monotonic()))
+                result = json.loads(wire.readline(65536))
+                if "return" in result:
+                    return result["return"]
+                if "error" in result:
+                    raise ValueError(f"QMP {name}: {result['error']}")
+            raise TimeoutError(f"QMP {name} timed out")
+
+        execute("qmp_capabilities")
+        yield execute
 
 
 def read_frame(path):

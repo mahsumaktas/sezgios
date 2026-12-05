@@ -4,6 +4,7 @@
 
 | Topic | Start here | Check |
 |---|---|---|
+| Bootable 0.1-alpha, notes, documents and monitor | [Release plan](gece/README.en.md) · [Guest commands](gece/urun/console.rs) · [Named documents](gece/urun/files.rs) | [Product acceptance](tools/gece_urun.py) · [Reboot and damage checks](tools/gece_dosya_test.py) · [Release tests](tests/test_gece_urun.py) |
 | Autonomous local work | [Two-month plan](gece/README.en.md) · [Runner](tools/gece.py) · [Role handoff](tools/gece_model.py) | [Independent acceptance](tools/gece_kabul.py) · [Guest check](tools/gece_guest.py) · [Interruption and retry](tests/test_gece_runner.py) |
 | Local coding agents | [Launcher and roles](tools/yerel_ajan.py) · [Model service](tools/local_backend.py) · [Pi tools](tools/pi_sezgi.ts) | [Acceptance runner](tools/agent_check.py) · [Runner tests](tests/test_agent_check.py) · [Service tests](tests/test_local_backend.py) · [Launcher and role tests](tests/test_yerel_ajan.py) |
 | Local model comparison | [Mac model profiles](kararlar/0007-model-secimi.en.md) · [Three tasks and criteria](kanit/yerel-modeller-002/karsilastirma-plani.json) | [Runner](tools/agent_bench.py) · [Independent examples](tests/test_agent_bench.py) |

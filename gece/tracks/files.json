@@ -1,0 +1,70 @@
+[
+  {
+    "id": "alpha-doc-name",
+    "week": 4,
+    "title_tr": "Belge adını doğrula",
+    "title_en": "Validate document names",
+    "prompt": "Implement pub fn valid(name:&[u8])->bool. Accept 1..=12 bytes, first lowercase ASCII letter, remaining lowercase ASCII letters, digits or underscore.",
+    "files": [
+      "boot/doc_name.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/doc_name.rs",
+    "accept_tr": "Sınır uzunlukları ve tüm tek bayt değerleri sınanır.",
+    "accept_en": "Test length boundaries and all possible byte values."
+  },
+  {
+    "id": "alpha-doc-pack",
+    "week": 6,
+    "title_tr": "Adı ve metni sektöre yaz",
+    "title_en": "Pack the name and text into a sector",
+    "prompt": "Implement pub fn pack(name:&[u8],text:&[u8],out:&mut [u8;512])->bool. Require doc_name::valid and note_pack::pack. Preserve all output bytes on failure. Canonical sector uses ASCII SZD1 at 0..4, name length at byte 4, name at offset 5, zero padding from end of name through 19. Copy bytes 0..72 of the note sector to 20..92 and its checksum bytes 508..512 to 92..96. Bytes 96..508 must be zero. Store little-endian note_checksum::checksum over 0..508 at 508..512.",
+    "files": [
+      "boot/doc_pack.rs"
+    ],
+    "context": [
+      "boot/doc_name.rs",
+      "boot/note_text.rs",
+      "boot/note_checksum.rs",
+      "boot/note_pack.rs"
+    ],
+    "probe": "gece/kabul/doc_pack.rs",
+    "accept_tr": "Boş ve tam kayıt biçimi ve hatada çıktının korunması sınanır.",
+    "accept_en": "Check empty and full layouts and unchanged output on error."
+  },
+  {
+    "id": "alpha-doc-unpack",
+    "week": 7,
+    "title_tr": "Belgenin iç ve dış kaydını doğrula",
+    "title_en": "Validate the outer document and inner note",
+    "prompt": "Implement pub fn unpack(s:&[u8;512],name:&mut [u8;12],text:&mut [u8;64])->Option<(usize,usize)> returning (name length,text length). Canonical sector uses ASCII SZD1 at 0..4, name length at byte 4, name at offset 5, zero padding from end of name through 19. Copy bytes 0..72 of the note sector to 20..92 and its checksum bytes 508..512 to 92..96. Bytes 96..508 must be zero. Store little-endian note_checksum::checksum over 0..508 at 508..512. Verify magic, doc_name::valid, padding, outer checksum and inner note_unpack::unpack after restoring omitted zeroes. On success zero-pad both outputs. Preserve both full outputs on every failure.",
+    "files": [
+      "boot/doc_unpack.rs"
+    ],
+    "context": [
+      "boot/doc_name.rs",
+      "boot/note_text.rs",
+      "boot/note_checksum.rs",
+      "boot/note_unpack.rs"
+    ],
+    "probe": "gece/kabul/doc_unpack.rs",
+    "accept_tr": "Sağlama toplamı yenilense bile bozuk iç kayıt ve dolgu reddedilir.",
+    "accept_en": "Reject corrupt inner records and padding even after recomputing the outer checksum."
+  },
+  {
+    "id": "alpha-doc-slot",
+    "week": 8,
+    "title_tr": "Dizinde belgeyi veya boş yeri bul",
+    "title_en": "Find the document or an empty slot",
+    "prompt": "Implement pub fn select(names:&[[u8;12];4],name:&[u8],create:bool)->Result<usize,u8>. Reject invalid name per doc_name::valid with Err(4). Match entire zero-padded name, reject duplicate matches with Err(3), return unique existing index. Otherwise if create select first all-zero slot or Err(2) when full. Otherwise Err(1) for missing. All nonzero slots including corrupt sentinels are occupied.",
+    "files": [
+      "boot/doc_slot.rs"
+    ],
+    "context": [
+      "boot/doc_name.rs"
+    ],
+    "probe": "gece/kabul/doc_slot.rs",
+    "accept_tr": "Tam ad eşleşmesi, çift kayıt, dolu dizin ve bozuk yer sınanır.",
+    "accept_en": "Check exact matches, duplicates, full directories and damaged slots."
+  }
+]

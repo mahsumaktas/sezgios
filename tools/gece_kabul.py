@@ -108,6 +108,19 @@ def verify(task, work, logdir, timeout=120, reference=None):
         return False, str(exc)
 
 
+def guest_sources(task):
+    if not task.get("guest"):
+        return []
+    variant = task.get("guest_variant")
+    if variant == "svc":
+        wrapper = ["gece/svc/main.rs", "gece/svc/entry.S"]
+    elif variant is None:
+        wrapper = ["gece/guest/main.rs"]
+    else:
+        raise ValueError("Unknown guest fixture")
+    return wrapper + ["boot/start.S", "boot/link.ld", "boot/uart.rs"]
+
+
 def _verify(task, work, logdir, log, deadline, trusted):
     if platform.system() != "Darwin" or not Path(SANDBOX).is_file():
         raise ValueError("macOS sandbox-exec is required")
@@ -153,7 +166,7 @@ def _verify(task, work, logdir, log, deadline, trusted):
         if task.get("guest"):
             guest = stage / "guest"
             guest.mkdir()
-            for source in ["gece/guest/main.rs", "boot/start.S", "boot/link.ld", "boot/uart.rs"]:
+            for source in guest_sources(task):
                 path = _path(trusted / source)
                 (guest / path.name).write_bytes(path.read_bytes())
             elf = out / "guest.elf"

@@ -121,7 +121,7 @@ class Console:
 
 
 @contextmanager
-def guest(command, folder, name, scenarios):
+def guest(command, folder, name, scenarios, *, pass_fds=(), env=None):
     checks = []
     record = {"name": name, "qemu": command, "checks": checks}
     scenarios.append(record)
@@ -129,18 +129,20 @@ def guest(command, folder, name, scenarios):
          (folder / (name + ".serial")).open("xb") as received, \
          (folder / (name + ".stderr")).open("xb") as errors:
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                   stderr=errors, bufsize=0)
+                                   stderr=errors, bufsize=0, pass_fds=pass_fds, env=env)
         try:
             yield Console(process, sent, received, checks)
         finally:
             if process.poll() is None:
                 process.terminate()
             try:
-                tail, _ = process.communicate(timeout=2)
+                process.wait(timeout=2)
             except subprocess.TimeoutExpired:
                 process.kill()
-                tail, _ = process.communicate(timeout=2)
-            received.write(tail)
+                process.wait(timeout=2)
+            # A broken guest must not produce an unbounded in-memory transcript on exit.
+            with process.stdout, process.stdin:
+                received.write(process.stdout.read(65536))
             record["qemu_exit_after_cleanup"] = process.returncode
 
 
@@ -220,9 +222,9 @@ def run_tests(binary, folder):
     print("All serial checks passed.")
 
 
-def run_interactive(binary, graphical=False, disk=None):
+def run_interactive(binary, graphical=False, disk=None, image=None):
     print("SezgiOS: Ctrl+A, then x to quit QEMU.", file=sys.stderr, flush=True)
-    command = qemu_command(binary, SCREEN if graphical else KERNEL, interactive=True,
+    command = qemu_command(binary, image or (SCREEN if graphical else KERNEL), interactive=True,
                            graphical=graphical, window=graphical, disk=disk)
     if not sys.stdout.isatty():
         os.execv(binary, command)

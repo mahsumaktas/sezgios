@@ -11,9 +11,11 @@ from urllib.parse import urlsplit
 
 if __package__:
     from . import local_backend
+    from .gece_plan import read_queue
     from .yerel_ajan import DEFAULT_MODELS
 else:
     import local_backend
+    from gece_plan import read_queue
     from yerel_ajan import DEFAULT_MODELS
 
 
@@ -191,7 +193,7 @@ def ask(role, task, work, handoff, logdir, timeout=420):
     # Long test suites from already accepted modules can crowd the candidate out
     # of the 8192-token window. Their public contracts are pinned in this checkout.
     if sum(len(sources[name].encode("utf-8")) for name in context) > 8192:
-        plan = json.loads((work / "gece/plan.json").read_text(encoding="utf-8"))
+        plan, _ = read_queue(work, (work / "gece/alfa.json").is_file())
         contracts = {name: item["prompt"] for item in plan["tasks"] for name in item["files"]}
         for name in context:
             sources[name] = {"accepted_api": contracts[name],

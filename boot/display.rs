@@ -6,6 +6,9 @@ use core::ptr::{addr_of_mut, read_volatile, write_volatile};
 #[path = "font.rs"]
 mod font;
 
+#[cfg(sezgi_product)]
+include!("../gece/urun/display.rs");
+
 pub const WIDTH: u16 = 640;
 pub const HEIGHT: u16 = 480;
 const FW_CFG: usize = 0x0902_0000;

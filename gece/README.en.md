@@ -1,45 +1,50 @@
-# Two months of local SezgiOS development
+# SezgiOS 0.1-alpha · Two-month release plan
 
 [Türkçe](README.md)
 
-The plan runs from 5 December 2026 through 4 February 2027. Its ten tasks explore physical-page allocation, permission and fault models, and measurable memory policies. The dates are planning windows. Tasks run as soon as their prerequisites pass and the Mac is available. Completing the queue can take less calendar time.
+**Acceptance on 4 February 2027:** boot the virtual ARM64 board on a Mac, edit a note and save two named documents. Close the VM, reopen it and read the right document. The resource monitor and onscreen queues must respond to input. Recover the last valid note. A single kernel image must pass this workflow. A separate ARM64 image tests a system call from user mode.
 
-| Window | Goal |
-|---|---|
-| 2026-12-05 – 2026-12-11 | **Page boundaries**. Select complete pages in order until the range is exhausted. |
-| 2026-12-12 – 2026-12-18 | **Frame ownership**. Release frames after verifying the owner. |
-| 2026-12-19 – 2026-12-25 | **Address mapping model**. Translate virtual page offsets into a physical frame. |
-| 2026-12-26 – 2027-01-01 | **Access permission model**. Check ownership and read, write and execute permissions. |
-| 2027-01-02 – 2027-01-08 | **Fault accounting model**. Track faults and suspension independently for two task records. |
-| 2027-01-09 – 2027-01-15 | **Memory pressure policies**. Measure grants under fixed and shared quotas on the same request. |
-| 2027-01-16 – 2027-01-22 | **Workload replay**. Measure dropped pages, wait and peak usage on demand traces. |
-| 2027-01-23 – 2027-01-29 | **Access model integration**. Combine permissions, translation and fault records and verify the second task can still access its page. |
-| 2027-01-30 – 2027-02-04 | **Acceptance replay**. Reproduce the numerical differences between fixed and shared quotas on the same trace. |
-
-## Start, stop and resume
-
-Double-click `Gece.command` or run the first command below from the project. It processes eligible tasks successively in the foreground. Ctrl+C pauses work. Run the same command to resume the last unfinished stage. Keep Terminal open and the Mac awake. The launcher inhibits idle sleep during a run. Power loss, closing the lid and reboot can interrupt processing. After an interruption the last completed checkpoint is available on disk.
+## Start and use
 
 ```sh
+./Gece.command --onizleme
 ./Gece.command
 ./Gece.command --durum
-./Gece.command --dakika 90
-./Gece.command --adet 1
+./Gece.command --ac
 ```
 
-The last two examples limit a session to 90 minutes or one more acceptance. `./Gece.command --prova` uses a separate persistent queue for the first two dependent tasks. Add `--durum` to inspect that pilot. [Launcher](../Gece.command) · [Machine-readable plan and acceptance summaries](plan.json)
+The first command opens the reference preview prepared on this Mac. The second starts the local agents producing the release. The third shows progress. The last opens the accepted product. The window displays the note and counters. Enter text in the Terminal that opened it. Try `set merhaba`, `put ilk`, `list` and `get ilk` in order. The preview and the accepted release have separate virtual disks.
 
-## How one task advances
+You can also double-click [Gece.command](../Gece.command) in Finder to start the queue. Ctrl+C pauses it. The same command resumes the saved stage. Keep the Mac and Terminal open while it runs. Use `--adet 1` to stop after one further acceptance or `--dakika 90` for a 90-minute session. To leave the interactive VM, press Ctrl+A, then x in Terminal.
 
-1. Inkling receives the exact Rust interface, repository rules and accepted source dependencies. When earlier modules total over 8 KiB, the model receives their verified API contracts and source digests. The compiler always uses their full sources. Inkling supplies a design and a boundary example.
-2. Qwen4 creates a draft in a private Git worktree. Its only writable model output is the Rust file named by the task.
-3. A fresh Qwen4 review reads the code before execution. The controller builds it with pinned Rust on the bare-metal ARM64 target, runs the fixed acceptance test and the draft’s own tests in a macOS sandbox. The first and last tasks also boot a dedicated QEMU guest. A passing serial marker records the result of the guest-side assertions.
-4. The reviewer receives the observed results. On acceptance the controller creates paired module notes, updates both code maps and commits the verified tree. The next task starts from that commit. An unsuccessful attempt records its actual error for the next draft. After three failed attempts in one invocation, other independent tasks can proceed. The next invocation retries outstanding tasks. The queue exits when complete or when every remaining task depends on a blocked task.
+## Schedule and acceptance
 
-The permissions and task faults in the plan are software models. Passing an ARM64 guest test demonstrates that the selected module executes on that virtual CPU. Enabling real process isolation through EL0 and page tables, and booting physical hardware, remain separate milestones.
+The period from 5 December 2026 through 4 February 2027 has **35 development tasks and one integrated release test**. Dates are review windows. An eligible task runs immediately. Actual progress depends on available Mac time and the number of fixes and retests. Run `./Gece.command --plan` for every task and its Turkish and English titles.
 
-## Find the output
+| Window | Observable outcome |
+|---|---|
+| 5–11 December | Allocate successive complete aligned pages. Define accepted note text and editor commands. |
+| 12–18 December | Check frame ownership. Preserve the note on buffer overflow. Bound monitor inputs. |
+| 19–25 December | Combine set, append and clear. Verify the record checksum and the pressure filter independently. |
+| 26 December–1 January | Check write permissions, system-call rights and document names. Test pressure-driven budgets and the first storage record. |
+| 2–8 January | Detect damaged notes. Track task faults, call accounting and monitor measurements. |
+| 9–15 January | Produce named-document and note records. Test quota, fixed budgets and ARM64 page descriptors at boundary values. |
+| 16–22 January | Decode a stored document. Run the monitor and replay memory demand. Call the kernel from user mode and return to user mode in a dedicated QEMU image. |
+| 23–29 January | Manage four named documents and compare policies on an identical trace. Classify page permission fault records against known examples. |
+| 30 January–4 February | Repeat the final policy comparison. Build a single image from accepted sources. Verify the display, interaction, documents, reboot and recovery together. |
 
-After the first run, open `.sezgios/gece/ana/RAPOR.md`. It links to the most recent accepted worktree. The JSON checkpoint is `durum.json`, ordered events are in `olaylar.jsonl`, and the model requests, visible replies, compiler reports and serial output are under `denemeler/`. The pilot uses `.sezgios/gece/prova/`. Accepted history is available with `git --git-dir=.sezgios/gece/ana/depo.git log kabul --oneline`. Each acceptance stays in the project’s private Git repository and can be inspected while ordinary development continues in the main checkout.
+The 35 tasks cover memory (10), editing (8), monitoring (8), named documents (4), system calls (3) and page descriptors and fault diagnostics (2). [Release definition](alfa.json) · [Memory](plan.json) · [Notes](tracks/notes.json) · [Monitor](tracks/monitor.json) · [Documents](tracks/files.json) · [System calls](tracks/svc.json) · [MMU](tracks/mmu.json)
 
-All task changes and evidence are local to the project. The controller reads the installed toolchain, model runtimes and weights from their existing locations. It passes only selected project text to a loopback model server. Models have no shell, arbitrary file browser or remote API. This setup was built for the configured Apple Silicon Mac.
+## Handoffs
+
+1. Inkling receives the project instructions, required Rust interfaces and accepted dependencies. It supplies the design and one boundary case.
+2. Qwen4 writes the assigned Rust module. Large dependencies are represented by their API and source digest. The compiler uses every complete source file.
+3. A fresh Qwen4 session reads the draft. The pinned compiler builds for bare-metal ARM64. The fixed acceptance test and candidate tests run in a macOS sandbox. Tasks that require board behavior also verify QEMU serial output.
+4. The reviewer receives observed results. An acceptance creates bilingual module notes, code map entries and a local Git commit. Failures feed the next revision. After three failed attempts, independent work proceeds. The next invocation retries outstanding work.
+5. After the final task, the controller builds the product from the accepted Git commit. It tests a private scratch disk and screen in QEMU. If the release fails, the next invocation retries it and retains accepted module commits.
+
+## Output and scope
+
+`.sezgios/gece/alfa/RAPOR.md` links to the accepted tree and release evidence. `durum.json` stores the checkpoint, `olaylar.jsonl` the ordered events, and `denemeler/` the model requests, visible replies and compiler logs. Changes, temporary files and disks stay inside the project. Agents use the installed models and toolchain locally. The original two-task pilot and the ten-task memory queue retain their records under `--prova` and `--onceki` respectively.
+
+This alpha is a single-user ARM64 development environment. It supports four named documents of up to 64 bytes of printable ASCII each. The monitor observes note-buffer occupancy and the work queues. An independent QEMU image verifies an EL0 caller can enter the kernel and return. The experiment with hardware-isolated address spaces failed. Process isolation remains an open acceptance criterion. A general process manager, filesystem, networking and a modern web browser are subsequent product decisions. Physical Raspberry Pi and Redmi ports need separate boot, driver and recovery evidence.

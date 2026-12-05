@@ -3,13 +3,23 @@ import json
 import re
 import unittest
 from pathlib import Path
+from tools.gece_plan import load_plan
+from tools.gece_urun import FEATURE_FILES
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLAN = json.loads((ROOT / "gece/plan.json").read_text())
+PLAN, _, OWNERS, _ = load_plan(ROOT, alpha=True)
 
 
 class PlanTests(unittest.TestCase):
+    def test_release_links_to_queue_modules_and_protects_historical_pilot(self):
+        self.assertTrue(set(FEATURE_FILES) <= set(OWNERS))
+        self.assertTrue(any(t.get("guest_variant") == "svc" for t in PLAN["tasks"]))
+        old, digest, _, _ = load_plan(ROOT)
+        pilot = json.loads((ROOT / "kanit/gece-001/sonuc.json").read_text())
+        self.assertEqual(digest, pilot["plan_sha256_with_probes"])
+        self.assertEqual([t["id"] for t in old["tasks"][:2]], [t["task"] for t in pilot["accepted"]])
+
     def test_windows_are_contiguous_and_all_have_work(self):
         day = dt.date(2026, 12, 5)
         self.assertEqual(PLAN["start"], day.isoformat())
@@ -49,6 +59,7 @@ class PlanTests(unittest.TestCase):
                 self.assertIn("#![cfg_attr(not(test), no_std)]", rust)
                 self.assertIn("#![forbid(unsafe_code)]", rust)
                 self.assertIn("#[test]", rust)
+                self.assertRegex(rust, r"#\[test\]\s+fn acceptance\(")
                 if t.get("guest"):
                     self.assertIn("pub fn guest_ok() -> bool", rust)
                     self.assertIn("assert!(guest_ok());", rust)

@@ -10,8 +10,13 @@ pub enum Event {
     TooLong,
 }
 
+#[cfg(sezgi_product)]
+const LINE_CAPACITY: usize = 68; // "set " plus a full note.
+#[cfg(not(sezgi_product))]
+const LINE_CAPACITY: usize = 32;
+
 pub struct Line {
-    bytes: [u8; 32],
+    bytes: [u8; LINE_CAPACITY],
     len: usize,
     overflow: bool,
     after_cr: bool,
@@ -20,7 +25,7 @@ pub struct Line {
 impl Line {
     pub const fn new() -> Self {
         Self {
-            bytes: [0; 32],
+            bytes: [0; LINE_CAPACITY],
             len: 0,
             overflow: false,
             after_cr: false,

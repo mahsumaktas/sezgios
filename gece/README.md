@@ -1,45 +1,50 @@
-# SezgiOS ile iki aylık yerel geliştirme
+# SezgiOS 0.1-alpha · İki aylık sürüm planı
 
 [English](README.en.md)
 
-Plan 5 Aralık 2026 ile 4 Şubat 2027 arasını kapsıyor. On görevle fiziksel sayfa ayırmayı, izin ve hata modellerini, ardından bellek paylaşım politikalarını araştırıyoruz. Tarihler hedef dönemler. Mac müsait olduğunda önkoşulu geçen görev hemen çalışır. Kuyruk takvimden önce de bitebilir.
+**4 Şubat 2027 kabul deneyi:** Mac’te ARM64 sanal kartı aç, bir not yaz, iki farklı adla belge sakla. Kartı kapatıp yeniden aç ve doğru belgeyi geri getir. Kaynak monitörü ve ekrandaki kuyruklar girdine cevap vermeli. Son geçerli kaydı geri alabilmelisin. Bu senaryoyu tek bir çekirdek imajı geçer. Kullanıcı modundan sistem çağrısı ayrı bir ARM64 test imajında sınanır.
 
-| Dönem | Hedef |
-|---|---|
-| 2026-12-05 – 2026-12-11 | **Sayfa sınırları**. Tam sayfayı seç ve tükenene kadar sırayla ayır. |
-| 2026-12-12 – 2026-12-18 | **Sayfa sahipliği**. Çerçeveyi sahibini doğrulayarak geri ver. |
-| 2026-12-19 – 2026-12-25 | **Adres eşleme modeli**. Bir sanal sayfanın ofsetlerini fiziksel çerçeveye çevir. |
-| 2026-12-26 – 2027-01-01 | **Erişim izinleri modeli**. Sahipliği ve okuma, yazma, yürütme izinlerini sına. |
-| 2027-01-02 – 2027-01-08 | **Hata muhasebesi modeli**. İki görev kaydında hata sayacını ve durdurmayı bağımsız izle. |
-| 2027-01-09 – 2027-01-15 | **Bellek baskısı politikaları**. Aynı talepte sabit ve ortak kotanın verdiği sayfa sayısını ölç. |
-| 2027-01-16 – 2027-01-22 | **İş yükü tekrarı**. Talep izinde sayfa kaybını, beklemeyi ve en yüksek kullanımı ölç. |
-| 2027-01-23 – 2027-01-29 | **Erişim modelini birleştirme**. İzin, çeviri ve hata kayıtlarını birleştirip ikinci görevin erişimini doğrula. |
-| 2027-01-30 – 2027-02-04 | **Kabul tekrarı**. Sabit ve ortak kotanın farklarını aynı iz üzerinde sayısal olarak yeniden üret. |
-
-## Başlatma, durdurma ve devam
-
-Finder’da `Gece.command` dosyasına çift tıkla veya proje klasöründe aşağıdaki ilk komutu çalıştır. Uygun görevler Terminal açık kaldığı sürece sırayla ilerler. Ctrl+C duraklatır. Aynı komut son tamamlanan aşamadan devam eder. Çalışırken Mac açık kalmalı. Başlatıcı boşta kalma nedeniyle uyumayı önler. Kapağın kapanması, elektrik kesintisi veya yeniden başlatma çalışmayı kesebilir. Son tamamlanan aşama diskte kayıtlıdır.
+## Başlat ve kullan
 
 ```sh
+./Gece.command --onizleme
 ./Gece.command
 ./Gece.command --durum
-./Gece.command --dakika 90
-./Gece.command --adet 1
+./Gece.command --ac
 ```
 
-Son iki örnek bir oturumu 90 dakika veya bir yeni kabul ile sınırlar. `./Gece.command --prova` ilk iki bağımlı görevi ayrı ve kalıcı bir prova kuyruğunda yürütür. Provanın durumuna bakmak için `--durum` ekle. [Başlatıcı](../Gece.command) · [Makinenin okuduğu görevler ve kabul ölçütleri](plan.json)
+İlk komut bu Mac için hazırlanmış referans önizlemesini açar. İkinci komut yerel ajanların asıl sürümü üretmesini başlatır. Üçüncüsü ilerlemeyi gösterir. Son komut kabul edilen sürümü açar. Pencerede notu ve sistem sayaçlarını görürsün. Metni açılan Terminal’de yazarsın. Örneğin `set merhaba`, `put ilk`, `list` ve `get ilk` komutlarını sırayla dene. Önizlemenin ve asıl sürümün sanal diskleri ayrıdır.
 
-## Bir görev nasıl ilerler?
+Başlatmak için Finder’da [Gece.command](../Gece.command) dosyasına çift tıklayabilirsin. Ctrl+C görev kuyruğunu duraklatır. Aynı komut son kayıttan devam eder. Mac ve Terminal açık kaldığı sürece çalışır. `--adet 1` bir yeni kabulle, `--dakika 90` bir oturumun süresiyle sınırlar. Etkileşimli sanal karttan çıkmak için Terminal’de Ctrl+A, ardından x tuşuna bas.
 
-1. Inkling, Rust arayüzünü, klasördeki proje kurallarını ve daha önce kabul edilmiş ilgili kaynakları alır. Önceki modüller toplam 8 KiB’ı aşarsa model, bu modüllerin doğrulanmış arayüz tanımlarını ve kaynak özet değerlerini okur. Derleyici her durumda kaynakların tamamını kullanır. Inkling tasarımı ve bir sınır örneğini geliştiriciye verir.
-2. Qwen4 yerel Git çalışma kopyasında taslağı yazar. Modelin yazabileceği çıktı, görevde adı verilen Rust dosyasıyla sınırlıdır.
-3. Yeni bir Qwen4 inceleme oturumu çalıştırmadan önce kodu okur. Çalıştırıcı sabit Rust derleyicisiyle çıplak ARM64 hedefine derler. Önceden yazılmış kabul testi ve taslağın kendi testleri macOS korumalı ortamında çalışır. İlk ve son görev ayrıca ayrı bir QEMU imajında açılır. Sanal seri porttan gelen başarı satırı, konukta çalıştırılan örneklerin sonucudur.
-4. İnceleyen gerçekleşen test sonuçlarını alır. Kabulde çalıştırıcı Türkçe ve İngilizce modül notunu üretir, iki kod haritasını günceller ve doğrulanan dosyaları Git’e kaydeder. Sonraki görev bu kayıttan başlar. Başarısız denemede gerçek hata sonraki taslağa aktarılır. Bir görev aynı çalıştırmada üç kez başarısız olursa bağımsız işler ilerler. Aynı komut bir sonraki çalıştırmada eksikleri yeniden dener. Kuyruk bitince veya kalan işlerin tamamı engellenince süreç sonlanır.
+## Takvim ve kabul
 
-İzinler ve görev hataları bu planda yazılımla modellenir. Sanal ARM64 işlemcide bir modülün çalıştığını konuk testi gösterir. EL0 ve sayfa tablolarıyla gerçek süreç yalıtımı, ardından fiziksel kartta açılış ayrı kilometre taşlarıdır.
+5 Aralık 2026–4 Şubat 2027 arasında **35 geliştirme görevi ve bir bütünleşik sürüm sınaması** var. Tarihler gözden geçirme tarihleri. Önkoşulu karşılanan iş hemen çalışır. Takvimin son haftasına kadar beklemek gerekmez. Uygulamada ne kadar ilerlenebileceği Mac’in çalışma süresine ve gerçek hata/düzeltme sayısına bağlıdır. `./Gece.command --plan` her dönemin bütün görevlerini Türkçe ve İngilizce gösterir.
 
-## Çıktıları nerede bulurum?
+| Dönem | Doğrulanacak sonuç |
+|---|---|
+| 5–11 Aralık | Tam ve hizalı bellek sayfalarını sırayla ayır. Notun kabul ettiği metni ve düzenleme komutlarını tanımla. |
+| 12–18 Aralık | Bellek sayfasının sahibini denetle. Not tamponu dolduğunda içeriği koru. Monitörün girişlerini sınırla. |
+| 19–25 Aralık | Not üzerinde yaz, ekle, temizle işlemlerini birleştir. Blok bütünlüğünü ve baskı ölçümü filtresini ayrı ayrı doğrula. |
+| 26 Aralık–1 Ocak | Yazma izinlerini, sistem çağrısı yetkisini ve belge adını doğrula. Baskıya bağlı bütçeyi ve ilk disk kaydını sına. |
+| 2–8 Ocak | Hasarlı not kaydını ayırt et. Görev hatalarını, çağrı sayacını ve monitör ölçümlerini takip et. |
+| 9–15 Ocak | Adlı belge ve not kayıtlarını oluştur. Bellek kotasını, sabit bütçeyi ve ARM64 sayfa tanımlayıcısını sınır değerlerde dene. |
+| 16–22 Ocak | Diskteki belgeyi geri çöz. Monitörü ve bellek yükü tekrarını çalıştır. Ayrı bir QEMU imajında gerçek kullanıcı modundan çekirdeğe çağrı yap ve kullanıcı moduna dön. |
+| 23–29 Ocak | Dört belgenin dizinini yönet. Aynı yükte iki politikayı karşılaştır. Sayfa izinlerine ait hata kayıtlarını bilinen örneklerle sınıflandır. |
+| 30 Ocak–4 Şubat | Son politika karşılaştırmasını tekrarla. Kabul edilmiş kaynaklardan tek imaj üret. Ekran, etkileşim, dosyalar, yeniden açılış ve kurtarmayı birlikte doğrula. |
 
-İlk çalıştırmadan sonra `.sezgios/gece/ana/RAPOR.md` dosyasını aç. En son kabul edilen çalışma kopyasına bağlantı buradadır. `durum.json` kaldığın aşamayı, `olaylar.jsonl` olay sırasını tutar. Her rolün isteği, görünen yanıtı, derleyici raporları ve seri port çıktısı `denemeler/` altındadır. Prova `.sezgios/gece/prova/` kullanır. Kabul geçmişi `git --git-dir=.sezgios/gece/ana/depo.git log kabul --oneline` ile okunur. Yeni kod projenin içindeki ayrı Git deposunda birikir. Böylece gündüz kullandığın çalışma kopyasıyla gece çıktısını ayrı ayrı inceleyebilirsin.
+35 görevin 10’u bellek, 8’i not düzenleme, 8’i kaynak monitörü, 4’ü adlı belgeler, 3’ü sistem çağrıları, 2’si sayfa tanımlayıcıları ve bellek hatası tanısı üzerinedir. [Sürüm tanımı](alfa.json) · [Bellek](plan.json) · [Not](tracks/notes.json) · [Monitör](tracks/monitor.json) · [Belgeler](tracks/files.json) · [Sistem çağrıları](tracks/svc.json) · [MMU](tracks/mmu.json)
 
-Görev dosyaları ve kayıtlar proje klasöründe kalır. Çalıştırıcı, kurulu derleyiciyi, model motorunu ve ağırlıkları bulundukları yerden okur. Yerel model sunucusuna yalnız seçili proje metni verilir. Modellere kabuk, serbest dosya gezgini veya dış servis aracı verilmez. Kurulum mevcut Apple Silicon Mac için hazırlandı.
+## Görevi kim devralır?
+
+1. Inkling, proje kurallarını, gereken Rust arayüzlerini ve önceki kabul edilmiş kaynakları okur. Bir tasarım ve bir sınır örneği üretir.
+2. Qwen4 görevde tanımlanan Rust modülünü yazar. Büyük bağımlılıklar için arayüz ve kaynak özeti kullanılır. Derleyici dosyaların tamamını kullanır.
+3. Ayrı Qwen4 oturumu taslağı okur. Sabit derleyici ARM64 hedefine derler. Mac’teki korumalı ortamda önceden yazılmış kabul testi ve modülün kendi testleri çalışır. Kart davranışı gereken görevlerde QEMU seri port çıktısı da aranır.
+4. İnceleyen gerçek sonuçları okur. Kabulde iki dilde modül notu, kod haritaları ve yerel Git kaydı oluşur. Hata çıktısı düzeltme turuna aktarılır. Üç başarısız denemeden sonra bağımsız işler ilerler. Aynı komut sonraki oturumda kalan işleri tekrar dener.
+5. Son görevden sonra çalıştırıcı kabul edilen Git kaydından ürün imajını derler. Geçici diskle QEMU testini ve ekran denetimini yapar. Ürün testi başarısızsa tekrar başlatınca kabul edilmiş modülleri koruyarak sürümü yeniden sınar.
+
+## Çıktılar ve kapsam
+
+`.sezgios/gece/alfa/RAPOR.md` son çalışma kopyasına ve sürüm kanıtına bağlanır. `durum.json` son aşamayı, `olaylar.jsonl` olay sırasını, `denemeler/` model isteklerini, görünen yanıtları ve derleme kayıtlarını tutar. Kaynak değişiklikleri, geçici dosyalar ve diskler proje klasöründe kalır. Ajanlar kurulu modelleri ve derleyiciyi yerel olarak kullanır. İlk iki görevlik eski prova `--prova`, ilk sürümdeki on görevlik bellek kuyruğu `--onceki` ile kendi kayıtlarından açılır.
+
+Bu alfa tek kullanıcılı bir ARM64 geliştirme ortamıdır. Dört adlı belge ve her belgede 64 bayt yazdırılabilir ASCII metin destekler. Monitör not alanının doluluğunu ve iş kuyruklarını gözler. EL0 programının çekirdeği çağırıp devam etmesi ayrı bir QEMU imajında ölçülür. İki adres alanını donanımla yalıtma denemesi başarısız oldu. Süreç yalıtımı açık bir kabul maddesidir. Genel süreç yöneticisi, genel dosya sistemi, ağ ve modern tarayıcı bir sonraki ürün kararlarıdır. Fiziksel Raspberry Pi ve Redmi portlarının ayrı açılış, sürücü ve kurtarma kanıtlarına ihtiyacı vardır.

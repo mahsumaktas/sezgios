@@ -15,7 +15,14 @@ mod store;
 mod timer;
 mod uart;
 
-use console::{Console, Event, Line};
+use console::{Event, Line};
+#[cfg(not(sezgi_product))]
+use console::Console;
+#[cfg(sezgi_product)]
+#[path = "../gece/urun/console.rs"]
+mod product_console;
+#[cfg(sezgi_product)]
+use product_console::Console;
 use uart::Uart;
 
 global_asm!(include_str!("start.S"));
@@ -49,6 +56,8 @@ pub extern "C" fn kernel_main() -> ! {
     #[cfg(sezgi_screen)]
     if screen_ready {
         display::draw(0, 0);
+        #[cfg(sezgi_product)]
+        console.draw();
         painted = Some(console.counts());
     }
     uart.text("SEZGI BOOT 1\r\nsezgi> ");
@@ -90,6 +99,10 @@ pub extern "C" fn kernel_main() -> ! {
                 } else {
                     // The PL011 writer polls until it transmits every byte.
                     let _ = console.execute(line.value(), disk.as_mut(), &mut uart);
+                    #[cfg(sezgi_product)]
+                    if screen_ready {
+                        console.draw();
+                    }
                 }
                 line.clear();
                 uart.text("sezgi> ");

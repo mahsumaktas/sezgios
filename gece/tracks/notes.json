@@ -1,0 +1,133 @@
+[
+  {
+    "id": "alpha-note-text",
+    "week": 1,
+    "title_tr": "Not metnini doğrula",
+    "title_en": "Validate note text",
+    "prompt": "Implement pub fn valid(text: &[u8]) -> bool. Accept zero through 64 bytes inclusive, each in printable ASCII 0x20..=0x7e.",
+    "files": [
+      "boot/note_text.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/note_text.rs",
+    "accept_tr": "64 boşluk geçerlidir. 65 bayt, sekme ve ASCII dışı baytlar reddedilir.",
+    "accept_en": "64 spaces are valid. Reject 65 bytes, tabs and non-ASCII bytes."
+  },
+  {
+    "id": "alpha-note-command",
+    "week": 1,
+    "title_tr": "Düzenleme komutunu ayrıştır",
+    "title_en": "Parse editing commands",
+    "prompt": "Implement pub fn parse(cmd: &[u8]) -> Option<(u8,&[u8])>. Recognize exact lowercase b\"clear\" (op 0, empty payload), b\"set \" prefix (op 1), b\"add \" prefix (op 2). For set/add return all remaining bytes unchanged including spaces, even when empty, only if crate::note_text::valid. Never trim input.",
+    "files": [
+      "boot/note_command.rs"
+    ],
+    "context": [
+      "boot/note_text.rs"
+    ],
+    "probe": "gece/kabul/note_command.rs",
+    "accept_tr": "Boş ve boşluklu metin ayrıştırılır. Büyük harf, eksik ayraç ve satır sonu reddedilir.",
+    "accept_en": "Parse empty and space-preserving text. Reject uppercase commands, missing delimiters and line endings."
+  },
+  {
+    "id": "alpha-note-buffer",
+    "week": 2,
+    "title_tr": "Not tamponunu atomik güncelle",
+    "title_en": "Update the note buffer atomically",
+    "prompt": "Implement pub fn apply(note: &mut [u8;64], len: &mut usize, op: u8, text: &[u8]) -> bool. For any op reject len>64 or invalid existing prefix note[..len] or invalid text per crate::note_text::valid. op 0 clears and requires empty text, 1 replaces, 2 appends without separator. Reject unknown op and capacity overflow. Success sets new length and zeroes all unused bytes; every rejection preserves the complete buffer and length, regardless of stale bytes outside its prefix.",
+    "files": [
+      "boot/note_buffer.rs"
+    ],
+    "context": [
+      "boot/note_text.rs"
+    ],
+    "probe": "gece/kabul/note_buffer.rs",
+    "accept_tr": "Son bayta ekleme başarılı olur, taşmada tampon ve uzunluk korunur, kısaltma eski metni siler.",
+    "accept_en": "Appending the final byte succeeds, overflow preserves the buffer and length, and truncation erases stale text."
+  },
+  {
+    "id": "alpha-note-app",
+    "week": 3,
+    "title_tr": "Not düzenleyicisini komutlara bağla",
+    "title_en": "Connect the note editor to its commands",
+    "prompt": "Implement pub fn edit(note: &mut [u8;64], len: &mut usize, cmd: &[u8]) -> bool. Compose crate::note_command::parse and crate::note_buffer::apply, returning false on parse failure without mutation. Preserve all parser and atomic buffer semantics.",
+    "files": [
+      "boot/note_app.rs"
+    ],
+    "context": [
+      "boot/note_text.rs",
+      "boot/note_command.rs",
+      "boot/note_buffer.rs"
+    ],
+    "probe": "gece/kabul/note_app.rs",
+    "accept_tr": "Yazma, ekleme ve temizleme aynı notta çalışır. Geçersiz komut, bozuk uzunluk ve taşma notu değiştirmez.",
+    "accept_en": "Set, append and clear act on one note. Invalid commands, invalid length and overflow preserve it."
+  },
+  {
+    "id": "alpha-note-checksum",
+    "week": 3,
+    "title_tr": "Sektör sağlama toplamını hesapla",
+    "title_en": "Compute the sector checksum",
+    "prompt": "Implement pub fn checksum(bytes: &[u8]) -> u32 using FNV-1a 32: initial 2166136261, XOR each byte then wrapping multiply by 16777619. Byte order is input order.",
+    "files": [
+      "boot/note_checksum.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/note_checksum.rs",
+    "accept_tr": "Boş dizi, ASCII ve ikili bayt örnekleri sabit FNV-1a vektörleriyle eşleşir.",
+    "accept_en": "Empty, ASCII and binary inputs match fixed FNV-1a vectors."
+  },
+  {
+    "id": "alpha-note-pack",
+    "week": 4,
+    "title_tr": "Notu tek sektöre yaz",
+    "title_en": "Pack a note into one sector",
+    "prompt": "Implement pub fn pack(note: &[u8], out: &mut [u8;512]) -> bool. Reject invalid note per crate::note_text::valid without changing out. Success overwrites all 512 bytes. Format: offsets 0..4 ASCII SZNT, byte 4 version 1, byte 5 length, 6..8 zero, payload starts at 8, every byte after payload through index 507 zero. Store crate::note_checksum::checksum(&out[..508]) little-endian at 508..512.",
+    "files": [
+      "boot/note_pack.rs"
+    ],
+    "context": [
+      "boot/note_text.rs",
+      "boot/note_checksum.rs"
+    ],
+    "probe": "gece/kabul/note_pack.rs",
+    "accept_tr": "Boş ve tam notlar önceden dolu sektörde aynı biçimi verir. Geçersiz not eski sektörü korur.",
+    "accept_en": "Empty and full notes overwrite prefilled sectors canonically. Invalid notes preserve the old sector."
+  },
+  {
+    "id": "alpha-note-unpack",
+    "week": 5,
+    "title_tr": "Sektörü doğrulayarak notu aç",
+    "title_en": "Validate and unpack a note",
+    "prompt": "Implement pub fn unpack(sector: &[u8;512], out: &mut [u8;64]) -> Option<usize>. Require 0..4 ASCII SZNT, version 1 at 4, length 0..=64 at 5, bytes 6..8 zero, valid printable payload at offset 8 per crate::note_text::valid, all bytes past payload through 507 zero, and little-endian crate::note_checksum::checksum(&sector[..508]) at 508..512. On success copy payload, zero the unused output bytes and return Some(length). Any failure preserves the entire output.",
+    "files": [
+      "boot/note_unpack.rs"
+    ],
+    "context": [
+      "boot/note_text.rs",
+      "boot/note_checksum.rs"
+    ],
+    "probe": "gece/kabul/note_unpack.rs",
+    "accept_tr": "Doğru toplamlı ama sürümü, dolgusu veya metni bozuk kayıt reddedilir. Boş sektör çıktıyı korur.",
+    "accept_en": "Reject records with valid checksums but invalid version, padding or text. A blank sector preserves output."
+  },
+  {
+    "id": "alpha-note-record",
+    "week": 6,
+    "title_tr": "Kalıcı not kayıt arayüzünü tamamla",
+    "title_en": "Complete the persistent note record interface",
+    "prompt": "Implement pub fn encode(note: &[u8], out: &mut [u8;512]) -> bool and pub fn decode(sector: &[u8;512], out: &mut [u8;64]) -> Option<usize>. Delegate to crate::note_pack::pack and crate::note_unpack::unpack, preserving exact canonical sector layout, validation and atomic failure semantics.",
+    "files": [
+      "boot/note_record.rs"
+    ],
+    "context": [
+      "boot/note_text.rs",
+      "boot/note_checksum.rs",
+      "boot/note_pack.rs",
+      "boot/note_unpack.rs"
+    ],
+    "probe": "gece/kabul/note_record.rs",
+    "accept_tr": "0–64 bayt kaydedilip geri okunur. Sıfır sektör ve herhangi bir bayttaki tek bit bozulması reddedilir.",
+    "accept_en": "Round-trip lengths 0–64. Reject a blank sector and a one-bit corruption at any byte position."
+  }
+]

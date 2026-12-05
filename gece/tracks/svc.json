@@ -1,0 +1,49 @@
+[
+  {
+    "id": "svc-permission",
+    "week": 4,
+    "title_tr": "Sistem çağrısının yetkisini denetle",
+    "title_en": "Check syscall permission",
+    "prompt": "Implement pub fn check(number: u64, rights: u8) -> Result<(), i64>. Read (1) needs bit 0, add (2) needs bit 1. Ignore other rights bits. Unknown numbers always return Err(-38); missing permission on known calls returns Err(-13); otherwise Ok(()).",
+    "files": [
+      "boot/svc_permission.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/svc_permission.rs",
+    "accept_tr": "Bütün maskelerde iki çağrı ve bilinmeyen numaralar sınanır.",
+    "accept_en": "Checks both calls and unknown numbers across every mask."
+  },
+  {
+    "id": "svc-account",
+    "week": 5,
+    "title_tr": "Çağrı sayacını taşmadan artır",
+    "title_en": "Accumulate a bounded counter",
+    "prompt": "Implement pub fn add(total: &mut u32, amount: u32) -> u32. Add amount to total, saturating at u32::MAX. Store and return the updated total.",
+    "files": [
+      "boot/svc_account.rs"
+    ],
+    "context": [],
+    "probe": "gece/kabul/svc_account.rs",
+    "accept_tr": "Sıfır ve taşma dahil saklanan değer ve dönüş sınanır.",
+    "accept_en": "Checks stored and returned values including zero and overflow."
+  },
+  {
+    "id": "svc-dispatch",
+    "week": 7,
+    "title_tr": "EL0 çağrısını EL1 içinde işle",
+    "title_en": "Dispatch an EL0 syscall in EL1",
+    "prompt": "Implement pub fn dispatch(number: u64, rights: u8, total: &mut u32, amount: u32) -> i64. Call crate::svc_permission::check first and return errors unchanged without modifying total. Read (1) returns the current total, add (2) uses crate::svc_account::add and returns the new total. Use i64 for the result.",
+    "files": [
+      "boot/svc_dispatch.rs"
+    ],
+    "context": [
+      "boot/svc_permission.rs",
+      "boot/svc_account.rs"
+    ],
+    "probe": "gece/kabul/svc_dispatch.rs",
+    "accept_tr": "QEMU ARM64 üzerinde EL0 bilinmeyen, yetkisiz ve geçerli çağrıların dönüşünü sınar. EL1 çağrı sayısını ve son değeri doğrular.",
+    "accept_en": "EL0 on QEMU ARM64 checks unknown, denied and valid call returns. EL1 checks the call count and final total.",
+    "guest": true,
+    "guest_variant": "svc"
+  }
+]

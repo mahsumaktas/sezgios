@@ -16,8 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
 from tools.gece_guest import guest_check
-from tools.gece_kabul import verify
+from tools.gece_kabul import verify, guest_sources
 from tools.gece_model import ask
+from tools.gece_plan import load_plan
+from tools import gece_urun
 from tools.local_backend import check_private_lock
 
 MAX_ATTEMPTS = 3
@@ -60,27 +62,6 @@ def emit(folder, task, event, detail=""):
     with (folder / "olaylar.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
     print(f"{task} · {event} {detail[:180]}", flush=True)
-
-
-def load_plan(root):
-    raw = (root / "gece/plan.json").read_bytes()
-    plan = json.loads(raw)
-    digest = hashlib.sha256(raw)
-    owners, ids = {}, set()
-    for task in plan["tasks"]:
-        name = task["id"]
-        if name in ids or not re.fullmatch(r"[a-z0-9][a-z0-9-]+", name):
-            raise ValueError("Invalid or duplicate task id")
-        ids.add(name)
-        safe = r"(?:boot|crates)/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.rs"
-        if (not task["files"] or not all(re.fullmatch(safe, p) for p in task["files"])
-                or any(p in owners for p in task["files"])
-                or any(p not in owners for p in task["context"])
-                or not re.fullmatch(r"gece/kabul/[a-z0-9_]+\.rs", task["probe"])):
-            raise ValueError(f"Invalid ownership, dependencies or acceptance probe for {name}")
-        digest.update((root / task["probe"]).read_bytes())
-        owners.update(dict.fromkeys(task["files"], name))
-    return plan, digest.hexdigest(), owners
 
 
 def new_state(root, folder, fingerprint):
@@ -135,17 +116,17 @@ def hashes(work, paths):
     return result
 
 
-def frozen_check(task, work, log):
-    # Read trusted fixtures from Git objects rather than from either working tree.
-    sources = [task["probe"]]
-    if task.get("guest"):
-        sources.extend(["gece/guest/main.rs", "boot/start.S", "boot/link.ld", "boot/uart.rs"])
-    trusted = log / "girdiler"
-    head = git(work, "rev-parse", "HEAD")
+def snapshot(work, head, sources, destination):
     for name in sources:
-        path = trusted / name
+        path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(git(work, "cat-file", "blob", head + ":" + name, raw=True))
+
+
+def frozen_check(task, work, log):
+    trusted = log / "girdiler"
+    sources = [task["probe"], *guest_sources(task)]
+    snapshot(work, git(work, "rev-parse", "HEAD"), sources, trusted)
     return verify(task, work, log, reference=trusted)
 
 
@@ -240,7 +221,10 @@ def evaluate(folder, state, task, item, model, check, guest):
             cases = [s for s in lines if s.startswith("test ") and not s.startswith("test result:")]
             report = "\n".join(summary + cases)[:1600]
         if passed and task.get("guest"):
-            passed, serial = guest(log)
+            if task.get("guest_variant") == "svc":
+                passed, serial = guest(log, expected=b"SEZGI EL0 SVC PASS\r\n")
+            else:
+                passed, serial = guest(log)
             report += "\n" + serial
         atomic(log / "sonuc.json", json.dumps({"passed": passed, "result": report}, ensure_ascii=False) + "\n")
         if not passed:
@@ -266,6 +250,11 @@ def report(folder, state, tasks):
     body = "# SezgiOS · Durum / Status\n\n" + state["status"] + "\n\n"
     if state.get("last_work"):
         body += f"[Son kabul edilen çalışma / Latest accepted tree]({state['last_work']}/)\n\n"
+    release = state.get("release")
+    if release:
+        body += f"[ARM64 sürüm deneyi / Release test]({release['folder']}/product.json)\n\n"
+        if release.get("error"):
+            body += release["error"][:1500] + "\n\n"
     body += "| ID | Görev / Task | Aşama / Stage | Git |\n|---|---|---|---|\n" + "\n".join(rows) + "\n"
     for name, item in state["tasks"].items():
         if item.get("feedback") and item["stage"] != "accepted":
@@ -273,8 +262,58 @@ def report(folder, state, tasks):
     atomic(folder / "RAPOR.md", body)
 
 
-def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, guest=guest_check):
-    plan, fingerprint, owners = load_plan(root)
+def release_image(folder, state):
+    record = state.get("release", {})
+    if record.get("tip") != state["tip"] or not record.get("sha256"):
+        return None
+    image = folder / record["folder"] / gece_urun.ELF
+    if (image.resolve() != image or folder not in image.parents or not image.is_file()
+            or hashlib.sha256(image.read_bytes()).hexdigest() != record["sha256"]):
+        return None
+    report_path = image.parent / "product.json"
+    if report_path.resolve() != report_path:
+        return None
+    try:
+        proof = json.loads(report_path.read_text())
+    except (OSError, ValueError):
+        return None
+    if not isinstance(proof, dict) or proof.get("passed") is not True or proof.get("sha256") != record["sha256"]:
+        return None
+    return image
+
+
+def build_release(folder, state):
+    if release_image(folder, state):
+        return True
+    log = Path(tempfile.mkdtemp(prefix="surum-", dir=folder))
+    repo = folder / "depo.git"
+    state["status"] = "release-testing"
+    save(folder, state)
+    emit(folder, "0.1-alpha", "surum-testi", log.name)
+    # Accepted modules come from the final commit; the board and verifier glue
+    # are frozen at queue creation. No mutable attempt workspace participates.
+    snapshot(repo, state["tip"], gece_urun.FEATURE_FILES, log / "kabul")
+    snapshot(repo, state["base"], gece_urun.TRUSTED_FILES, log / "girdiler")
+    ok, detail = gece_urun.product_check({}, log / "kabul", log, reference=log / "girdiler")
+    record = {"tip": state["tip"], "folder": log.name}
+    image = log / gece_urun.ELF
+    if ok:
+        digest = hashlib.sha256(image.read_bytes()).hexdigest()
+        evidence = json.loads((log / "product.json").read_text())
+        ok = evidence.get("passed") is True and evidence.get("sha256") == digest
+        if ok:
+            record["sha256"] = digest
+        else:
+            detail = "Image and release report differ"
+    if not ok:
+        record["error"] = detail
+    state["release"] = record
+    emit(folder, "0.1-alpha", "surum-kabul" if ok else "surum-engeli", str(record.get("sha256", detail)))
+    return ok
+
+
+def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, guest=guest_check, alpha=False):
+    plan, fingerprint, owners, inputs = load_plan(root, alpha)
     tasks = plan["tasks"][:2] if pilot else plan["tasks"]
     if (folder / STATE).is_file():
         state = json.loads((folder / STATE).read_text())
@@ -283,7 +322,7 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, 
     else:
         state = new_state(root, folder, fingerprint)
     git(folder / "depo.git", "update-ref", "refs/heads/kabul", state["tip"])
-    for key in ("gece/plan.json", *(t["probe"] for t in tasks)):
+    for key in (*inputs, *(t["probe"] for t in tasks)):
         if git(folder / "depo.git", "show", state["base"] + ":" + key) != (root / key).read_text().rstrip("\n"):
             raise ValueError("Queue inputs must match the committed baseline: " + key)
     failures = {}
@@ -319,6 +358,8 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, 
             report(folder, state, tasks)
         else:
             state["status"] = "complete" if all(state["tasks"].get(t["id"], {}).get("stage") == "accepted" for t in tasks) else "limit"
+        if alpha and state["status"] == "complete":
+            state["status"] = "complete" if build_release(folder, state) else "blocked"
     except KeyboardInterrupt:
         state["status"] = "paused"
         emit(folder, "-", "duraklatildi")
@@ -335,17 +376,47 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--durum", action="store_true", help="show progress without starting the queue")
-    parser.add_argument("--prova", action="store_true", help="first two dependent tasks in a separate persistent pilot")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--prova", action="store_true", help="first two dependent tasks in the original persistent pilot")
+    mode.add_argument("--onceki", action="store_true", help="resume the original memory-only queue")
+    mode.add_argument("--ac", action="store_true", help="open the verified alpha from the main queue")
+    mode.add_argument("--onizleme", action="store_true", help="open the verified reference demo on its own disk")
+    mode.add_argument("--plan", action="store_true", help="list the alpha tasks, dates and release check without starting")
     parser.add_argument("--adet", type=int, help="stop after this many further accepted tasks")
     parser.add_argument("--dakika", type=int, help="pause after this many minutes")
     args = parser.parse_args()
+    if args.plan:
+        plan, _, _, _ = load_plan(ROOT, alpha=True)
+        print(f"SezgiOS 0.1-alpha | {len(plan['tasks'])} görev / tasks")
+        for week, window in enumerate(plan["weeks"], 1):
+            print(f"\n{window['start']} – {window['end']}")
+            for task in plan["tasks"]:
+                if task["week"] == week:
+                    print(f"  {task['id']}  {task['title_tr']} / {task['title_en']}")
+        print("\nQEMU ürün kabulü ve açılabilir imaj / Integrated QEMU release and bootable image")
+        return 0
     if args.adet is not None and args.adet < 1:
         parser.error("--adet must be positive")
     if args.dakika is not None and not 1 <= args.dakika <= 44640:
         parser.error("--dakika must be between 1 and 44640")
-    folder = ROOT / ".sezgios/gece" / ("prova" if args.prova else "ana")
+    folder = ROOT / ".sezgios/gece" / ("prova" if args.prova else "ana" if args.onceki else "alfa")
     if folder.resolve() != folder:
         raise ValueError("Run directory must be inside the project")
+    if args.ac or args.onizleme:
+        if args.durum or args.adet is not None or args.dakika is not None:
+            parser.error("Choose launch or queue options")
+        if args.onizleme:
+            image = ROOT / ".sezgios/alfa-onizleme" / gece_urun.ELF
+            disk = ROOT / ".sezgios/alfa-onizleme/kullanici.raw"
+        else:
+            record = folder / STATE
+            state = json.loads(record.read_text()) if record.is_file() else {}
+            image = release_image(folder, state) if state.get("status") == "complete" else None
+            disk = gece_urun.DISK
+        if not image or not image.is_file():
+            print("İmaj henüz hazır değil / Image not ready.", file=sys.stderr)
+            return 2
+        return gece_urun.launch(image, disk)
     if args.durum:
         record = folder / STATE
         if record.is_file():
@@ -355,6 +426,8 @@ def main():
                 print(name, item["stage"], item.get("commit", "")[:12])
             if state["last_work"]:
                 print(folder / state["last_work"])
+            if state.get("release"):
+                print(folder / state["release"]["folder"] / "product.json")
             print(folder / "RAPOR.md")
         else:
             print("Henüz koşu yok / No run yet")
@@ -372,7 +445,7 @@ def main():
             signal.signal(signal.SIGALRM, signal.default_int_handler)
             signal.setitimer(signal.ITIMER_REAL, args.dakika * 60)
         try:
-            return drive(ROOT, folder, args.adet, args.prova)
+            return drive(ROOT, folder, args.adet, args.prova, alpha=not (args.prova or args.onceki))
         finally:
             if args.dakika is not None:
                 signal.setitimer(signal.ITIMER_REAL, 0)

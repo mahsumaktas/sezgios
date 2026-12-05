@@ -1,0 +1,8 @@
+{
+  "version": "0.1-alpha",
+  "start": "2026-12-05",
+  "end": "2027-02-04",
+  "tracks": ["gece/tracks/notes.json", "gece/tracks/monitor.json", "gece/tracks/svc.json",
+             "gece/tracks/files.json", "gece/tracks/mmu.json"],
+  "release": "qemu-product"
+}

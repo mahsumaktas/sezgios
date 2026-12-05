@@ -1,5 +1,6 @@
 import contextlib
 import io
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -106,3 +107,43 @@ class NightQueueTests(unittest.TestCase):
             gece.frozen_check(self.tasks[0], tree, out)
         pinned = verify.call_args.kwargs["reference"]
         self.assertEqual((pinned / self.tasks[0]["probe"]).read_bytes(), b"trusted\n")
+
+    def test_alpha_retries_release_without_repeating_accepted_modules(self):
+        (self.root / "gece/tracks").mkdir()
+        (self.root / "gece/tracks/extra.json").write_text("[]")
+        common = {"start":"2026-12-05", "end":"2027-02-04"}
+        for i, task in enumerate(self.tasks):
+            task["week"] = i + 1
+        (self.root / "gece/plan.json").write_text(json.dumps(dict(common, tasks=self.tasks)))
+        (self.root / "gece/alfa.json").write_text(json.dumps(dict(
+            common, tracks=["gece/tracks/extra.json"], release="qemu-product")))
+        gece.git(self.root, "add", "gece")
+        gece.git(self.root, "commit", "-qm", "alpha plan")
+        attempts = []
+        digest = hashlib.sha256(b"kernel").hexdigest()
+        def product(task, work, log, reference):
+            self.assertEqual((reference / self.tasks[0]["probe"]).read_text(), "trusted\n")
+            self.assertEqual((work / "boot/second.rs").read_text(), "pub fn ok() -> bool { true }\n")
+            attempts.append(log)
+            if len(attempts) == 1:
+                return False, "reopen failed"
+            (log / "product.elf").write_bytes(b"kernel")
+            (log / "product.json").write_text(json.dumps({"passed":True, "sha256":digest}))
+            return True, "passed"
+        with patch.object(gece.gece_urun, "FEATURE_FILES", ["boot/second.rs"]), \
+              patch.object(gece.gece_urun, "TRUSTED_FILES", [self.tasks[0]["probe"]]), \
+              patch.object(gece.gece_urun, "product_check", side_effect=product):
+            self.assertEqual(self.run_queue(alpha=True), 2)
+            events = self.events[:]
+            self.assertIsNone(gece.release_image(self.folder, self.state()))
+            self.assertEqual(self.run_queue(alpha=True), 0)
+            self.assertEqual(self.state()["status"], "complete")
+            self.assertEqual(self.run_queue(alpha=True), 0)
+            self.assertEqual(len(attempts), 2)
+            image = gece.release_image(self.folder, self.state())
+            self.assertEqual(image.read_bytes(), b"kernel")
+            (image.parent / "product.json").write_text("{}")
+            self.assertIsNone(gece.release_image(self.folder, self.state()))
+            self.assertEqual(self.run_queue(alpha=True), 0)
+            self.assertEqual(len(attempts), 3)
+            self.assertEqual(self.events, events)

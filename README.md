@@ -14,7 +14,7 @@ Yerel model, kabul ölçütü önceden belirlenmiş işin ilk taslağını yazar
 
 ## İki aylık yerel geliştirmeyi başlat
 
-Mac’te [Gece.command](Gece.command) dosyasına çift tıkla veya depo kökünde `./Gece.command` çalıştır. Ctrl+C duraklatır. Aynı komut kaldığı yerden sürdürür. `./Gece.command --durum` kabul edilen işleri ve rapor yolunu gösterir. [5 Aralık–4 Şubat planı](gece/README.md)
+Mac’te [Gece.command](Gece.command) dosyasına çift tıkla veya depo kökünde `./Gece.command` çalıştır. Ctrl+C duraklatır. Aynı komut kaldığı yerden sürdürür. `--onizleme` doğrulanmış örnek sisteme girer, `--plan` 35 görevi listeler, `--durum` ilerlemeyi gösterir, `--ac` kabul edilen sürümü açar. [5 Aralık–4 Şubat planı](gece/README.md)
 
 ## Yerel kodlama ajanını çalıştırma
 
