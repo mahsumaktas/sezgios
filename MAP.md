@@ -5,6 +5,7 @@
 | Aradığım konu | İlk açılacak yer | Kontrol |
 |---|---|---|
 | Rust sistem bileşeni, CPU dilimi seçimi | [Rust zamanlama politikası](crates/scheduler/src/lib.rs) · `decide` | [Rust testleri](crates/scheduler/tests/policy.rs) · [Python ile karşılaştırma](tests/test_rust_policy.py) |
+| Rust ve Python performansı, karar ve kayıt maliyeti | [Ölçüm kodu](kanit/rust-python-zaman-001/bench.py) | [Ölçüm sonuçları](GUNLUK.md) |
 | CPU, zamanlama, kuyruk, boş dilimi ödünç verme | [cpu_odunc.py](deneyler/cpu_odunc.py) · `choose_queue` kararı verir, `simulate` uygular | [CPU testleri](tests/test_cpu_odunc.py) |
 | Sabit A,A,B referansı | [sabit_cpu.py](deneyler/sabit_cpu.py) | [Örnek girdi](girdiler/ornek.json) · [Dengeli girdi](girdiler/dengeli.json) |
 | Deney çalıştırma, günlük, tekrar ve dosya bütünlüğü | [kayit.py](kayit.py) · `ana` komutu seçer, `calistir` kaydeder, `dogrula` doğrular | [Kayıt testleri](tests/test_kayit.py) |

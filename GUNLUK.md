@@ -42,3 +42,19 @@ Yerel Inkling kuyruk seçimini bağımsız işlev olarak yazdı. Codex işlevin 
 Inkling CPU dilimi seçim kuralının ilk `no_std` Rust taslağını yazdı. Codex yinelenen kuyruk eşleştirmesini sadeleştirdi, arayüzü belgeledi ve geliştirme bilgisayarında çalıştırılan karşılaştırma örneğini ekledi. Modül harici paket, dosya erişimi veya bellek ayırıcı gerektirmiyor. [Kaynak](crates/scheduler/src/lib.rs) · [Modelin girdisi ve yanıtı](kanit/yerel-model-003/uretim.json)
 
 Temiz kaynak kopyasında iki Rust testi ve Python ile başlatılan 15 test geçti. Karşılaştırma testi 28 kuyruk çifti ve iki politika için her dilimde ayrılan kuyruğu, kullanılan kuyruğu, işi, sıra numarasını ve beklemeyi karşılaştırdı. 56 senaryonun tamamı eşleşti. Derleme ve çalıştırma ARM64 macOS üzerinde yapıldı. Bağımsız işletim sistemi açılışı henüz sınanmadı. [Kabul çıktısı](kanit/yerel-model-003/kabul.txt)
+
+## 5 Aralık 2026 · Rust ve Python zamanlama ölçümü
+
+**Soru.** CPU kuyruğunu seçmenin, gerekçeyi üretmenin ve her kararı kaydetmenin maliyeti iki dilde nasıl değişiyor? Beklentimiz, kaydın maliyeti arttıkça iki uygulama arasındaki oranın küçülmesiydi.
+
+Apple M5, CPython 3.15.2, Rust 1.100.0 ve optimize edilmiş `release` derlemesi kullanıldı. Sabit tohumla üretilmiş aynı 150.000 girdi iki politikayı ve üç geçerli kuyruk durumunu içerdi. Koşullar önceden belleğe alındı. Her senaryoda bir ısınma çiftini izleyen 12 ölçüm çiftinin çalışma sırası dönüşümlüydü. Deney iki kez çalıştırıldı. Tablo toplam 24 örnekte 150.000 kararın medyan duvar saati süresini veriyor. Derleme, süreç başlatma, girdi okuma ve doğrulama zamanlamanın dışında.
+
+| Senaryo | Rust | Python | Python süresi / Rust süresi |
+|---|---:|---:|---:|
+| Kuyruk seçimi | 0,161 ms | 20,17 ms | 125,2 |
+| Seçim ve aynı Türkçe gerekçe | 5,09 ms | 25,82 ms | 5,07 |
+| Seçim, gerekçe ve satır başına dosyaya yazım | 295,19 ms | 359,46 ms | 1,22 |
+
+İlk satırda Rust doğrudan `decide` kullanır. Python tarafında mevcut referansın gerekçe üretmeyen eşdeğerini ölçtük. Diğer iki satırda mevcut Python `choose_queue` işlevi çağrıldı ve Rust aynı gerekçeyi üretti. Her zamanlanan örneğin karar dizisi Python referansıyla bire bir karşılaştırıldı. Son satırdaki 7.999.462 baytlık UTF-8 günlük her örnekte aynı SHA-256 değerini verdi. Her satırda kullanıcı alanındaki tampon boşaltıldı. `fsync` çağrılmadı. Rust salt seçimde 24 çiftin tamamında ve dosya yazımında 21 çiftte daha kısa sürdü.
+
+Bu ölçüm hazır girdiler üzerindeki işlem hacmini gösterir. Tek bir kesmeye yanıt süresi, cihazın pil tüketimi veya işletim sistemi açılış süresi ayrı ölçümler gerektirir. Tekrarlamak için depo kökünde `python3 kanit/rust-python-zaman-001/bench.py` çalıştır. [Ölçüm kodu](kanit/rust-python-zaman-001/bench.py) · [Rust ölçüm döngüsü](crates/scheduler/examples/time_policy.rs) · [Birinci seri](kanit/rust-python-zaman-001/ham.json) · [İkinci seri](kanit/rust-python-zaman-001/tekrar.json)

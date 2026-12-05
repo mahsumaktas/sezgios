@@ -42,3 +42,19 @@ The local Inkling model wrote queue selection as a standalone function. Codex do
 Inkling wrote the first `no_std` Rust draft of the CPU slot selection rule. Codex simplified repeated queue matching, documented the interface and added the host-side comparison example. The module requires no external packages, file access or allocator. [Source](crates/scheduler/src/lib.rs) · [Model input and response](kanit/yerel-model-003/uretim.json)
 
 Two Rust tests and 15 tests launched from Python passed from a clean source copy. The parity test compared the reserved queue, selected queue, job, slot number and wait on every slot across 28 queue pairs and two policies. All 56 scenarios matched. The build and run used an ARM64 macOS host. Standalone OS boot still requires a separate test. [Acceptance output](kanit/yerel-model-003/kabul.txt)
+
+## 5 December 2026 · Timing Rust and Python scheduling decisions
+
+**Question.** How do the costs of queue selection, generating a reason and logging each decision vary across the two languages? We expected the timing ratio to narrow as logging took a larger share of the work.
+
+The host was an Apple M5 running CPython 3.15.2 and Rust 1.100.0 with an optimized `release` build. The same 150,000 fixed-seed inputs covered two policies and three valid queue states. The inputs were in memory before timing began. Each scenario had one warm-up pair followed by 12 measured pairs in alternating order. The experiment was run twice. The table reports median wall-clock time for 150,000 decisions across 24 samples per language. Compilation, process startup, input loading and verification were outside the timed region.
+
+| Scenario | Rust | Python | Python time / Rust time |
+|---|---:|---:|---:|
+| Queue selection | 0.161 ms | 20.17 ms | 125.2 |
+| Selection and the same Turkish reason | 5.09 ms | 25.82 ms | 5.07 |
+| Selection, reason and a file write per line | 295.19 ms | 359.46 ms | 1.22 |
+
+The first row calls Rust's `decide` directly and measures an equivalent selection-only version of the Python reference. The other rows call the existing Python `choose_queue` and generate the same explanation in Rust. The complete output decision sequence from every timed sample matched the Python reference. Each 7,999,462-byte UTF-8 trace in the last row had the same SHA-256 digest. Each line flushed the userspace buffer. The benchmark did not call `fsync`. Rust took less time in all 24 selection pairs and in 21 of the file-writing pairs.
+
+This measures throughput over ready inputs. Interrupt response time, battery consumption and OS boot time each require a separate measurement. Reproduce from the repository root with `python3 kanit/rust-python-zaman-001/bench.py`. [Benchmark driver](kanit/rust-python-zaman-001/bench.py) · [Rust timing loop](crates/scheduler/examples/time_policy.rs) · [First series](kanit/rust-python-zaman-001/ham.json) · [Second series](kanit/rust-python-zaman-001/tekrar.json)

@@ -1,0 +1,337 @@
+{
+  "seed": 2049,
+  "decisions_per_sample": 150000,
+  "warmup_pairs_per_mode": 1,
+  "pairs_per_mode": 12,
+  "input_sha256": "d9254bc039bb5fc3032923d09cbe19619da38b5e9426049d2add955a3c0a080b",
+  "decision_sha256": "59bc32f69aa184ced06634dac8482c57a65013746aa634196208e79417673abf",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "source_commit": "643a58988b6391fe70d267ea0e85c1a5a22dde0a",
+  "cpu": "Apple M5",
+  "modes": {
+    "select": {
+      "pairs_ns": [
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 934833,
+          "python": 20132000
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 25946334,
+          "rust": 195667
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 173000,
+          "python": 24426334
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 20117750,
+          "rust": 150333
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 159750,
+          "python": 24690625
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 27699417,
+          "rust": 167458
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 160875,
+          "python": 20755334
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 20112750,
+          "rust": 145084
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 148959,
+          "python": 24997292
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 20625500,
+          "rust": 157750
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 161500,
+          "python": 19890959
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 19642875,
+          "rust": 171792
+        }
+      ],
+      "median_ns": {
+        "rust": 161187.5,
+        "python": 20690417.0
+      },
+      "ratio_of_medians": 128.3624164404808,
+      "trace_bytes": 0,
+      "trace_sha256": null
+    },
+    "reason": {
+      "pairs_ns": [
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 4633000,
+          "python": 26051792
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 22929416,
+          "rust": 5203625
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 4620709,
+          "python": 23907041
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 25428833,
+          "rust": 5468042
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 4968209,
+          "python": 26113625
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 24261375,
+          "rust": 5112917
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 5106208,
+          "python": 25665792
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 23894375,
+          "rust": 5021375
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 4868125,
+          "python": 24936250
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 26101000,
+          "rust": 4907042
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 4682958,
+          "python": 23683458
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 25801917,
+          "rust": 4717500
+        }
+      ],
+      "median_ns": {
+        "rust": 4937625.5,
+        "python": 25182541.5
+      },
+      "ratio_of_medians": 5.1001319358869965,
+      "trace_bytes": 0,
+      "trace_sha256": null
+    },
+    "log": {
+      "pairs_ns": [
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 258779542,
+          "python": 342209916
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 336204292,
+          "rust": 269676209
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 327386750,
+          "python": 311104875
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 302956875,
+          "rust": 244037042
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 291096375,
+          "python": 341979042
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 348186500,
+          "rust": 272452500
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 257176667,
+          "python": 304847000
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 317045333,
+          "rust": 260681417
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 282045625,
+          "python": 336323583
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 358393250,
+          "rust": 264947208
+        },
+        {
+          "order": [
+            "rust",
+            "python"
+          ],
+          "rust": 278471500,
+          "python": 360534958
+        },
+        {
+          "order": [
+            "python",
+            "rust"
+          ],
+          "python": 311064500,
+          "rust": 378304583
+        }
+      ],
+      "median_ns": {
+        "rust": 271064354.5,
+        "python": 336263937.5
+      },
+      "ratio_of_medians": 1.2405317479690972,
+      "trace_bytes": 7999462,
+      "trace_sha256": "6bced72b57e2dcdb56607d670a1ff7a55d30cee2fbab2e3bca4cfaa9778905fc"
+    }
+  }
+}

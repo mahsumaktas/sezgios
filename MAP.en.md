@@ -5,6 +5,7 @@
 | Topic | Start here | Check |
 |---|---|---|
 | Rust system component, CPU slot selection | [Rust scheduling policy](crates/scheduler/src/lib.rs) · `decide` | [Rust tests](crates/scheduler/tests/policy.rs) · [Python parity test](tests/test_rust_policy.py) |
+| Rust and Python performance, decision and logging costs | [Benchmark driver](kanit/rust-python-zaman-001/bench.py) | [Timing results](GUNLUK.en.md) |
 | CPU scheduling, queues, lending idle slots | [cpu_odunc.py](deneyler/cpu_odunc.py) · `choose_queue` makes the decision and `simulate` applies it | [Scheduler tests](tests/test_cpu_odunc.py) |
 | Fixed A,A,B baseline | [sabit_cpu.py](deneyler/sabit_cpu.py) | [Sample input](girdiler/ornek.json) · [Balanced input](girdiler/dengeli.json) |
 | Running, logging, replaying and verifying an experiment | [kayit.py](kayit.py) · `ana` dispatches commands, `calistir` records a run and `dogrula` verifies it | [Recorder tests](tests/test_kayit.py) |
