@@ -68,18 +68,9 @@ fn note_glyph(ch: u8) -> [u8; 7] {
 
 fn metric(x: u16, name: &[u8], value: u16) {
     label(x, 402, name, 2, TEAL);
-    let digits = [
-        b'0' + (value / 100) as u8,
-        b'0' + (value / 10 % 10) as u8,
-        b'0' + (value % 10) as u8,
-    ];
-    let start = if value >= 100 {
-        0
-    } else if value >= 10 {
-        1
-    } else {
-        2
-    };
+    // Pressure counters saturate at 65535. Three digits would print ':' and
+    // other non-digits once the value reached 1000.
+    let (digits, start) = decimal_digits(value);
     label(
         x + 12 * name.len() as u16 + 8,
         402,

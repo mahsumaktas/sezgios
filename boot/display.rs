@@ -116,6 +116,23 @@ const PAPER: u32 = 0xffffff;
 const TEAL: u32 = 0x126d63;
 const BLUE: u32 = 0x334f78;
 
+/// Decimal text for 0..=65535, without leading zeros. The first byte of the
+/// returned slice is `digits[start]`.
+fn decimal_digits(value: u16) -> ([u8; 5], usize) {
+    let mut digits = [0; 5];
+    let mut rest = value;
+    let mut count = 0;
+    loop {
+        digits[4 - count] = b'0' + (rest % 10) as u8;
+        count += 1;
+        rest /= 10;
+        if rest == 0 {
+            break;
+        }
+    }
+    (digits, 5 - count)
+}
+
 fn rect(x: u16, y: u16, width: u16, height: u16, color: u32) {
     let right = x.saturating_add(width).min(WIDTH);
     let bottom = y.saturating_add(height).min(HEIGHT);
@@ -211,4 +228,24 @@ fn counter(x: u16, value: u8) {
 pub fn draw(a: u8, b: u8) {
     counter(A_X + 24, a);
     counter(B_X + 24, b);
+}
+
+#[cfg(test)]
+mod digit_tests {
+    #[test]
+    fn decimal_covers_one_digit_through_u16_max() {
+        let cases = [
+            (0, "0"),
+            (6, "6"),
+            (59, "59"),
+            (100, "100"),
+            (999, "999"),
+            (1000, "1000"),
+            (65535, "65535"),
+        ];
+        for (value, text) in cases {
+            let (digits, start) = super::decimal_digits(value);
+            assert_eq!(&digits[start..], text.as_bytes(), "{value}");
+        }
+    }
 }
