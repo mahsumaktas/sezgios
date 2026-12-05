@@ -16,9 +16,17 @@ For new development, a local model writes the first code draft. Codex sets accep
 
 Double-click [SezgiOS.command](SezgiOS.command) in Finder on this Mac. Terminal and the 640×480 SezgiOS display open. Click **B EKLE** once to enqueue a job in B. Its count becomes 1. In Terminal, enter `next`. The fixed policy reserves the first slot for empty A, so B waits. Enter `lend`, then `next`. B is selected and the display drops its count to zero. Enter `help` for the commands. To exit, press Ctrl+A in Terminal, release, then press lowercase `x`. Queues live in RAM in this version.
 
+In the same Terminal, enter `save 42`. After `SAVED 42`, exit and reopen the same launcher. Enter `load` to get `VALUE 42`. Before the first save, `load` returns `EMPTY`. The disk holds one decimal integer (0–4294967295). The launcher creates it at `.sezgios/disk.raw` inside this project checkout. [Mac launcher](kanit/arm64-disk-001/mac-baslatici.json)
+
 On a new Mac install QEMU (`brew install qemu`) and the cross-compiler (`sh tools/boot-env.sh`). Use `sh tools/build-boot.sh screen` to build the graphical image and `python3 tools/boot.py run --screen` to open it. For the serial console alone, omit `screen` and `--screen` respectively.
 
 Run `python3 tools/boot.py test` for serial acceptance and `python3 tools/test_screen.py --output target/ekran-001` for graphics and clicks. Choose a new output directory for each graphics run. [Guest screenshot](kanit/arm64-ekran-001/gorsel-002/03-pointer-b.png) · [Graphics run](kanit/arm64-ekran-001/gorsel-002/report.json) · [Serial run](kanit/arm64-ilk-001/seri-001/report.json)
+
+After building the serial and graphical images, run disk acceptance with a fresh output directory. The test creates temporary disks. [Disk acceptance record](kanit/arm64-disk-001/vm-01/report.json)
+
+```sh
+python3 tools/test_disk.py --screen --output target/disk-001
+```
 
 ## First example
 

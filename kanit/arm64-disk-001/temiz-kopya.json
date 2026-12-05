@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-05T01:31:29.351457+00:00",
+  "source": "fresh checkout of staged source files",
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "tools/build-boot.sh"
+      ],
+      "exit": 0,
+      "output": "target/sezgi-boot/kernel.elf\n"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/build-boot.sh",
+        "screen"
+      ],
+      "exit": 0,
+      "output": "target/sezgi-boot/screen.elf\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/test_disk.py",
+        "--screen",
+        "--output",
+        "target/disk-clean"
+      ],
+      "exit": 0,
+      "output": "/private<checkout>/target/disk-clean\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_boot_runner.py",
+        "-v"
+      ],
+      "exit": 0,
+      "output": "test_display_normalizes_only_crlf (test_boot_runner.SerialRunnerTest.test_display_normalizes_only_crlf) ... ok\ntest_existing_disk_is_preserved (test_boot_runner.SerialRunnerTest.test_existing_disk_is_preserved) ... ok\ntest_foreign_size_and_symlink_are_preserved (test_boot_runner.SerialRunnerTest.test_foreign_size_and_symlink_are_preserved) ... ok\ntest_guest_record_format_and_failure_cases (test_boot_runner.SerialRunnerTest.test_guest_record_format_and_failure_cases) ... ok\ntest_interactive_keyboard_output_exit_and_restore (test_boot_runner.SerialRunnerTest.test_interactive_keyboard_output_exit_and_restore) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 2.298s\n\nOK\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "output": "\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 2 tests\ntest both_empty_is_idle_even_at_the_largest_index ... ok\ntest lending_a_slot_preserves_the_fixed_cycle ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Compiling sezgi-scheduler v0.1.0 (/private<checkout>/crates/scheduler)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s\n     Running unittests src/lib.rs (target/debug/build/sezgi-scheduler/35fcae3dbf59ae6e/out/sezgi_scheduler-35fcae3dbf59ae6e)\n     Running tests/policy.rs (target/debug/build/sezgi-scheduler/7566b554a115f413/out/policy-7566b554a115f413)\n   Doc-tests sezgi_scheduler\n"
+    }
+  ],
+  "image_hashes": {
+    "kernel.elf": "7bc8779f7c2c9b449d4b0d1e39f5d606276173b79285c6bf6c77e8f6acc6add7",
+    "screen.elf": "667bc1741d300623d3762bb5a763a72f5f8fdf06e396c5f0cfaec8d22cec874f"
+  },
+  "qemu_version": "QEMU emulator version 11.1.4",
+  "qemu_processes": 12,
+  "matching_serial_checks": 41,
+  "whole_disk_matches": 12,
+  "disk_assertions": [
+    {
+      "after": "fresh disk format",
+      "expected_sha256": "0df84d212f2fe973706de0c0a2960abc44d4eb85c6dd759615f4e9fd6e3212a3",
+      "observed_sha256": "0df84d212f2fe973706de0c0a2960abc44d4eb85c6dd759615f4e9fd6e3212a3",
+      "passed": true
+    },
+    {
+      "after": "first save changes only slot 1",
+      "expected_sha256": "c9a44eac999c3bcf7f6c5cc8d05c3f0f6121d7f28e7f8dcad941d3b902a3a2d1",
+      "observed_sha256": "c9a44eac999c3bcf7f6c5cc8d05c3f0f6121d7f28e7f8dcad941d3b902a3a2d1",
+      "passed": true
+    },
+    {
+      "after": "acknowledged save then host QEMU SIGKILL",
+      "expected_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "observed_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "passed": true
+    },
+    {
+      "after": "invalid values leave every byte unchanged",
+      "expected_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "observed_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "passed": true
+    },
+    {
+      "after": "graphical guest reads the same image",
+      "expected_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "observed_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "passed": true
+    },
+    {
+      "after": "third generation replaces older slot only",
+      "expected_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "observed_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "passed": true
+    },
+    {
+      "after": "read-only media unchanged",
+      "expected_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "observed_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "passed": true
+    },
+    {
+      "after": "loading the older valid copy does not modify media",
+      "expected_sha256": "61db1e73cc4cc91c424a7256960c3082afdf204b42e1f8016529099030dca657",
+      "observed_sha256": "61db1e73cc4cc91c424a7256960c3082afdf204b42e1f8016529099030dca657",
+      "passed": true
+    },
+    {
+      "after": "explicit save repairs the damaged slot only",
+      "expected_sha256": "7654009d7603b31490224f1e1f5052803d682b2321bf074df61d588fb5b71a2d",
+      "observed_sha256": "7654009d7603b31490224f1e1f5052803d682b2321bf074df61d588fb5b71a2d",
+      "passed": true
+    },
+    {
+      "after": "unrecoverable data is preserved",
+      "expected_sha256": "9b1001b73dea8375317347e5d718b7fedd52ca44c2facc2f47a8826084382099",
+      "observed_sha256": "9b1001b73dea8375317347e5d718b7fedd52ca44c2facc2f47a8826084382099",
+      "passed": true
+    },
+    {
+      "after": "checksummed future version survives alongside a valid slot",
+      "expected_sha256": "622fb4faf8a224f3b16c2a3c4ce6ff7531e61300ffcc68e19c1d12e24c0e967a",
+      "observed_sha256": "622fb4faf8a224f3b16c2a3c4ce6ff7531e61300ffcc68e19c1d12e24c0e967a",
+      "passed": true
+    },
+    {
+      "after": "foreign header and body are preserved",
+      "expected_sha256": "96cb1cc74023847a51e1e0de02fabe5c97dce486d3b91a000760e69fcc62f1d4",
+      "observed_sha256": "96cb1cc74023847a51e1e0de02fabe5c97dce486d3b91a000760e69fcc62f1d4",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

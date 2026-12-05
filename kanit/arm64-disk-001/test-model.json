@@ -1,0 +1,31 @@
+{
+  "before_model_utc": "2026-12-05T01:24:50.028072+00:00",
+  "expectations": [
+    "Exactly 512 bytes for values zero and max u32; independent oracle uses canonical four-byte CRC.",
+    "A raw file holds only three defined sectors; remaining bytes with sentinels survive writes.",
+    "Two fresh QEMU processes share only a TEMP raw disk. Missing, wrong format, read-only, empty, two corrupt and fallback cases must be distinguished.",
+    "SAVED followed by SIGKILL and new process must preserve acknowledged value."
+  ],
+  "prompt": "Write a tiny Python 3.9 function expected_record(generation,value) -> bytes generating one independent disk-sector oracle. Caller supplies valid u64 generation>=1 and u32 value. Layout exactly magic ASCII SZVALUE1 (8 bytes), generation and value little-endian in 8 and 4 bytes, zeros through byte 507 inclusive, then CRC32 IEEE of bytes 0..507 little endian at bytes 508..511. stdlib only; use zlib and struct. Return only function and imports.",
+  "model": "inkling-unbound",
+  "seed": 211,
+  "temperature": 0,
+  "raw": "import struct\nimport zlib\n\ndef expected_record(generation, value):\n    header = b\"SZVALUE1\" + struct.pack(\"<Q\", generation) + struct.pack(\"<I\", value)\n    body = header + b\"\\x00\" * (508 - len(header))\n    crc = zlib.crc32(body) & 0xFFFFFFFF\n    return body + struct.pack(\"<I\", crc)",
+  "predicted": 112,
+  "review": "Reviewed before execution. The model correctly encoded the little-endian fields and CRC. The installed oracle combines the two integer pack calls and uses ljust; Python 3 zlib.crc32 is already unsigned. QEMU test cases were chosen independently.",
+  "oracle_checks": [
+    {
+      "generation": 1,
+      "value": 0,
+      "crc": "c182bf41",
+      "residue_of_complete_codeword": "2144df1c"
+    },
+    {
+      "generation": 3,
+      "value": 4294967295,
+      "crc": "1f7a2620",
+      "residue_of_complete_codeword": "2144df1c"
+    }
+  ],
+  "negative_control": "vm-00 runs against the step-10 serial image. It booted successfully, then load returned ERR command instead of EMPTY. New-disk initialization passed independently."
+}

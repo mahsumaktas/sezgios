@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-12-05T01:25:19.099325+00:00",
+  "criteria_before_generation": [
+    "empty, +1, spaces, non-decimal bytes, and 4294967296 return None",
+    "0, 007, 42 and 4294967295 succeed",
+    "no heap allocation, no panics"
+  ],
+  "request": "Write only a small safe Rust 2021 no_std function decimal(bytes: &[u8]) -> Option<u32>. Decimal nonempty ASCII digits only, no plus or minus or spaces. Leading zeroes ok. Overflow returns None. No allocations or panic. Use regular readable Rust.",
+  "settings": {
+    "n_predict": 190,
+    "temperature": 0,
+    "seed": 37,
+    "stop": [
+      "<|end_message|>",
+      "<|content_model_end_sampling|>"
+    ]
+  },
+  "model": "inkling-unbound",
+  "response": "fn decimal(bytes: &[u8]) -> Option<u32> {\n    if bytes.is_empty() {\n        return None;\n    }\n\n    let mut value: u32 = 0;\n\n    for &b in bytes {\n        if !b.is_ascii_digit() {\n            return None;\n        }\n\n        let digit = (b - b'0') as u32;\n\n        value = value.checked_mul(10)?.checked_add(digit)?;\n    }\n\n    Some(value)\n}",
+  "review": "Accepted checked decimal accumulation and ASCII digit guards. Used u32::from for the digit. Input remains a fixed UART slice; parse failure occurs before any disk request."
+}

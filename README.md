@@ -16,9 +16,17 @@ Yeni geliştirmelerde ilk kod taslağını yerel model yazar. Codex kabul ölç�
 
 Bu Mac'te Finder'dan [SezgiOS.command](SezgiOS.command) dosyasını çift tıkla. Bir Terminal ve SezgiOS'un 640×480 grafik penceresi açılır. **B EKLE** düğmesine bir kez tıkla. B sayacı 1 olur. Terminal'de `next` yazıp Enter'a bas. Sabit kural ilk sırayı boş A'ya ayırdığı için B bekler. Sonra `lend` ve `next` gir. B seçilir, ekrandaki B sayacı sıfıra iner. `help` tüm komutları gösterir. Çıkmak için Terminal'de Ctrl+A'ya bas, bırak ve küçük `x` tuşuna bas. Kuyruklar bu sürümde RAM'dedir.
 
+Aynı Terminal'de `save 42` gir. `SAVED 42` yanıtını gördükten sonra çıkıp aynı başlatıcıyı yeniden aç. `load` komutu `VALUE 42` döndürür. İlk kayıttan önce yanıt `EMPTY` olur. Tek bir ondalık tamsayı (0–4294967295) saklanır. Başlatıcı diski bu proje kopyasında `.sezgios/disk.raw` yolunda oluşturur. [Mac başlatıcısı](kanit/arm64-disk-001/mac-baslatici.json)
+
 Yeni bir Mac'te QEMU'yu (`brew install qemu`) ve çapraz derleyiciyi (`sh tools/boot-env.sh`) kur. Pencereli imajı kaynak koddan `sh tools/build-boot.sh screen` ile üret, `python3 tools/boot.py run --screen` ile aç. Yalnız seri konsol için aynı iki komutu sırasıyla `screen` ve `--screen` seçeneklerini kaldırarak çalıştır.
 
 Seri kabul testi için `python3 tools/boot.py test`, grafik ve tıklama testi için `python3 tools/test_screen.py --output target/ekran-001` kullan. Grafik testine her defasında yeni bir kayıt klasörü ver. [Gerçek ekran görüntüsü](kanit/arm64-ekran-001/gorsel-002/03-pointer-b.png) · [Grafik deneyi](kanit/arm64-ekran-001/gorsel-002/report.json) · [Seri deneyi](kanit/arm64-ilk-001/seri-001/report.json)
+
+Seri ve grafik imajlarını derledikten sonra disk kabulünü yeni bir çıktı klasörüyle çalıştır. Test geçici diskler oluşturur. [Disk kabul kaydı](kanit/arm64-disk-001/vm-01/report.json)
+
+```sh
+python3 tools/test_disk.py --screen --output target/disk-001
+```
 
 ## İlk örnek
 

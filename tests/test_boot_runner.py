@@ -5,6 +5,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import termios
 import time
 import unittest
@@ -17,6 +18,40 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SerialRunnerTest(unittest.TestCase):
+    def test_guest_record_format_and_failure_cases(self):
+        with tempfile.TemporaryDirectory() as parent:
+            suite = Path(parent) / "storage-cases"
+            subprocess.run(["rustc", "--edition", "2021", "--test", "tests/storage_cases.rs",
+                            "-o", str(suite)], cwd=ROOT, check=True)
+            subprocess.run([str(suite)], check=True, capture_output=True)
+
+    def test_existing_disk_is_preserved(self):
+        with tempfile.TemporaryDirectory() as parent:
+            path = Path(parent) / "state, copy.raw"
+            self.assertEqual(boot.open_store(path), path)
+            self.assertEqual(path.read_bytes(), b"SEZGI-DISK-1".ljust(65536, b"\0"))
+            with path.open("r+b") as output:
+                output.seek(512)
+                output.write(b"existing user record")
+            before = path.read_bytes()
+            with self.assertRaises(FileExistsError):
+                boot.create_store(path)
+            self.assertEqual(boot.open_store(path).read_bytes(), before)
+
+    def test_foreign_size_and_symlink_are_preserved(self):
+        with tempfile.TemporaryDirectory() as parent:
+            path = Path(parent) / "wrong-size.raw"
+            path.write_bytes(b"existing bytes")
+            with self.assertRaises(ValueError):
+                boot.open_store(path)
+            self.assertEqual(path.read_bytes(), b"existing bytes")
+            path = Path(parent) / "sezgi.raw"
+            boot.create_store(path)
+            alias = Path(parent) / "alias.raw"
+            alias.symlink_to(path)
+            with self.assertRaises(ValueError):
+                boot.open_store(alias)
+
     def test_display_normalizes_only_crlf(self):
         self.assertEqual(boot.readable(b""), "")
         self.assertEqual(boot.readable(b"one\r\ntwo\r\x08\x00"), "one\ntwo\r\x08\x00")
@@ -41,7 +76,7 @@ class SerialRunnerTest(unittest.TestCase):
                 data += chunk
             return data
 
-        process = subprocess.Popen([sys.executable, str(ROOT / "tools/boot.py"), "run"],
+        process = subprocess.Popen([sys.executable, str(ROOT / "tools/boot.py"), "run", "--volatile"],
                                    stdin=slave, stdout=slave, stderr=slave, start_new_session=True)
         try:
             self.assertIn(boot.BOOT, through_prompt())

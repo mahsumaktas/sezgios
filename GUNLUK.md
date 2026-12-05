@@ -82,3 +82,9 @@ Rust kodu, sanal ekranın 640×480 pikselini çiziyor. İlk koşuda arka plan, i
 A düğmesinin ilk pikseline yapılan tıklama bir piksel dışarı yuvarlanıyordu. Düzeltme sonrası basılı tutma, boş alan, düğme kenarları ve ardışık basışlar gerçek QEMU girdisiyle sınandı. Son kabulde A/B sayaçları sırasıyla 0/0, 1/0, 1/1, 2/1 oldu. Mac başlatıcısında grafik pencereyle birlikte konsol cevap verdi ve çıkış kısayolu çalıştı. [Kenar düzeltmesi ve ham girdiler](kanit/arm64-ekran-001/pointer-model.json) · [Son grafik koşusu](kanit/arm64-ekran-001/gorsel-002/report.json) · [Mac başlatıcısı](kanit/arm64-ekran-001/mac-pencere.json) · [Seri test tekrarı](kanit/arm64-ekran-001/seri-tekrar/report.json)
 
 Temiz kaynak kopyasında iki imaj yeniden derlendi. İki imajın ve dört ekran görüntüsünün baytları önceki koşuyla eşleşti. Ana makinede 24 Python testi ve 2 Rust politika testi geçti. [Temiz kopya kaydı](kanit/arm64-ekran-001/temiz-kopya.json)
+
+## 5 Aralık 2026 · Sanal diskte ilk kullanıcı değeri
+
+İlk koşuda `load` komutu `ERR command` döndürdü. Yeni imaj 42 değerini yazdı. `SAVED 42` yanıtından sonra QEMU süreci zorla kapatıldı ve yeniden başlatılan konuk `VALUE 42` döndürdü. Kabul testi disk baytlarını bağımsız beklentiyle karşılaştırdı. Mac başlatıcısının ikinci açılışında da değer 42, kuyruk sayaçları 0/0 idi. [İlk koşu](kanit/arm64-disk-001/vm-00/report.json) · [QEMU kabulü](kanit/arm64-disk-001/vm-01/report.json) · [Mac başlatıcısı](kanit/arm64-disk-001/mac-baslatici.json)
+
+Temiz kaynak kopyasında iki imaj yeniden derlendi. 12 QEMU sürecinde 41 seri konsol beklentisi ve 12 tam disk karşılaştırması geçti. [Temiz kopya kaydı](kanit/arm64-disk-001/temiz-kopya.json)

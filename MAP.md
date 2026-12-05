@@ -6,6 +6,8 @@
 |---|---|---|
 | ARM64 açılışı, klavye, konsol | [Giriş](boot/start.S) · [Rust ana döngüsü](boot/main.rs) · [Satır ve komutlar](boot/console.rs) · [PL011](boot/uart.rs) | [Derleme](tools/build-boot.sh) · [Sanal kart testi](tools/boot.py) · [Beklenen ve gözlenen](kanit/arm64-ilk-001/seri-001/report.json) |
 | Ekrandaki sayaç, fare, çift tıklayarak açılış | [Ekran](boot/display.rs) · [Piksel yazısı](boot/font.rs) · [Tablet girdisi](boot/pointer.rs) · [Mac başlatıcısı](SezgiOS.command) | [Ekran ve tıklama testi](tools/test_screen.py) · [Mac pencere deneyi](kanit/arm64-ekran-001/mac-pencere.json) |
+| Sanal diske erişim | [Virtio blok sürücüsü](boot/block.rs) · `Block::probe` | [QEMU disk testi](tools/test_disk.py) |
+| Kalıcı kayıt biçimi ve komutlar | [Kayıt seçimi ve yazma](boot/store.rs) · `load`, `save` · [Konsol giriş ve yanıtları](boot/disk_commands.rs) | [Sektör hata testleri](tests/storage_cases.rs) · [Tasarım kararı](kararlar/0004-kalici-deger.md) |
 | Rust belgeleri, sürüm farkları, çevrimdışı arama | [Rust kılavuzu](rust-kaynaklari/README.md) | [Belge okuyucu](rust-kaynaklari/oku.py) · [Kurulum](rust-kaynaklari/hazirla.py) · [Okuyucu testi](tests/test_rust_lookup.py) |
 | Rust sistem bileşeni, CPU dilimi seçimi | [Rust zamanlama politikası](crates/scheduler/src/lib.rs) · `decide` | [Rust testleri](crates/scheduler/tests/policy.rs) · [Python ile karşılaştırma](tests/test_rust_policy.py) |
 | Rust ve Python performansı, karar ve kayıt maliyeti | [Ölçüm kodu](kanit/rust-python-zaman-001/bench.py) | [Ölçüm sonuçları](GUNLUK.md) |

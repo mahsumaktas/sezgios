@@ -5,6 +5,7 @@ import json
 import os
 import select
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -18,19 +19,53 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KERNEL = ROOT / "target/sezgi-boot/kernel.elf"
 SCREEN = ROOT / "target/sezgi-boot/screen.elf"
+USER_DISK = ROOT / ".sezgios" / "disk.raw"
+DISK_SIZE = 64 * 1024
 PROMPT = b"sezgi> "
 BOOT = b"SEZGI BOOT 1\r\n" + PROMPT
 DEADLINE = 8
 
 
-def qemu_command(binary, image, interactive=False, graphical=False, window=False):
+def create_store(path):
+    """Publish a fully initialized raw image without replacing an existing file."""
+    path = Path(path)
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent) as staged:
+        staged.write(b"SEZGI-DISK-1")
+        staged.truncate(DISK_SIZE)
+        staged.flush()
+        os.fsync(staged.fileno())
+        os.link(staged.name, path)
+
+
+def open_store(path):
+    path = Path(path).absolute()
+    if not path.exists():
+        try:
+            create_store(path)
+        except FileExistsError:
+            pass  # Another launcher published its completed image first.
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_size != DISK_SIZE:
+        raise ValueError(f"Expected a regular {DISK_SIZE}-byte SezgiOS image: {path}")
+    return path
+
+
+def qemu_command(binary, image, interactive=False, graphical=False, window=False,
+                 disk=None, readonly=False):
     command = [binary, "-no-user-config", "-nodefaults", "-machine", "virt-10.0",
                "-cpu", "cortex-a53", "-accel", "tcg", "-m", "128M", "-smp", "1",
                "-nic", "none", "-monitor", "none",
                "-serial", "mon:stdio" if interactive else "stdio", "-kernel", str(image)]
+    if graphical or disk is not None:
+        command.extend(["-global", "virtio-mmio.force-legacy=false"])
     if graphical:
-        command.extend(["-name", "SezgiOS", "-global", "virtio-mmio.force-legacy=false",
-                        "-device", "ramfb", "-device", "virtio-tablet-device"])
+        command.extend(["-name", "SezgiOS", "-device", "ramfb", "-device", "virtio-tablet-device"])
+    if disk is not None:
+        node = {"driver": "raw", "node-name": "sezgi-store", "read-only": readonly,
+                "file": {"driver": "file", "filename": str(Path(disk).absolute())}}
+        command.extend(["-blockdev", json.dumps(node),
+                        "-device", "virtio-blk-device,drive=sezgi-store,write-cache=on"])
     if not window:
         command.extend(["-display", "none"])
     elif sys.platform == "darwin":
@@ -113,7 +148,7 @@ def smoke(binary, folder, scenarios):
     command = qemu_command(binary, KERNEL)
     with guest(command, folder, "console", scenarios) as vm:
         vm.check("boot", BOOT)
-        vm.check("help CRLF", b"help\r\nhelp ping a b next fixed lend status\r\n" + PROMPT, b"help\r\n")
+        vm.check("help CRLF", b"help\r\nhelp ping a b next fixed lend status save N load\r\n" + PROMPT, b"help\r\n")
         vm.line("ping", "pong")
         for erase in (b"\x08", b"\x7f"):
             vm.check("edit " + erase.hex(), b"pinq\x08 \x08g\r\npong\r\n" + PROMPT, b"pinq" + erase + b"g\r")
@@ -185,10 +220,10 @@ def run_tests(binary, folder):
     print("All serial checks passed.")
 
 
-def run_interactive(binary, graphical=False):
+def run_interactive(binary, graphical=False, disk=None):
     print("SezgiOS: Ctrl+A, then x to quit QEMU.", file=sys.stderr, flush=True)
     command = qemu_command(binary, SCREEN if graphical else KERNEL, interactive=True,
-                           graphical=graphical, window=graphical)
+                           graphical=graphical, window=graphical, disk=disk)
     if not sys.stdout.isatty():
         os.execv(binary, command)
     fd = sys.stdout.fileno()
@@ -208,6 +243,10 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     run = sub.add_parser("run", help="open console; quit with Ctrl+A then x")
     run.add_argument("--screen", action="store_true", help="also open the guest display window")
+    storage = run.add_mutually_exclusive_group()
+    storage.add_argument("--disk", type=Path, default=USER_DISK,
+                         help="persistent SezgiOS image (default: .sezgios/disk.raw)")
+    storage.add_argument("--volatile", action="store_true", help="run without a disk")
     test = sub.add_parser("test", help="run bounded serial checks on fresh QEMU guests")
     test.add_argument("--output", type=Path, help="new directory for raw logs and report.json")
     args = parser.parse_args()
@@ -218,12 +257,13 @@ def main():
         parser.exit(1, f"Missing kernel. Run: sh tools/build-boot.sh{variant}\n")
     if not binary:
         parser.exit(1, "Missing qemu-system-aarch64. Install QEMU (macOS: brew install qemu).\n")
-    if args.action == "run":
-        parser.exit(run_interactive(binary, graphical))
     try:
+        if args.action == "run":
+            disk = None if args.volatile else open_store(args.disk)
+            parser.exit(run_interactive(binary, graphical, disk))
         run_tests(binary, args.output)
     except (OSError, ValueError, EOFError, subprocess.SubprocessError) as error:
-        parser.exit(1, f"Serial test failed: {error}\n")
+        parser.exit(1, f"SezgiOS {args.action} failed: {error}\n")
 
 
 if __name__ == "__main__":

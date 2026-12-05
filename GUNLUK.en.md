@@ -82,3 +82,9 @@ Rust code draws the 640×480 guest display. The first run checked the background
 A click on the first pixel of the A button rounded one pixel outside it. After the fix, real QEMU input exercised held presses, blank areas, button edges and repeated clicks. Final acceptance observed A/B counts 0/0, 1/0, 1/1 and 2/1. The Mac launcher opened the graphical configuration with a responding console and a working exit shortcut. [Boundary fix and raw inputs](kanit/arm64-ekran-001/pointer-model.json) · [Final graphics run](kanit/arm64-ekran-001/gorsel-002/report.json) · [Mac launcher](kanit/arm64-ekran-001/mac-pencere.json) · [Repeated serial tests](kanit/arm64-ekran-001/seri-tekrar/report.json)
 
 A clean source checkout reproduced both images and all four screenshots byte for byte. The host also passed 24 Python tests and two Rust policy tests. [Clean checkout record](kanit/arm64-ekran-001/temiz-kopya.json)
+
+## 5 December 2026 · First user value on the virtual disk
+
+In the first run, `load` returned `ERR command`. The new image saved 42. After `SAVED 42`, the test killed QEMU and the restarted guest returned `VALUE 42`. The acceptance test compared the disk bytes against an independent expectation. On the second Mac launcher run the value was also 42 and the queues were 0/0. [First run](kanit/arm64-disk-001/vm-00/report.json) · [QEMU acceptance](kanit/arm64-disk-001/vm-01/report.json) · [Mac launcher](kanit/arm64-disk-001/mac-baslatici.json)
+
+A clean checkout rebuilt both images. Across 12 QEMU processes, 41 serial console checks and 12 whole-disk comparisons passed. [Clean checkout record](kanit/arm64-disk-001/temiz-kopya.json)

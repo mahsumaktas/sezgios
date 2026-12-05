@@ -1,3 +1,4 @@
+use crate::{disk_commands, store::Sectors};
 use core::fmt::{self, Write};
 use sezgi_scheduler::{decide, Policy, Queue};
 
@@ -95,10 +96,18 @@ impl Console {
         false
     }
 
-    pub fn execute(&mut self, command: &[u8], out: &mut impl Write) -> fmt::Result {
+    pub fn execute(
+        &mut self,
+        command: &[u8],
+        disk: Option<&mut impl Sectors>,
+        out: &mut impl Write,
+    ) -> fmt::Result {
         match command {
             b"" => Ok(()),
-            b"help" => out.write_str("help ping a b next fixed lend status\r\n"),
+            b"help" => out.write_str("help ping a b next fixed lend status save N load\r\n"),
+            b"load" => disk_commands::load(disk, out),
+            b"save" => out.write_str("ERR value\r\n"),
+            line if line.starts_with(b"save ") => disk_commands::save(disk, &line[5..], out),
             b"ping" => out.write_str("pong\r\n"),
             b"a" | b"b" => {
                 let queue = if command == b"a" { Queue::A } else { Queue::B };

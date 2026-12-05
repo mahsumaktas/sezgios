@@ -1,0 +1,8 @@
+SEZGI BOOT 1
+sezgi> load
+EMPTY
+sezgi> save 0
+SAVED 0
+sezgi> load
+VALUE 0
+sezgi> 

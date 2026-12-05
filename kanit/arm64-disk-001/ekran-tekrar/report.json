@@ -1,0 +1,405 @@
+{
+  "started_utc": "2026-12-05T01:28:24.033398+00:00",
+  "passed": true,
+  "frames": [
+    {
+      "file": "01-boot.png",
+      "width": 640,
+      "height": 480,
+      "rgb_sha256": "fba3460c5a01ebdad08367da27cb197a550df5d7c3a4faed4809d702a1ffcaab",
+      "sample_rgb": {
+        "20,20": "152838",
+        "20,440": "f2f3ed",
+        "60,320": "126d63",
+        "346,320": "334f78"
+      },
+      "expected_counts": [
+        0,
+        0
+      ],
+      "sampled_glyph_rows": [
+        [
+          14,
+          17,
+          19,
+          21,
+          25,
+          17,
+          14
+        ],
+        [
+          14,
+          17,
+          19,
+          21,
+          25,
+          17,
+          14
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "file": "02-serial-a.png",
+      "width": 640,
+      "height": 480,
+      "rgb_sha256": "986e67687fb1a298ba7fd82ce4c29f3dc659528273f2948b5aa49bb48710d4d5",
+      "sample_rgb": {
+        "20,20": "152838",
+        "20,440": "f2f3ed",
+        "60,320": "126d63",
+        "346,320": "334f78"
+      },
+      "expected_counts": [
+        1,
+        0
+      ],
+      "sampled_glyph_rows": [
+        [
+          4,
+          12,
+          4,
+          4,
+          4,
+          4,
+          14
+        ],
+        [
+          14,
+          17,
+          19,
+          21,
+          25,
+          17,
+          14
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "file": "03-pointer-b.png",
+      "width": 640,
+      "height": 480,
+      "rgb_sha256": "f7b4a17dffe017558e97bd626f12c4012e1391b62e6900b1e7fedd3d139c262c",
+      "sample_rgb": {
+        "20,20": "152838",
+        "20,440": "f2f3ed",
+        "60,320": "126d63",
+        "346,320": "334f78"
+      },
+      "expected_counts": [
+        1,
+        1
+      ],
+      "sampled_glyph_rows": [
+        [
+          4,
+          12,
+          4,
+          4,
+          4,
+          4,
+          14
+        ],
+        [
+          4,
+          12,
+          4,
+          4,
+          4,
+          4,
+          14
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "file": "04-pointer-a.png",
+      "width": 640,
+      "height": 480,
+      "rgb_sha256": "f5a37d107c4c7edf9cd098897c47e960e664fe888736f3a7134db5bb1d5d12fc",
+      "sample_rgb": {
+        "20,20": "152838",
+        "20,440": "f2f3ed",
+        "60,320": "126d63",
+        "346,320": "334f78"
+      },
+      "expected_counts": [
+        2,
+        1
+      ],
+      "sampled_glyph_rows": [
+        [
+          14,
+          17,
+          1,
+          2,
+          4,
+          8,
+          31
+        ],
+        [
+          4,
+          12,
+          4,
+          4,
+          4,
+          4,
+          14
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "pointer": [
+    {
+      "x": 463,
+      "y": 348,
+      "pressed": true,
+      "qmp_events": [
+        {
+          "type": "abs",
+          "data": {
+            "axis": "x",
+            "value": 23742
+          }
+        },
+        {
+          "type": "abs",
+          "data": {
+            "axis": "y",
+            "value": 23806
+          }
+        },
+        {
+          "type": "btn",
+          "data": {
+            "button": "left",
+            "down": true
+          }
+        }
+      ]
+    },
+    {
+      "x": 463,
+      "y": 348,
+      "pressed": false,
+      "qmp_events": [
+        {
+          "type": "abs",
+          "data": {
+            "axis": "x",
+            "value": 23742
+          }
+        },
+        {
+          "type": "abs",
+          "data": {
+            "axis": "y",
+            "value": 23806
+          }
+        },
+        {
+          "type": "btn",
+          "data": {
+            "button": "left",
+            "down": false
+          }
+        }
+      ]
+    },
+    {
+      "x": 320,
+      "y": 410,
+      "pressed": true,
+      "qmp_events": [
+        {
+          "type": "abs",
+          "data": {
+            "axis": "x",
+            "value": 16409
+          }
+        },
+        {
+          "type": "abs",
+          "data": {
+            "axis": "y",
+            "value": 28047
+          }
+        },
+        {
+          "type": "btn",
+          "data": {
+            "button": "left",
+            "down": true
+          }
+        }
+      ]
+    },
+    {
+      "x": 320,
+      "y": 410,
+      "pressed": false,
+      "qmp_events": [
+        {
+          "type": "abs",
+          "data": {
+            "axis": "x",
+            "value": 16409
+          }
+        },
+        {
+          "type": "abs",
+          "data": {
+            "axis": "y",
+            "value": 28047
+          }
+        },
+        {
+          "type": "btn",
+          "data": {
+            "button": "left",
+            "down": false
+          }
+        }
+      ]
+    },
+    {
+      "x": 177,
+      "y": 348,
+      "pressed": true,
+      "qmp_events": [
+        {
+          "type": "abs",
+          "data": {
+            "axis": "x",
+            "value": 9076
+          }
+        },
+        {
+          "type": "abs",
+          "data": {
+            "axis": "y",
+            "value": 23806
+          }
+        },
+        {
+          "type": "btn",
+          "data": {
+            "button": "left",
+            "down": true
+          }
+        }
+      ]
+    },
+    {
+      "x": 177,
+      "y": 348,
+      "pressed": false,
+      "qmp_events": [
+        {
+          "type": "abs",
+          "data": {
+            "axis": "x",
+            "value": 9076
+          }
+        },
+        {
+          "type": "abs",
+          "data": {
+            "axis": "y",
+            "value": 23806
+          }
+        },
+        {
+          "type": "btn",
+          "data": {
+            "button": "left",
+            "down": false
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "screen",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/screen.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-name",
+        "SezgiOS",
+        "-device",
+        "ramfb",
+        "-device",
+        "virtio-tablet-device",
+        "-display",
+        "none",
+        "-qmp",
+        "unix:/tmp/sezgi-qmp-g0v2aoz8/monitor,server=on,wait=off"
+      ],
+      "checks": [
+        {
+          "name": "screen boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "a",
+          "input_hex": "610a",
+          "expected": "a\nA=1 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "a\nA=1 B=0\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=1 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=1 B=1\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=2 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=2 B=1\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "qemu_version": "QEMU emulator version 11.1.4",
+  "kernel_sha256": "667bc1741d300623d3762bb5a763a72f5f8fdf06e396c5f0cfaec8d22cec874f",
+  "finished_utc": "2026-12-05T01:28:24.138960+00:00"
+}

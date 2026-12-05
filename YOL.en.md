@@ -25,4 +25,4 @@ The first user exercise is to open a virtual ARM64 board on the MacBook and oper
 
 Steps 1–7 deliver the interactive console. The later sequence can change with the evidence. The log identifies the latest verified step and the hardware used.
 
-On 5 December 2026 steps 1–10 passed on the virtual board. The checks read the numbers from the displayed pixels. Pointer input arrived via a separate virtual tablet. The next small experiment is step 11, reading one saved value after restart. [Serial evidence](kanit/arm64-ilk-001/seri-001/report.json) · [Graphics evidence](kanit/arm64-ekran-001/gorsel-002/report.json)
+On 5 December 2026 steps 1–11 passed on the virtual board. In step 11 the guest recovered the saved value after restarting QEMU. Step 12 comes next with a timer interrupt and two execution contexts. [Serial evidence](kanit/arm64-ilk-001/seri-001/report.json) · [Graphics evidence](kanit/arm64-ekran-001/gorsel-002/report.json) · [QEMU acceptance](kanit/arm64-disk-001/vm-01/report.json)

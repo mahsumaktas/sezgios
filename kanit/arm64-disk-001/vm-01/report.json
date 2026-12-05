@@ -1,0 +1,816 @@
+{
+  "started_utc": "2026-12-05T01:26:50.143419+00:00",
+  "passed": true,
+  "disk_size": 65536,
+  "disk_checks": [
+    {
+      "after": "fresh disk format",
+      "expected_sha256": "0df84d212f2fe973706de0c0a2960abc44d4eb85c6dd759615f4e9fd6e3212a3",
+      "observed_sha256": "0df84d212f2fe973706de0c0a2960abc44d4eb85c6dd759615f4e9fd6e3212a3",
+      "passed": true
+    },
+    {
+      "after": "first save changes only slot 1",
+      "expected_sha256": "c9a44eac999c3bcf7f6c5cc8d05c3f0f6121d7f28e7f8dcad941d3b902a3a2d1",
+      "observed_sha256": "c9a44eac999c3bcf7f6c5cc8d05c3f0f6121d7f28e7f8dcad941d3b902a3a2d1",
+      "passed": true
+    },
+    {
+      "after": "acknowledged save then host QEMU SIGKILL",
+      "expected_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "observed_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "passed": true
+    },
+    {
+      "after": "invalid values leave every byte unchanged",
+      "expected_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "observed_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "passed": true
+    },
+    {
+      "after": "graphical guest reads the same image",
+      "expected_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "observed_sha256": "5fe82f166ca90554b98a7f2e1d59bb2bfd81ed6644244e390e3aba1fed9b08ee",
+      "passed": true
+    },
+    {
+      "after": "third generation replaces older slot only",
+      "expected_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "observed_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "passed": true
+    },
+    {
+      "after": "read-only media unchanged",
+      "expected_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "observed_sha256": "fa8225a65064a3ee74bcbb36ee89612f83473b530ea359278bfd308be6282e42",
+      "passed": true
+    },
+    {
+      "after": "loading the older valid copy does not modify media",
+      "expected_sha256": "61db1e73cc4cc91c424a7256960c3082afdf204b42e1f8016529099030dca657",
+      "observed_sha256": "61db1e73cc4cc91c424a7256960c3082afdf204b42e1f8016529099030dca657",
+      "passed": true
+    },
+    {
+      "after": "explicit save repairs the damaged slot only",
+      "expected_sha256": "7654009d7603b31490224f1e1f5052803d682b2321bf074df61d588fb5b71a2d",
+      "observed_sha256": "7654009d7603b31490224f1e1f5052803d682b2321bf074df61d588fb5b71a2d",
+      "passed": true
+    },
+    {
+      "after": "unrecoverable data is preserved",
+      "expected_sha256": "9b1001b73dea8375317347e5d718b7fedd52ca44c2facc2f47a8826084382099",
+      "observed_sha256": "9b1001b73dea8375317347e5d718b7fedd52ca44c2facc2f47a8826084382099",
+      "passed": true
+    },
+    {
+      "after": "checksummed future version survives alongside a valid slot",
+      "expected_sha256": "622fb4faf8a224f3b16c2a3c4ce6ff7531e61300ffcc68e19c1d12e24c0e967a",
+      "observed_sha256": "622fb4faf8a224f3b16c2a3c4ce6ff7531e61300ffcc68e19c1d12e24c0e967a",
+      "passed": true
+    },
+    {
+      "after": "foreign header and body are preserved",
+      "expected_sha256": "96cb1cc74023847a51e1e0de02fabe5c97dce486d3b91a000760e69fcc62f1d4",
+      "observed_sha256": "96cb1cc74023847a51e1e0de02fabe5c97dce486d3b91a000760e69fcc62f1d4",
+      "passed": true
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "empty",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nEMPTY\nsezgi> ",
+          "passed": true,
+          "observed": "load\nEMPTY\nsezgi> "
+        },
+        {
+          "name": "save 0",
+          "input_hex": "7361766520300a",
+          "expected": "save 0\nSAVED 0\nsezgi> ",
+          "passed": true,
+          "observed": "save 0\nSAVED 0\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 0\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 0\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "acknowledged-kill",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 0\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 0\nsezgi> "
+        },
+        {
+          "name": "save 42",
+          "input_hex": "736176652034320a",
+          "expected": "save 42\nSAVED 42\nsezgi> ",
+          "passed": true,
+          "observed": "save 42\nSAVED 42\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": -9
+    },
+    {
+      "name": "cold-after-kill",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 42\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 42\nsezgi> "
+        },
+        {
+          "name": "save -1",
+          "input_hex": "73617665202d310a",
+          "expected": "save -1\nERR value\nsezgi> ",
+          "passed": true,
+          "observed": "save -1\nERR value\nsezgi> "
+        },
+        {
+          "name": "save 4294967296",
+          "input_hex": "7361766520343239343936373239360a",
+          "expected": "save 4294967296\nERR value\nsezgi> ",
+          "passed": true,
+          "observed": "save 4294967296\nERR value\nsezgi> "
+        },
+        {
+          "name": "save xyz",
+          "input_hex": "736176652078797a0a",
+          "expected": "save xyz\nERR value\nsezgi> ",
+          "passed": true,
+          "observed": "save xyz\nERR value\nsezgi> "
+        },
+        {
+          "name": "save",
+          "input_hex": "736176650a",
+          "expected": "save\nERR value\nsezgi> ",
+          "passed": true,
+          "observed": "save\nERR value\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 42\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 42\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "screen-and-tablet",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/screen.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-name",
+        "SezgiOS",
+        "-device",
+        "ramfb",
+        "-device",
+        "virtio-tablet-device",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 42\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 42\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "replace-older",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "save 4294967295",
+          "input_hex": "7361766520343239343936373239350a",
+          "expected": "save 4294967295\nSAVED 4294967295\nsezgi> ",
+          "passed": true,
+          "observed": "save 4294967295\nSAVED 4294967295\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 4294967295\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 4294967295\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "read-only",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": true, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 4294967295\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 4294967295\nsezgi> "
+        },
+        {
+          "name": "save 9",
+          "input_hex": "7361766520390a",
+          "expected": "save 9\nERR disk\nsezgi> ",
+          "passed": true,
+          "observed": "save 9\nERR disk\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "one-corrupt",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 42\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 42\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "repair",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "save 9",
+          "input_hex": "7361766520390a",
+          "expected": "save 9\nSAVED 9\nsezgi> ",
+          "passed": true,
+          "observed": "save 9\nSAVED 9\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "both-corrupt",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nERR corrupt\nsezgi> ",
+          "passed": true,
+          "observed": "load\nERR corrupt\nsezgi> "
+        },
+        {
+          "name": "save 7",
+          "input_hex": "7361766520370a",
+          "expected": "save 7\nERR corrupt\nsezgi> ",
+          "passed": true,
+          "observed": "save 7\nERR corrupt\nsezgi> "
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "future-record",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nERR format\nsezgi> ",
+          "passed": true,
+          "observed": "load\nERR format\nsezgi> "
+        },
+        {
+          "name": "save 7",
+          "input_hex": "7361766520370a",
+          "expected": "save 7\nERR format\nsezgi> ",
+          "passed": true,
+          "observed": "save 7\nERR format\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "unknown-header",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-3al44uts/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nERR format\nsezgi> ",
+          "passed": true,
+          "observed": "load\nERR format\nsezgi> "
+        },
+        {
+          "name": "save 7",
+          "input_hex": "7361766520370a",
+          "expected": "save 7\nERR format\nsezgi> ",
+          "passed": true,
+          "observed": "save 7\nERR format\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "absent",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nERR disk\nsezgi> ",
+          "passed": true,
+          "observed": "load\nERR disk\nsezgi> "
+        },
+        {
+          "name": "save 7",
+          "input_hex": "7361766520370a",
+          "expected": "save 7\nERR disk\nsezgi> ",
+          "passed": true,
+          "observed": "save 7\nERR disk\nsezgi> "
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "qemu_version": "QEMU emulator version 11.1.4",
+  "kernel_sha256": "7bc8779f7c2c9b449d4b0d1e39f5d606276173b79285c6bf6c77e8f6acc6add7",
+  "screen_sha256": "667bc1741d300623d3762bb5a763a72f5f8fdf06e396c5f0cfaec8d22cec874f",
+  "finished_utc": "2026-12-05T01:26:50.522680+00:00"
+}

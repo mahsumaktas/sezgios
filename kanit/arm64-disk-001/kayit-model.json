@@ -1,0 +1,80 @@
+{
+  "date_utc": "2026-12-05T01:24:41.679241+00:00",
+  "model": "inkling-unbound",
+  "criteria_before_generation": [
+    "empty CRC=0, 123456789 CRC=0xcbf43926, 508 zero bytes matches Python zlib",
+    "fresh tagged disk empty; save u32 min/max alternates and preserves previous",
+    "padding, CRC, generation parity, equal/gapped records, foreign header/slot version, newest corrupt with valid previous, no valid record",
+    "flush error and failed readback report failure, older slot stays intact; no writes before validation/reference rollback"
+  ],
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement only a Rust no_std edition-2021 fn crc32(bytes: &[u8]) -> u32, standard reflected CRC-32/ISO-HDLC as used by zlib. No tables, heap, dependencies, unsafe, wrapper or Markdown. Keep loops readable. Show only the function."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "none"
+    }
+  },
+  "settings": {
+    "temperature": 0,
+    "seed": 47,
+    "n_predict": 250,
+    "stop": [
+      "<|end_message|>",
+      "<|content_model_end_sampling|>"
+    ]
+  },
+  "raw_response": "fn crc32(bytes: &[u8]) -> u32 {\n    let mut crc: u32 = 0xFFFF_FFFF;\n    for &byte in bytes {\n        crc ^= byte as u32;\n        for _ in 0..8 {\n            let mask = (crc & 1).wrapping_neg();\n            crc = (crc >> 1) ^ (0xEDB8_8320 & mask);\n        }\n    }\n    !crc\n}",
+  "review_before_running": "Read the model CRC implementation. It uses zero-allocation reflected IEEE polynomial 0xEDB88320, all-ones initialization and final inversion. Accepted unchanged. Codex authored the disk header check, guarded alternating record selection, flush/read-back logic, and tests.",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "<tmp>/crc.rs",
+        "-o",
+        "<tmp>/crc"
+      ],
+      "code": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "argv": [
+        "<tmp>/crc"
+      ],
+      "code": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "--test",
+        "tests/storage_cases.rs",
+        "-o",
+        "<tmp>/store-tests"
+      ],
+      "code": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "argv": [
+        "<tmp>/store-tests",
+        "--test-threads=1"
+      ],
+      "code": 0,
+      "out": "\nrunning 6 tests\ntest damage_no_valid_copy_and_ambiguous_generations_are_refused ... ok\ntest empty_disk_and_three_alternating_writes ... ok\ntest every_byte_of_latest_slot_is_covered_and_recovery_keeps_previous ... ok\ntest generation_exhaustion_preserves_data ... ok\ntest header_foreign_valid_version_and_unknown_padding_are_not_initialized ... ok\ntest read_write_flush_and_readback_failures_are_reported ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n",
+      "err": ""
+    }
+  ],
+  "passed": true,
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)"
+}

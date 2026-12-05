@@ -1,0 +1,14 @@
+SEZGI BOOT 1
+sezgi> load
+VALUE 42
+sezgi> save -1
+ERR value
+sezgi> save 4294967296
+ERR value
+sezgi> save xyz
+ERR value
+sezgi> save
+ERR value
+sezgi> load
+VALUE 42
+sezgi> 

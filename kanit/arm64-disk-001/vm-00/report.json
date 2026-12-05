@@ -1,0 +1,70 @@
+{
+  "started_utc": "2026-12-05T01:25:59.125979+00:00",
+  "passed": false,
+  "disk_size": 65536,
+  "disk_checks": [
+    {
+      "after": "fresh disk format",
+      "expected_sha256": "0df84d212f2fe973706de0c0a2960abc44d4eb85c6dd759615f4e9fd6e3212a3",
+      "observed_sha256": "0df84d212f2fe973706de0c0a2960abc44d4eb85c6dd759615f4e9fd6e3212a3",
+      "passed": true
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "empty",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-disk-test-x2kutbej/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nEMPTY\nsezgi> ",
+          "passed": false,
+          "observed": "load\nERR command\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "qemu_version": "QEMU emulator version 11.1.4",
+  "kernel_sha256": "2da211849ce8d48297c437cd64419d78d6fd1ac9661e04ec2e326b29f1beba5c",
+  "error": "load: expected b'load\\r\\nEMPTY\\r\\nsezgi> ', got b'load\\r\\nERR command\\r\\nsezgi> '",
+  "finished_utc": "2026-12-05T01:25:59.189361+00:00"
+}

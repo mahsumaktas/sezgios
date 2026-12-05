@@ -4,11 +4,14 @@
 use core::arch::{asm, global_asm};
 use core::panic::PanicInfo;
 
+mod block;
 mod console;
+mod disk_commands;
 #[cfg(sezgi_screen)]
 mod display;
 #[cfg(sezgi_screen)]
 mod pointer;
+mod store;
 mod uart;
 
 use console::{Console, Event, Line};
@@ -16,11 +19,26 @@ use uart::Uart;
 
 global_asm!(include_str!("start.S"));
 
+impl store::Sectors for block::Block {
+    fn read(&mut self, sector: u64, data: &mut [u8; 512]) -> Result<(), ()> {
+        block::Block::read(self, sector, data)
+    }
+
+    fn write(&mut self, sector: u64, data: &[u8; 512]) -> Result<(), ()> {
+        block::Block::write(self, sector, data)
+    }
+
+    fn flush(&mut self) -> Result<(), ()> {
+        block::Block::flush(self)
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn kernel_main() -> ! {
     let mut uart = Uart::enable();
     let mut line = Line::new();
     let mut console = Console::new();
+    let mut disk = block::Block::probe();
     #[cfg(sezgi_screen)]
     let screen_ready = display::init();
     #[cfg(sezgi_screen)]
@@ -70,7 +88,7 @@ pub extern "C" fn kernel_main() -> ! {
                     uart.text("ERR line\r\n");
                 } else {
                     // The PL011 writer polls until it transmits every byte.
-                    let _ = console.execute(line.value(), &mut uart);
+                    let _ = console.execute(line.value(), disk.as_mut(), &mut uart);
                 }
                 line.clear();
                 uart.text("sezgi> ");

@@ -1,0 +1,39 @@
+{
+  "time_utc": "2026-12-05 01:28:09 UTC",
+  "entry": "./SezgiOS.command (twice on a clean checkout; default disk in that checkout only)",
+  "disk": ".sezgios/disk.raw",
+  "first": {
+    "input": [
+      "load",
+      "save +1",
+      "save  42",
+      "save 00042",
+      "load",
+      "Ctrl+A x"
+    ],
+    "trace": [
+      "target/sezgi-boot/screen.elf\r\nSezgiOS | Terminal: help, save 42, load | Exit / Çıkış: Ctrl+A, x\r\nSezgiOS: Ctrl+A, then x to quit QEMU.\r\nSEZGI BOOT 1\r\nsezgi> ",
+      "load\r\nEMPTY\r\nsezgi> save +1\r\nERR value\r\nsezgi> save  42\r\nERR value\r\nsezgi> save 00042\r\nSAVED 42\r\nsezgi> load\r\nVALUE 42\r\nsezgi> ",
+      "QEMU: Terminated\n\r"
+    ],
+    "exit": 0
+  },
+  "second_writer": {
+    "expected": "refused by QEMU file locking",
+    "stderr": "qemu-system-aarch64: -device virtio-blk-device,drive=sezgi-store,write-cache=on: Failed to get \"write\" lock\nIs another process using the image [/private/tmp/SezgiOS-disk-kabul-qxp9mnyq/.sezgios/disk.raw]?\n"
+  },
+  "second": {
+    "input": [
+      "load",
+      "status",
+      "Ctrl+A x"
+    ],
+    "trace": [
+      "target/sezgi-boot/screen.elf\r\nSezgiOS | Terminal: help, save 42, load | Exit / Çıkış: Ctrl+A, x\r\nSezgiOS: Ctrl+A, then x to quit QEMU.\r\nSEZGI BOOT 1\r\nsezgi> ",
+      "load\r\nVALUE 42\r\nsezgi> status\r\nA=0 B=0\r\nsezgi> ",
+      "QEMU: Terminated\n\r"
+    ],
+    "exit": 0
+  },
+  "passed": true
+}

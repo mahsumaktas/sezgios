@@ -1,0 +1,44 @@
+SEZGI BOOT 1
+sezgi> help
+help ping a b next fixed lend status save N load
+sezgi> ping
+pong
+sezgi> pinq g
+pong
+sezgi> pinq g
+pong
+sezgi> unknown
+ERR command
+sezgi> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ERR command
+sezgi> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ERR line
+sezgi> status
+A=0 B=0
+sezgi> fixed
+policy=fixed
+sezgi> b
+A=0 B=1
+sezgi> next
+reserved=A selected=-
+sezgi> status
+A=0 B=1
+sezgi> lend
+policy=lend
+sezgi> next
+reserved=A selected=B
+sezgi> next
+reserved=B selected=-
+sezgi> a
+A=1 B=0
+sezgi> b
+A=1 B=1
+sezgi> next
+reserved=A selected=A
+sezgi> next
+reserved=A selected=B
+sezgi> a
+A=1 B=0
+sezgi> status
+A=1 B=0
+sezgi> 
