@@ -1,0 +1,844 @@
+{
+  "target": "SezgiOS 0.1-alpha, 2026-12-05 through 2027-02-04",
+  "production_started": false,
+  "local_evidence": ".sezgios/alfa-prova-cjsnig4k",
+  "queue_validation": {
+    "type": "reference module injection; no model inference in this 35-task dry run",
+    "base": "e5e644c982fdf2908f6d805a7ffb2b10e416c52a",
+    "tip": "588089c5cc9accf4c014cdc21cbd085c70601c34",
+    "status": "complete",
+    "release_test": {
+      "tip": "588089c5cc9accf4c014cdc21cbd085c70601c34",
+      "folder": "surum-jlt8s903",
+      "sha256": "e9461282837f6c3e010d097b58f5be41434b0eee445c03b784c0c6748165d9e8"
+    },
+    "accepted": [
+      {
+        "task": "13a-first-page",
+        "commit": "1e51a70682116ec26ed1528b19d9b20e92069661",
+        "modules": {
+          "boot/first_page.rs": "fe99aac37fd2aa51516f34edbd3ff5fb632ef1953882dc1c492515d71c5a5aab"
+        }
+      },
+      {
+        "task": "13a-page-cursor",
+        "commit": "82ee4232a17010de69a023e66ab8e850c48df654",
+        "modules": {
+          "boot/page_cursor.rs": "a0c3df10a0d2d10a3481834db61ab4c31c3c68659ebd9a126cf1443166b35957"
+        }
+      },
+      {
+        "task": "alpha-note-text",
+        "commit": "4ac6971d5f06af388225d2cdc7510b0bd5217348",
+        "modules": {
+          "boot/note_text.rs": "eca4131f58dcf9bc7d55012797b8d7cee981d1de59680b716fa2626fa3deedfb"
+        }
+      },
+      {
+        "task": "alpha-note-command",
+        "commit": "c9e28757d4b5ec28dcda48e68683d203d714000b",
+        "modules": {
+          "boot/note_command.rs": "76a8f947c0510372dd68e85111aa4ecd5ee43494b0f11b43e8cce98d7121e3b2"
+        }
+      },
+      {
+        "task": "13a-frame-owner",
+        "commit": "faa0562391d21e329a124dcf74279e4df586f9d3",
+        "modules": {
+          "boot/frame_owner.rs": "e62ace5df2bf72d179750e1457a0b1c2bc4ee32de7f38eb270efeb107c1dff5e"
+        }
+      },
+      {
+        "task": "alpha-note-buffer",
+        "commit": "c429d2f8772af9bf58c1b07b613bb4447f6119d1",
+        "modules": {
+          "boot/note_buffer.rs": "f00fb0e66d9bdab2bd2df0e7b84bd7f41c22fd36b9b5663fe1f134424c98ffb0"
+        }
+      },
+      {
+        "task": "monitor-input",
+        "commit": "408420dfb7deb055fa507c89f9e55e5854e8892c",
+        "modules": {
+          "boot/monitor_input.rs": "f73b094b59e6b1eedeb4b905212b4b9b31fc09f993303fcf79803a3386c2743f"
+        }
+      },
+      {
+        "task": "13b-page-offset",
+        "commit": "828125c462acb57c84d004e3f4212e33be00ce89",
+        "modules": {
+          "boot/page_offset.rs": "ff42f99bf4e135b7eccc0d2dcef7e90b999cbde8832ff58b433b5cda9933fc3b"
+        }
+      },
+      {
+        "task": "alpha-note-app",
+        "commit": "2432aace10ca92f70bd838d70e6ab373da314df4",
+        "modules": {
+          "boot/note_app.rs": "d875ec3f880abf6d32a00b6d7c64cff2b9d98aca70ffdecd522c7e04935dccbc"
+        }
+      },
+      {
+        "task": "alpha-note-checksum",
+        "commit": "de9fccd1a74b0248db9264f629b07ce9cd048aac",
+        "modules": {
+          "boot/note_checksum.rs": "5e813fbdaa2a5d05950894e44c36b30c69b2d8d1de1b4600a567700d83ec5337"
+        }
+      },
+      {
+        "task": "monitor-filter",
+        "commit": "d1fbe27ad59ed388c23cf42667b09bb7c1ab0930",
+        "modules": {
+          "boot/monitor_filter.rs": "a55a6cdd2e28c57341a39c0df73baed8b5ddc48687f34219b8767ee745a4fa51"
+        }
+      },
+      {
+        "task": "13b-permissions",
+        "commit": "46b22f19ec88254f54a1fd48d619f6c1a3e3f2cb",
+        "modules": {
+          "boot/page_rights.rs": "4c4c6c6dccae245c487463704d02d7102cd0b8d3a0386f6a7587a5283291fe32"
+        }
+      },
+      {
+        "task": "alpha-note-pack",
+        "commit": "af7be4b60c5851f10543fc120578b0c97207c329",
+        "modules": {
+          "boot/note_pack.rs": "729bad34dbd052e1e5792457e5a881803af3ec3fdbd241331d008767bb12e0f6"
+        }
+      },
+      {
+        "task": "monitor-mode",
+        "commit": "2d5334eba070aa7e264fd4bd63951212f7e801b1",
+        "modules": {
+          "boot/monitor_mode.rs": "2145a464cff559e63158f9bf147ebb69fff4179a0af4dcf15ac3fde9c32992e7"
+        }
+      },
+      {
+        "task": "monitor-budget",
+        "commit": "b9b526af6a4b1164410d9d693feba07db9ec5aa3",
+        "modules": {
+          "boot/monitor_budget.rs": "d7b2413a371a3c56257c49e87c8c108e75b9d7d13b081d1a35a4438fdf174ebd"
+        }
+      },
+      {
+        "task": "svc-permission",
+        "commit": "4e51ae98578877688f608725a00f0588a897fff4",
+        "modules": {
+          "boot/svc_permission.rs": "43a71b1e8b32cdcad69dcb55eec7b1ed9282338b5ddbacdce17efbae91dac161"
+        }
+      },
+      {
+        "task": "alpha-doc-name",
+        "commit": "a92dc659f01ee12eefb6f9a9f483cd8c8016d391",
+        "modules": {
+          "boot/doc_name.rs": "e3da220810a9f67482296130828eaf26b67585f6070c11c6d22a521a2e4a9f55"
+        }
+      },
+      {
+        "task": "13b-fault-account",
+        "commit": "752b2b49ae821f6c4b81bd33e9d9374b5bbbaac9",
+        "modules": {
+          "boot/fault_account.rs": "6b44f9f1ecfe2dc319966970bdebf916c7ea1d1f1968647be9d8404b09c39aa8"
+        }
+      },
+      {
+        "task": "alpha-note-unpack",
+        "commit": "cd23606067a71dbc1fb6d6a177e40eaa8d6ff6df",
+        "modules": {
+          "boot/note_unpack.rs": "051446642d73cbd83036cdc8dce805fa68b59b89f1f0727bd19180125e2b6735"
+        }
+      },
+      {
+        "task": "monitor-metrics",
+        "commit": "ed5f8633797f158979d4e07bbf6fd2919cc33b3d",
+        "modules": {
+          "boot/monitor_metrics.rs": "22af5951cf5a5e5b05be6971993c956ece6b6601b518f49e09b8da9de17f4316"
+        }
+      },
+      {
+        "task": "svc-account",
+        "commit": "57f01e4467ef7df31dbce67785873609e8ec9bfb",
+        "modules": {
+          "boot/svc_account.rs": "1c2be8cbbd8adbffe9b86268bfca17c0a7de57cb5b00cbd155053c764b805bfd"
+        }
+      },
+      {
+        "task": "14-page-budget",
+        "commit": "f962c82633ebc5e4e33738e1b6a22bfdd069f294",
+        "modules": {
+          "boot/page_budget.rs": "e9e7daedc45cc05f39ed435d241f8966885e0dd162140c94b1f4b6d5013015e8"
+        }
+      },
+      {
+        "task": "alpha-note-record",
+        "commit": "1630ebdce37016ece09b3ebe92f3cd002c3c642d",
+        "modules": {
+          "boot/note_record.rs": "f6a94b066c3bf83cf734712e5e481f52c6039a41cb92e96445d5a46fa5b1e4ee"
+        }
+      },
+      {
+        "task": "monitor-baseline",
+        "commit": "537305011b952cc35df0a5a7656a2e6df932d36c",
+        "modules": {
+          "boot/monitor_baseline.rs": "18735347d6ce06b6ba9b1cd8f38f8501db509a10e35ec4899fa568f9acd55849"
+        }
+      },
+      {
+        "task": "alpha-doc-pack",
+        "commit": "ae49ed0b178a8341e4e476b7ee47cfdd8f42b21a",
+        "modules": {
+          "boot/doc_pack.rs": "4c96152137c59c11dc7817ee6fcabd9c4743cfc1e4d2445a38afcb2e00d77e5d"
+        }
+      },
+      {
+        "task": "mmu-page",
+        "commit": "4d2094c82aa322f11b891c6ef827816dc74feab9",
+        "modules": {
+          "boot/mmu_page.rs": "fdaf7d59500084a3eb1bd35d73e1f41f0ff5a80ff3b1ad6f61f0197c4c06151a"
+        }
+      },
+      {
+        "task": "14-pressure-replay",
+        "commit": "f5595d262775b70cf2c8b2777b13d44d7c4264d7",
+        "modules": {
+          "boot/pressure_replay.rs": "9dbc1c7e25e7890d047907b712f40b453d515b95bae05e2bfcaade62fdb1cf00"
+        }
+      },
+      {
+        "task": "monitor-app",
+        "commit": "f40c8bfefd9dd1a6c5762dbf21523288afded05b",
+        "modules": {
+          "boot/monitor_app.rs": "4ba365e85b05da87d4423d636d34d1e9067f1c691e52737589502006aa6cdf6c"
+        }
+      },
+      {
+        "task": "svc-dispatch",
+        "commit": "12c68c02af19ca3cf1218d9d2edfbcd49bbaad3e",
+        "modules": {
+          "boot/svc_dispatch.rs": "e2297fa485101a511f9d57d39fac9d4c9831da4df2032eadff0a5f921a8da872"
+        }
+      },
+      {
+        "task": "alpha-doc-unpack",
+        "commit": "2a709f084527c98d83e9ca5b4bcd79654b755e55",
+        "modules": {
+          "boot/doc_unpack.rs": "f350c51e4a61310d7ecb1368b45ace7e441f025e73748566368ab11521c49937"
+        }
+      },
+      {
+        "task": "13b-model-access",
+        "commit": "104b6c1c8c8806f5fd8d61a3db6ec716b83e9694",
+        "modules": {
+          "boot/model_access.rs": "01d95863ba2da6d8b4bd741d1ca2ce7cf0d1b1371f84eb17e229ee1c111418a6"
+        }
+      },
+      {
+        "task": "monitor-trace",
+        "commit": "883961a18702df58c3260c699a7727f27107a3b9",
+        "modules": {
+          "boot/monitor_trace.rs": "c0f70793ed0f8347713ad72b03635f00353d952aad3a2b438f16f07d21e1a7d9"
+        }
+      },
+      {
+        "task": "alpha-doc-slot",
+        "commit": "ad471b767e2e0bb40740e44305af7ad6c047ae38",
+        "modules": {
+          "boot/doc_slot.rs": "ddbeea36ba32aa804425d0dfd6635d3523afdfc57a89d0f05c8a69db9f76afdc"
+        }
+      },
+      {
+        "task": "mmu-fault",
+        "commit": "226101b0c61cc0ad604dce4664aa1a4c587a0eb5",
+        "modules": {
+          "boot/mmu_fault.rs": "59186840dd63d221e0d91da20d22c166d160e5610601b8caeee076f36e8597c6"
+        }
+      },
+      {
+        "task": "14-compare-replay",
+        "commit": "588089c5cc9accf4c014cdc21cbd085c70601c34",
+        "modules": {
+          "boot/compare_replay.rs": "1b0c0d12f06ac7718c321ab08171299a17ef76543c19178eaefb9f252a26b506"
+        }
+      }
+    ]
+  },
+  "separate_live_model_trial": {
+    "id": "monitor-mode",
+    "architecture": "local Inkling",
+    "development": "local Qwen4",
+    "review": "fresh local Qwen4 sessions",
+    "commit": "782ee962b7c20d67020933e33a7225932d6a4fad",
+    "source_sha256": {
+      "boot/monitor_mode.rs": "37a1ce3c97822eb778c6a998f2b66b0ae1104582c816bf8d70372117551d7b28"
+    },
+    "result": "rustc 1.100.0 (0ef1bc386 2026-11-09)\ntarget aarch64-unknown-none-softfloat\nhost acceptance\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s\ncandidate and contract unit tests\ntest result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest tests::acceptance ... ok\ntest monitor_mode::tests::boundary_36_retains ... ok\ntest monitor_mode::tests::boundary_59_retains ... ok\ntest monitor_mode::tests::enter_constrained_above_upper_threshold ... ok\ntest monitor_mode::tests::enter_constrained_at_upper_threshold ... ok\ntest monitor_mode::tests::leave_constrained_at_lower_threshold ... ok\ntest monitor_mode::tests::leave_constrained_below_lower_threshold ... ok\ntest monitor_mode::tests::retain_false_in_hysteresis_band ... ok\ntest monitor_mode::tests::retain_true_in_hysteresis_band ... ok\ntest monitor_mode::tests::stay_false_below_lower_threshold ... ok\ntest monitor_mode::tests::stay_true_above_upper_threshold ... ok\ntest tests::acceptance ... ok",
+    "role_events": [
+      {
+        "utc": "2026-12-05T15:40:38+00:00",
+        "task": "monitor-mode",
+        "event": "deneme",
+        "detail": "denemeler/monitor-mode/tur-l898jvxd"
+      },
+      {
+        "utc": "2026-12-05T15:40:38+00:00",
+        "task": "monitor-mode",
+        "event": "mimar",
+        "detail": ""
+      },
+      {
+        "utc": "2026-12-05T15:41:25+00:00",
+        "task": "monitor-mode",
+        "event": "gelistirici",
+        "detail": ""
+      },
+      {
+        "utc": "2026-12-05T15:42:10+00:00",
+        "task": "monitor-mode",
+        "event": "kaynak-incelemesi",
+        "detail": ""
+      },
+      {
+        "utc": "2026-12-05T15:42:33+00:00",
+        "task": "monitor-mode",
+        "event": "bagimsiz-test",
+        "detail": ""
+      },
+      {
+        "utc": "2026-12-05T15:42:34+00:00",
+        "task": "monitor-mode",
+        "event": "son-inceleme",
+        "detail": ""
+      },
+      {
+        "utc": "2026-12-05T15:43:00+00:00",
+        "task": "monitor-mode",
+        "event": "kabul",
+        "detail": "782ee962b7c20d67020933e33a7225932d6a4fad"
+      }
+    ],
+    "evidence": ".sezgios/alfa-yerel-d8y0la5f"
+  },
+  "preview": {
+    "type": "reference implementation",
+    "raw_directory": ".sezgios/alfa-onizleme",
+    "qemu": "QEMU emulator version 11.1.4",
+    "elf_bytes": 827528,
+    "sha256": "54a4661ec8f87df12716ad413adcc1455f3a161adc852edbeb58fcc9be2d7fc8",
+    "independent_rebuild_sha256": "54a4661ec8f87df12716ad413adcc1455f3a161adc852edbeb58fcc9be2d7fc8",
+    "scenarios": [
+      {
+        "boot": "edit",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "ping",
+            "passed": true
+          },
+          {
+            "name": "read",
+            "passed": true
+          },
+          {
+            "name": "save 123",
+            "passed": true
+          },
+          {
+            "name": "set alpha",
+            "passed": true
+          },
+          {
+            "name": "write",
+            "passed": true
+          },
+          {
+            "name": "add  beta",
+            "passed": true
+          },
+          {
+            "name": "write",
+            "passed": true
+          },
+          {
+            "name": "clear",
+            "passed": true
+          },
+          {
+            "name": "show",
+            "passed": true
+          },
+          {
+            "name": "sample 100 8",
+            "passed": true
+          },
+          {
+            "name": "sample 100 8",
+            "passed": true
+          },
+          {
+            "name": "sample 0 8",
+            "passed": true
+          },
+          {
+            "name": "sample 0 8",
+            "passed": true
+          },
+          {
+            "name": "monitor",
+            "passed": true
+          },
+          {
+            "name": "sample 7 x",
+            "passed": true
+          },
+          {
+            "name": "a",
+            "passed": true
+          },
+          {
+            "name": "set zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "passed": true
+          },
+          {
+            "name": "add Z",
+            "passed": true
+          },
+          {
+            "name": "observe",
+            "passed": true
+          },
+          {
+            "name": "a",
+            "passed": true
+          },
+          {
+            "name": "a",
+            "passed": true
+          },
+          {
+            "name": "step",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "reopen",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "show",
+            "passed": true
+          },
+          {
+            "name": "read",
+            "passed": true
+          },
+          {
+            "name": "load",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "damaged",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "set draft",
+            "passed": true
+          },
+          {
+            "name": "read",
+            "passed": true
+          },
+          {
+            "name": "show",
+            "passed": true
+          },
+          {
+            "name": "recover",
+            "passed": true
+          },
+          {
+            "name": "write",
+            "passed": true
+          },
+          {
+            "name": "read",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "documents-create",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "list",
+            "passed": true
+          },
+          {
+            "name": "set first entry",
+            "passed": true
+          },
+          {
+            "name": "put memo",
+            "passed": true
+          },
+          {
+            "name": "set second entry",
+            "passed": true
+          },
+          {
+            "name": "put memo2",
+            "passed": true
+          },
+          {
+            "name": "list",
+            "passed": true
+          },
+          {
+            "name": "get other",
+            "passed": true
+          },
+          {
+            "name": "put ../memo",
+            "passed": true
+          },
+          {
+            "name": "get 1",
+            "passed": true
+          },
+          {
+            "name": "show",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "documents-reopen",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "get memo2",
+            "passed": true
+          },
+          {
+            "name": "get memo",
+            "passed": true
+          },
+          {
+            "name": "set revised",
+            "passed": true
+          },
+          {
+            "name": "put memo",
+            "passed": true
+          },
+          {
+            "name": "clear",
+            "passed": true
+          },
+          {
+            "name": "put empty",
+            "passed": true
+          },
+          {
+            "name": "put fourth",
+            "passed": true
+          },
+          {
+            "name": "put fifth",
+            "passed": true
+          },
+          {
+            "name": "list",
+            "passed": true
+          },
+          {
+            "name": "get memo",
+            "passed": true
+          },
+          {
+            "name": "get empty",
+            "passed": true
+          },
+          {
+            "name": "get memo2",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "documents-damaged",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "list",
+            "passed": true
+          },
+          {
+            "name": "get memo2",
+            "passed": true
+          },
+          {
+            "name": "get memo",
+            "passed": true
+          },
+          {
+            "name": "put memo",
+            "passed": true
+          },
+          {
+            "name": "show",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "documents-foreign",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "set draft",
+            "passed": true
+          },
+          {
+            "name": "put memo",
+            "passed": true
+          },
+          {
+            "name": "get memo",
+            "passed": true
+          },
+          {
+            "name": "show",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "foreign",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "write",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "boot": "screen",
+        "checks": [
+          {
+            "name": "boot",
+            "passed": true
+          },
+          {
+            "name": "set Alpha",
+            "passed": true
+          },
+          {
+            "name": "sample 100 8",
+            "passed": true
+          },
+          {
+            "name": "status",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "file": "screen-empty.png",
+        "width": 640,
+        "height": 480,
+        "rgb_sha256": "a9956eba5c0f14f5300b4292a7b7ac63e6a2c2a39a1b1a0aceb15ddd6dc00ced",
+        "sample_rgb": {
+          "20,20": "152838",
+          "20,440": "f2f3ed",
+          "60,320": "126d63",
+          "346,320": "334f78"
+        },
+        "expected_counts": [
+          0,
+          0
+        ],
+        "sampled_glyph_rows": [
+          [
+            14,
+            17,
+            19,
+            21,
+            25,
+            17,
+            14
+          ],
+          [
+            14,
+            17,
+            19,
+            21,
+            25,
+            17,
+            14
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "file": "screen-note.png",
+        "width": 640,
+        "height": 480,
+        "rgb_sha256": "21d6fbe50093aff77c2e0392835824bbebadb6306424009ed45d8e9b6b924221",
+        "sample_rgb": {
+          "20,20": "152838",
+          "20,440": "f2f3ed",
+          "60,320": "126d63",
+          "346,320": "334f78"
+        },
+        "expected_counts": [
+          0,
+          1
+        ],
+        "sampled_glyph_rows": [
+          [
+            14,
+            17,
+            19,
+            21,
+            25,
+            17,
+            14
+          ],
+          [
+            4,
+            12,
+            4,
+            4,
+            4,
+            4,
+            14
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "panel_glyphs": {
+      "expected": [
+        [
+          14,
+          17,
+          17,
+          31,
+          17,
+          17,
+          17
+        ],
+        [
+          31,
+          16,
+          16,
+          30,
+          1,
+          1,
+          30
+        ],
+        [
+          31,
+          16,
+          16,
+          30,
+          1,
+          1,
+          30
+        ],
+        [
+          14,
+          16,
+          16,
+          30,
+          17,
+          17,
+          14
+        ]
+      ],
+      "observed": [
+        [
+          14,
+          17,
+          17,
+          31,
+          17,
+          17,
+          17
+        ],
+        [
+          31,
+          16,
+          16,
+          30,
+          1,
+          1,
+          30
+        ],
+        [
+          31,
+          16,
+          16,
+          30,
+          1,
+          1,
+          30
+        ],
+        [
+          14,
+          16,
+          16,
+          30,
+          17,
+          17,
+          14
+        ]
+      ]
+    },
+    "archived_files": {
+      "ekran.png": "b32d3e5eb10ff777f7c05a92209abaea19ca6c967ad278a54ae855a6b138653f",
+      "belgeler.serial": "74ae6ca801f24df929c8e4ea0ce7c46b24c976b78e386914ed5472882cb0ae1e",
+      "kurtarma.serial": "4d1fcde0b58e5981cc0bd55f5e32a8c857c17d2d0a77bb5021a61bc7457e58be"
+    }
+  },
+  "user_mode": {
+    "fixture": "independent image, shared address space",
+    "positive": "SEZGI EL0 SVC PASS\r\n",
+    "negative": "SEZGI EL0 SVC FAIL\r\n"
+  },
+  "hardware_isolation": {
+    "status": "open",
+    "separate_exploratory_run": "SEZGI EL0 MMU FAIL\r\n",
+    "passed": false,
+    "note": "Page descriptors and diagnostic classification have isolated unit checks. Hardware-backed process isolation failed and is not an alpha acceptance claim."
+  }
+}

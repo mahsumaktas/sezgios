@@ -78,6 +78,7 @@ class ProductAcceptance(unittest.TestCase):
         self.assertTrue(ok, detail)
         report = json.loads((self.logs / "product.json").read_text())
         self.assertTrue(report["passed"])
+        self.assertEqual(report["sha256"], report["rebuild_sha256"])
         self.assertEqual(len(report["frames"]), 2)
         self.assertTrue((self.logs / "screen-note.png").is_file())
         (self.work / "boot/monitor_app.rs").write_text(
@@ -87,3 +88,14 @@ class ProductAcceptance(unittest.TestCase):
         self.assertFalse(ok, detail)
         self.assertIn("sample 100 8", detail)
         self.assertFalse((negative / product.ELF).exists())
+
+    def test_different_second_build_is_not_published(self):
+        def unstable(work, trusted, temp, log):
+            image = temp / product.ELF
+            image.write_bytes(temp.name.encode())
+            return image
+        with mock.patch.object(product, "_build", side_effect=unstable), mock.patch.object(product, "_scenarios"):
+            ok, detail = product.product_check({}, self.work, self.logs)
+        self.assertFalse(ok, detail)
+        self.assertIn("builds differ", detail)
+        self.assertFalse((self.logs / product.ELF).exists())

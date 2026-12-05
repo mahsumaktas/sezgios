@@ -1,0 +1,26 @@
+SEZGI BOOT 1
+sezgi> get memo2
+NOTE second entry
+sezgi> get memo
+NOTE first entry
+sezgi> set revised
+NOTE revised
+sezgi> put memo
+STORED
+sezgi> clear
+NOTE 
+sezgi> put empty
+STORED
+sezgi> put fourth
+STORED
+sezgi> put fifth
+ERR full
+sezgi> list
+FILES memo memo2 empty fourth
+sezgi> get memo
+NOTE revised
+sezgi> get empty
+NOTE 
+sezgi> get memo2
+NOTE second entry
+sezgi> 

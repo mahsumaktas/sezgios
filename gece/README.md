@@ -41,10 +41,12 @@ Başlatmak için Finder’da [Gece.command](../Gece.command) dosyasına çift t�
 2. Qwen4 görevde tanımlanan Rust modülünü yazar. Büyük bağımlılıklar için arayüz ve kaynak özeti kullanılır. Derleyici dosyaların tamamını kullanır.
 3. Ayrı Qwen4 oturumu taslağı okur. Sabit derleyici ARM64 hedefine derler. Mac’teki korumalı ortamda önceden yazılmış kabul testi ve modülün kendi testleri çalışır. Kart davranışı gereken görevlerde QEMU seri port çıktısı da aranır.
 4. İnceleyen gerçek sonuçları okur. Kabulde iki dilde modül notu, kod haritaları ve yerel Git kaydı oluşur. Hata çıktısı düzeltme turuna aktarılır. Üç başarısız denemeden sonra bağımsız işler ilerler. Aynı komut sonraki oturumda kalan işleri tekrar dener.
-5. Son görevden sonra çalıştırıcı kabul edilen Git kaydından ürün imajını derler. Geçici diskle QEMU testini ve ekran denetimini yapar. Ürün testi başarısızsa tekrar başlatınca kabul edilmiş modülleri koruyarak sürümü yeniden sınar.
+5. Son görevden sonra çalıştırıcı kabul edilen Git kaydından ürün imajını derler. Geçici diskle QEMU testini ve ekran denetimini yapar. Aynı kaynakları ikinci, temiz bir dizinde derler. İki imajın SHA-256 özeti eşleşince sürümü kabul eder. Ürün testi başarısızsa tekrar başlatınca kabul edilmiş modülleri koruyarak sürümü yeniden sınar.
 
 ## Çıktılar ve kapsam
 
 `.sezgios/gece/alfa/RAPOR.md` son çalışma kopyasına ve sürüm kanıtına bağlanır. `durum.json` son aşamayı, `olaylar.jsonl` olay sırasını, `denemeler/` model isteklerini, görünen yanıtları ve derleme kayıtlarını tutar. Kaynak değişiklikleri, geçici dosyalar ve diskler proje klasöründe kalır. Ajanlar kurulu modelleri ve derleyiciyi yerel olarak kullanır. İlk iki görevlik eski prova `--prova`, ilk sürümdeki on görevlik bellek kuyruğu `--onceki` ile kendi kayıtlarından açılır.
 
 Bu alfa tek kullanıcılı bir ARM64 geliştirme ortamıdır. Dört adlı belge ve her belgede 64 bayt yazdırılabilir ASCII metin destekler. Monitör not alanının doluluğunu ve iş kuyruklarını gözler. EL0 programının çekirdeği çağırıp devam etmesi ayrı bir QEMU imajında ölçülür. İki adres alanını donanımla yalıtma denemesi başarısız oldu. Süreç yalıtımı açık bir kabul maddesidir. Genel süreç yöneticisi, genel dosya sistemi, ağ ve modern tarayıcı bir sonraki ürün kararlarıdır. Fiziksel Raspberry Pi ve Redmi portlarının ayrı açılış, sürücü ve kurtarma kanıtlarına ihtiyacı vardır.
+
+**Alfa erken biterse**, bir sonraki hedef iki ayrı kullanıcı uygulaması açmak, biri durduğunda diğerinde belge yazmayı sürdürmek ve hiçbir belgeyi kaybetmeden yeniden açmaktır. Ardından belge boyutu sınırını aşan dosyalar ve çok sektörlü güncellemelerde güç kesintisi sınanır. Bunlar bir sonraki sürümün kabul ölçütleridir. Mevcut komut 0.1-alpha kabulüyle sonlanır.

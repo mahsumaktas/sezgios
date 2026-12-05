@@ -41,10 +41,12 @@ The 35 tasks cover memory (10), editing (8), monitoring (8), named documents (4)
 2. Qwen4 writes the assigned Rust module. Large dependencies are represented by their API and source digest. The compiler uses every complete source file.
 3. A fresh Qwen4 session reads the draft. The pinned compiler builds for bare-metal ARM64. The fixed acceptance test and candidate tests run in a macOS sandbox. Tasks that require board behavior also verify QEMU serial output.
 4. The reviewer receives observed results. An acceptance creates bilingual module notes, code map entries and a local Git commit. Failures feed the next revision. After three failed attempts, independent work proceeds. The next invocation retries outstanding work.
-5. After the final task, the controller builds the product from the accepted Git commit. It tests a private scratch disk and screen in QEMU. If the release fails, the next invocation retries it and retains accepted module commits.
+5. After the final task, the controller builds the product from the accepted Git commit. It tests a private scratch disk and screen in QEMU, then rebuilds from the same sources in a second clean directory. Both images must have identical SHA-256 digests. If the release fails, the next invocation retries it and retains accepted module commits.
 
 ## Output and scope
 
 `.sezgios/gece/alfa/RAPOR.md` links to the accepted tree and release evidence. `durum.json` stores the checkpoint, `olaylar.jsonl` the ordered events, and `denemeler/` the model requests, visible replies and compiler logs. Changes, temporary files and disks stay inside the project. Agents use the installed models and toolchain locally. The original two-task pilot and the ten-task memory queue retain their records under `--prova` and `--onceki` respectively.
 
 This alpha is a single-user ARM64 development environment. It supports four named documents of up to 64 bytes of printable ASCII each. The monitor observes note-buffer occupancy and the work queues. An independent QEMU image verifies an EL0 caller can enter the kernel and return. The experiment with hardware-isolated address spaces failed. Process isolation remains an open acceptance criterion. A general process manager, filesystem, networking and a modern web browser are subsequent product decisions. Physical Raspberry Pi and Redmi ports need separate boot, driver and recovery evidence.
+
+**If the alpha lands early**, the next target is to open two separate user applications, stop one while writing in the other, and restart with both documents intact. Larger files and interrupted multi-sector updates follow. These are acceptance goals for the following release. The current command ends when 0.1-alpha passes.

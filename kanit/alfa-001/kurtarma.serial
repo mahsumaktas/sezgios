@@ -1,0 +1,14 @@
+SEZGI BOOT 1
+sezgi> set draft
+NOTE draft
+sezgi> read
+ERR corrupt
+sezgi> show
+NOTE draft
+sezgi> recover
+NOTE alpha
+sezgi> write
+WRITTEN
+sezgi> read
+NOTE alpha
+sezgi> 

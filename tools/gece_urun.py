@@ -47,7 +47,7 @@ def _build(work, trusted, temp, log):
     if not gate._run([rustc, "-V"], profile, out, log, until).startswith(f"rustc {gate.VERSION} "):
         raise ValueError("pinned Rust compiler mismatch")
     flags = [rustc, "--edition=2021", "--target", gate.TARGET, "-Cpanic=abort", "-Copt-level=s",
-             "-Crelocation-model=static"]
+             "-Crelocation-model=static", "--remap-path-prefix", f"{temp}=."]
     features = out / "libproduct_features.rlib"
     gate._run([*flags, "-Funsafe-code", "--crate-name=product_features", "--crate-type=rlib",
                src / "features.rs", "-o", features], profile, out, log, until)
@@ -193,10 +193,17 @@ def product_check(task, work, logdir, reference=None):
         with tempfile.TemporaryDirectory(dir=base, prefix="product-") as temp, \
                 (logdir / "product.log").open("x") as log:
             try:
-                image = _build(work, trusted, Path(temp), log)
+                first, replay = Path(temp) / "first", Path(temp) / "replay"
+                first.mkdir()
+                replay.mkdir()
+                image = _build(work, trusted, first, log)
                 _scenarios(image, Path(temp), logdir, report)
                 data = image.read_bytes()
                 report["sha256"] = hashlib.sha256(data).hexdigest()
+                duplicate = _build(work, trusted, replay, log)
+                report["rebuild_sha256"] = hashlib.sha256(duplicate.read_bytes()).hexdigest()
+                if report["sha256"] != report["rebuild_sha256"]:
+                    raise ValueError("release builds differ for identical sources")
                 with (logdir / ELF).open("xb") as output:
                     output.write(data)
                 report["passed"] = True
