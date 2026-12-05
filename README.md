@@ -1,6 +1,6 @@
 # SezgiOS
 
-[English](README.en.md) · [Kod haritası ve arama](MAP.md)
+[English](README.en.md) · [Kod haritası ve arama](MAP.md) · [Rust kılavuzu](rust-kaynaklari/README.md)
 
 SezgiOS projenin çalışma adıdır.
 

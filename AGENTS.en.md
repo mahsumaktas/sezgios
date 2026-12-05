@@ -1,6 +1,6 @@
 # Working in this project
 
-[Türkçe](AGENTS.md) · [Code map](MAP.en.md)
+[Türkçe](AGENTS.md) · [Code map](MAP.en.md) · [Rust guide](rust-kaynaklari/README.en.md)
 
 1. Start with the code map in your language. Open the relevant symbol and its test. Use the README for setup, the journal for past measurements and the specific raw file when you need evidence.
 2. Write down the question and expected outcome before an experiment. Run it with `python3 kayit.py calistir` and record the reason using `--neden`.
@@ -12,3 +12,4 @@
 8. When adding a module, put its responsibility, entry point and test in both code maps. Separate policy from file and device access. Experiments must replay from their archived sources.
 9. Update each authored Markdown note as a Turkish `name.md` and English `name.en.md` pair in the same directory. Put the language link near the top. Both versions link to the same raw evidence. Tests check file pairs and local links. The reviewer checks the meaning in both languages.
 10. Write target-side system code in Rust. Use `no_std` for Rust kernel components. The existing Python experiment and recorder provide reference behavior and evidence on the host. Run the Rust tests and the parity test when changing behavior.
+11. For version-sensitive Rust APIs or target behavior, select the relevant page from the guide, read the excerpt you need and check the API with the installed compiler.

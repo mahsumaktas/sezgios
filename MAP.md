@@ -4,6 +4,7 @@
 
 | Aradığım konu | İlk açılacak yer | Kontrol |
 |---|---|---|
+| Rust belgeleri, sürüm farkları, çevrimdışı arama | [Rust kılavuzu](rust-kaynaklari/README.md) | [Belge okuyucu](rust-kaynaklari/oku.py) · [Kurulum](rust-kaynaklari/hazirla.py) · [Okuyucu testi](tests/test_rust_lookup.py) |
 | Rust sistem bileşeni, CPU dilimi seçimi | [Rust zamanlama politikası](crates/scheduler/src/lib.rs) · `decide` | [Rust testleri](crates/scheduler/tests/policy.rs) · [Python ile karşılaştırma](tests/test_rust_policy.py) |
 | Rust ve Python performansı, karar ve kayıt maliyeti | [Ölçüm kodu](kanit/rust-python-zaman-001/bench.py) | [Ölçüm sonuçları](GUNLUK.md) |
 | CPU, zamanlama, kuyruk, boş dilimi ödünç verme | [cpu_odunc.py](deneyler/cpu_odunc.py) · `choose_queue` kararı verir, `simulate` uygular | [CPU testleri](tests/test_cpu_odunc.py) |

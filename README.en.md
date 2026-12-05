@@ -1,6 +1,6 @@
 # SezgiOS
 
-[Türkçe](README.md) · [Code map and search](MAP.en.md)
+[Türkçe](README.md) · [Code map and search](MAP.en.md) · [Rust guide](rust-kaynaklari/README.en.md)
 
 SezgiOS is the project's working name.
 

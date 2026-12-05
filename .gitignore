@@ -4,3 +4,4 @@ __pycache__/
 /target/
 !kosular/**/stdout.log
 !kosular/**/stderr.log
+/rust-kaynaklari/.cache/

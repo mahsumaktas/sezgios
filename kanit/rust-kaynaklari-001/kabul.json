@@ -1,0 +1,194 @@
+{
+  "date_utc": "2026-12-05T00:29:32.429294+00:00",
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.6",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+  "rust_stable_reviewed": "1.100.1",
+  "latest_source": "https://doc.rust-lang.org/releases.html",
+  "archive_source": "https://static.rust-lang.org/dist/channel-rust-1.100.0.toml",
+  "packages": [
+    {
+      "name": "rust-docs-1.100.0-aarch64-apple-darwin",
+      "url": "https://static.rust-lang.org/dist/2026-11-12/rust-docs-1.100.0-aarch64-apple-darwin.tar.xz",
+      "sha256": "b2a5c5744559f823338f74bed8ea31de9e71a373cac86f7a3123d1dac0e4adf3",
+      "tree_sha256": "1f3d53ff70ca865774485d7ba90b6b1ae3da9d94313dfef9b7839b5f3452a181",
+      "files": 65995,
+      "uncompressed_bytes": 743249479
+    },
+    {
+      "name": "aarch64-cpu-11.2.0",
+      "url": "https://static.crates.io/crates/aarch64-cpu/aarch64-cpu-11.2.0.crate",
+      "sha256": "44171e22925ec72b63d86747bc3655c7849a5b8d865c980222128839f45ac034",
+      "tree_sha256": "1f95e8609829812951ae583f7852313245481017fdef76693e4d8d7f752a938a",
+      "files": 158,
+      "uncompressed_bytes": 451271
+    },
+    {
+      "name": "heapless-0.9.4",
+      "url": "https://static.crates.io/crates/heapless/heapless-0.9.4.crate",
+      "sha256": "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2",
+      "tree_sha256": "e0b89fdee91d13a321bb6ca296bc82d19dbd33faf67f5b52a61ef5f9736327d4",
+      "files": 53,
+      "uncompressed_bytes": 734446
+    },
+    {
+      "name": "embedded-hal-1.0.0",
+      "url": "https://static.crates.io/crates/embedded-hal/embedded-hal-1.0.0.crate",
+      "sha256": "361a90feb7004eca4019fb28352a9465666b24f840f5c3cddf0ff13920590b89",
+      "tree_sha256": "125b66922cd8f296941150e7cdc3522704ec87ba2841e5f4596ea3c6bd32b1d3",
+      "files": 15,
+      "uncompressed_bytes": 116539
+    }
+  ],
+  "lookups": [
+    {
+      "page": "book/ch04-02-references-and-borrowing.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "6f9cc3993b34c5df76d7e8dce9a17ddd245c3aebf8d2fe416459ccfde02a8d53"
+    },
+    {
+      "page": "book/ch10-03-lifetime-syntax.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "46736b2caed5c4fed1b0321bb05ce52f95cb8c5cba09968ba3728b9eaefb781c"
+    },
+    {
+      "page": "reference/index.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "44610941f98dd7b3d1bfdc7111f24614eee4dab23368bc3959df57948a312f3d"
+    },
+    {
+      "page": "rust-by-example/index.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "e2740d77d53c012c24df1866d693ba76dae52d7dd83cd927ebd26453a68e4e58"
+    },
+    {
+      "page": "core/index.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "4e899e00974a4d2e02877d8fe3b3c9fb906f5981f40a23dfb0aa431a6567afe8"
+    },
+    {
+      "page": "alloc/index.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "ebfc6b28e89032ab7bd121a76d8eb92253ee8876ff1acbf62c3180888e1a157f"
+    },
+    {
+      "page": "embedded-book/intro/no-std.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "7bc1aa9fcf54f5f3e51c928defa39c1e35f3d1e1d23c81ff4fcdc67d133510e5"
+    },
+    {
+      "page": "reference/inline-assembly.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "a5d2498d82f7ddb4cdd6085fd012111c8387e05db515d8680a13bf45c5125aa1"
+    },
+    {
+      "page": "core/sync/atomic/enum.Ordering.html",
+      "search": null,
+      "stdout_characters_including_newline": 1599,
+      "stdout_sha256": "80915e71efb7a478aba880c96d7c4454fc1f25b78b40f39826213e0fd2c38ca3"
+    },
+    {
+      "page": "reference/behavior-considered-undefined.html",
+      "search": null,
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "bc685453d3f2ec1a56dcd726fec7f408c070e16e08d9bdb9a5c9ca9a9d3147d3"
+    },
+    {
+      "page": "arm64",
+      "search": "linker script",
+      "stdout_characters_including_newline": 722,
+      "stdout_sha256": "31fa6fc9c040f54867de966a525f24e71e91ff512840060ba5947f0273f7856c"
+    },
+    {
+      "page": "core/ptr/fn.read_volatile.html",
+      "search": "atomic",
+      "stdout_characters_including_newline": 1599,
+      "stdout_sha256": "0afb0fd6d1f96248c25ef3ccdfe64b36348fa1c65cb2d36acb8448472fab9bef"
+    },
+    {
+      "page": "cargo-features",
+      "search": "default features",
+      "stdout_characters_including_newline": 1598,
+      "stdout_sha256": "ad45761435de0ca63567a35ff003abbbcb8330ab04bf4699876c9f5e963791db"
+    },
+    {
+      "page": "allocator",
+      "search": "GlobalAlloc",
+      "stdout_characters_including_newline": 1600,
+      "stdout_sha256": "bbd4837ea3a4d810c1fceb4f3742a04ea0b3db1e1213aa9bc0a70d23d937fe3c"
+    }
+  ],
+  "cargo_tree": "sezgi-scheduler v0.1.0 (./crates/scheduler)",
+  "project_docs": "target/doc/sezgi_scheduler/index.html",
+  "host_api_check": {
+    "input": "#![no_std]\nextern crate alloc;\nuse alloc::{alloc::Global, vec::Vec};\npub fn buffer() -> Result<Vec<u8,Global>, !> { let _guard=core::mem::DropGuard::new(0, |_| ()); Ok(Vec::new_in(Global)) }\n",
+    "command": "rustc --edition=2021 --crate-type=lib --emit=metadata -o <tmp>/demo.rmeta -",
+    "exit_code": 0
+  },
+  "authors": {
+    "host_installer_and_reader": "Codex",
+    "system_component_changes": 0,
+    "local_model": "See ajan.json and kod.json for independent trials.",
+    "compiled_example": "Codex correction following the local model trial; not scored as a model response."
+  },
+  "compiled_example": [
+    {
+      "args": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2024",
+        "rust-kaynaklari/ornekler/drop_guard.rs"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "rustc",
+        "--crate-type",
+        "lib",
+        "--edition",
+        "2024",
+        "rust-kaynaklari/ornekler/drop_guard.rs",
+        "-o",
+        "<tmp>/libexample.rlib"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "rustc",
+        "--test",
+        "--edition",
+        "2024",
+        "rust-kaynaklari/ornekler/drop_guard.rs",
+        "-o",
+        "<tmp>/drop_guard_tests"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "<tmp>/drop_guard_tests"
+      ],
+      "exit_code": 0,
+      "stdout": "running 2 tests\ntest tests::accepted_change_keeps_new_byte ... ok\ntest tests::rejected_change_restores_original_byte ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    }
+  ],
+  "suite": {
+    "python3 -m unittest discover -s tests -v": 22,
+    "cargo test --offline --locked": 2,
+    "rustc standalone example tests": 2,
+    "cargo fmt --all --check": "passed"
+  }
+}

@@ -4,6 +4,7 @@
 
 | Topic | Start here | Check |
 |---|---|---|
+| Rust manuals, version differences and offline lookup | [Rust guide](rust-kaynaklari/README.en.md) | [Document reader](rust-kaynaklari/oku.py) · [Installer](rust-kaynaklari/hazirla.py) · [Reader test](tests/test_rust_lookup.py) |
 | Rust system component, CPU slot selection | [Rust scheduling policy](crates/scheduler/src/lib.rs) · `decide` | [Rust tests](crates/scheduler/tests/policy.rs) · [Python parity test](tests/test_rust_policy.py) |
 | Rust and Python performance, decision and logging costs | [Benchmark driver](kanit/rust-python-zaman-001/bench.py) | [Timing results](GUNLUK.en.md) |
 | CPU scheduling, queues, lending idle slots | [cpu_odunc.py](deneyler/cpu_odunc.py) · `choose_queue` makes the decision and `simulate` applies it | [Scheduler tests](tests/test_cpu_odunc.py) |

@@ -1,6 +1,6 @@
 # Projede çalışma
 
-[English instructions](AGENTS.en.md) · [Kod haritası](MAP.md)
+[English instructions](AGENTS.en.md) · [Kod haritası](MAP.md) · [Rust kılavuzu](rust-kaynaklari/README.md)
 
 1. Kendi dilinde kod haritasından başla. İlgili simgeyi ve testini aç. Kurulum için README, geçmiş ölçüm için GUNLUK, belirli bir kanıt için ilgili ham dosya yeterlidir.
 2. Deneyden önce soruyu ve beklenen sonucu yaz. Deneyi `python3 kayit.py calistir` ile, gerekçeyi `--neden` ile vererek çalıştır.
@@ -12,3 +12,4 @@
 8. Modül eklerken tek sorumluluğunu, giriş noktasını ve testini iki kod haritasına ekle. Politikayı dosya ve cihaz erişiminden ayır. Deneyler kendi kaynak kopyalarıyla tekrar çalışabilmeli.
 9. Yazılan her Markdown notunu aynı klasörde Türkçe `ad.md` ve İngilizce `ad.en.md` olarak birlikte güncelle. İlk satırlarda dil bağlantısı olsun. İki çeviriden aynı ham kanıta git. Testler dosya çiftlerini ve yerel bağlantıları, inceleyen ise iki metnin anlamını denetler.
 10. Hedef cihazda çalışacak sistem kodunu Rust ile yaz. Rust çekirdek bileşenlerinde `no_std` kullan. Mevcut Python deneyi ve kayıt aracı geliştirme bilgisayarında referans ve kanıt üretir. Davranışı değiştirirken Rust testlerini ve karşılaştırma testini çalıştır.
+11. Rust API veya hedef davranışı hakkında karar verirken kılavuzdan ilgili sayfayı seç, yalnız gereken bölümü oku ve kullandığın API’yi kurulu derleyiciyle doğrula.

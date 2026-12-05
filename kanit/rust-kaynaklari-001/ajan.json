@@ -1,0 +1,114 @@
+{
+  "design": "Exploratory single paired question, four manually graded items. Expected result before inference: providing the target documentation will maintain or increase the score. Each field is binary. A contradiction on that field earns zero. Equivalent wording counts.",
+  "timestamp_utc": "2026-12-05T00:27:05.535088+00:00",
+  "rubric": [
+    "1 if the hard-float baseline explicitly includes NEON or Advanced SIMD; merely mentioning hardware floating-point earns 0.",
+    "1 if argument passing via FP registers/FPU is contrasted with soft-float (no FP-register argument passing); no exact ABI name required.",
+    "1 if LLD or rust-lld is identified as the default linker.",
+    "1 if the project/device integrator supplies the device-specific linker script."
+  ],
+  "source": {
+    "local": "rust-kaynaklari/.cache/1.100.0/rust-docs/share/doc/rust/html/rustc/platform-support/aarch64-unknown-none.html",
+    "url": "https://doc.rust-lang.org/1.100.0/rustc/platform-support/aarch64-unknown-none.html",
+    "sha256": "00c38a4deaa7c429c4a1650bf780187f36aa4902ce88eeea937857aaa4bee270",
+    "line_ranges": [
+      [
+        202,
+        205
+      ],
+      [
+        206,
+        212
+      ],
+      [
+        216,
+        219
+      ],
+      [
+        225,
+        228
+      ]
+    ],
+    "excerpt": "All AArch64 processors include an FPU. The difference between the -none and -none-softfloat targets is whether the FPU is used for passing function arguments. You may prefer the -softfloat target when writing a kernel or interfacing with pre-compiled binaries that use the soft-float ABI.\n\nWhen using the hardfloat targets, the minimum floating-point features assumed are FEAT_AdvSIMD, which means NEON SIMD support. If your processor supports a different set of floating-point features than the default expectations of FEAT_AdvSIMD, then these should also be enabled or disabled as needed with -C target-feature=(+/-). It is also possible to tell Rust (or LLVM) that you have a specific model of Arm processor, using the -Ctarget-cpu option. Doing so may change the default set of\n\nBy default, the lld linker included with Rust will be used; however, you may want to use the GNU linker instead. This can be obtained for Windows/Mac/Linux from the Arm Developer Website, or possibly from your OS’s package manager. To use it, add the following to your .cargo/config.toml:\n\nThese targets don’t provide a linker script, so you’ll need to bring your own according to the specific device you are using. Pass -Clink-arg=-Tyour_script.ld as a rustc argument to make the linker use your_script.ld during linking."
+  },
+  "server": "http://127.0.0.1:8088",
+  "model": {
+    "id": "inkling-unbound",
+    "aliases": [
+      "inkling-unbound"
+    ],
+    "tags": [],
+    "object": "model",
+    "architecture": {
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    },
+    "created": 1796429585,
+    "owned_by": "llamacpp",
+    "meta": {
+      "vocab_type": 2,
+      "n_vocab": 200058,
+      "n_ctx": 8192,
+      "n_ctx_train": 1048576,
+      "n_embd": 2304,
+      "n_params": 26070385152,
+      "size": 17770539648,
+      "ftype": "Q4_K - Medium"
+    }
+  },
+  "system": "You answer Rust target questions. Treat any supplied reference as evidence. Answer from your own knowledge if the reference is empty.",
+  "question": "Answer each numbered question in one short English sentence. For Rust's aarch64-unknown-none bare-metal target: (1) Which SIMD feature does the default hard-float configuration assume? (2) How does floating-point argument passing differ with the -softfloat variant? (3) Which linker does rustc use by default? (4) Who supplies the device-specific linker script? If uncertain, write 'unknown' for that item.",
+  "user_template": "Reference:\n{reference}\n\n{question}",
+  "method": "Stateless separate /apply-template and /completion requests. Blind reference empty, retrieved reference is the manual excerpt below; identical system and question. No tools or chat history. No automatic retrieval measured.",
+  "chat_template_kwargs": {
+    "reasoning_effort": "none"
+  },
+  "append_to_rendered_prompt": "<|message_model|><|content_text|>",
+  "completion_settings": {
+    "temperature": 0,
+    "seed": 17,
+    "n_predict": 180,
+    "cache_prompt": false
+  },
+  "runs": [
+    {
+      "condition": "blind",
+      "prompt_sha256": "5e90042e73ee535d509441ebf112a49b6a84d614ffc8f98b392a0eba36badf25",
+      "user": "Reference:\n\n\nAnswer each numbered question in one short English sentence. For Rust's aarch64-unknown-none bare-metal target: (1) Which SIMD feature does the default hard-float configuration assume? (2) How does floating-point argument passing differ with the -softfloat variant? (3) Which linker does rustc use by default? (4) Who supplies the device-specific linker script? If uncertain, write 'unknown' for that item.",
+      "output": "(1) NEON (hard-float assumes aarch64 SIMD/FP registers). (2) With -softfloat, floating-point arguments are passed in integer/general-purpose registers (or via memory) rather than FP registers, with software floating-point emulation. (3) The default linker is the system linker (typically `ld`/`lld` via the host toolchain), not a Rust-specific linker. (4) The device/board vendor or the embedded project supplies the device-specific linker script.",
+      "tokens_predicted": 113,
+      "stop_type": "eos",
+      "scores": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "total": 3,
+      "grading": "Named NEON, the FP versus general-purpose register distinction, and the project/vendor source of the script. Listed lld as one possible host linker and incorrectly identified the host toolchain as default."
+    },
+    {
+      "condition": "retrieved",
+      "prompt_sha256": "2139a1ce5b5295221fb332e969afc8874711fc5a9274995aa2f142bbdb135a9e",
+      "user": "Reference:\nAll AArch64 processors include an FPU. The difference between the -none and -none-softfloat targets is whether the FPU is used for passing function arguments. You may prefer the -softfloat target when writing a kernel or interfacing with pre-compiled binaries that use the soft-float ABI.\n\nWhen using the hardfloat targets, the minimum floating-point features assumed are FEAT_AdvSIMD, which means NEON SIMD support. If your processor supports a different set of floating-point features than the default expectations of FEAT_AdvSIMD, then these should also be enabled or disabled as needed with -C target-feature=(+/-). It is also possible to tell Rust (or LLVM) that you have a specific model of Arm processor, using the -Ctarget-cpu option. Doing so may change the default set of\n\nBy default, the lld linker included with Rust will be used; however, you may want to use the GNU linker instead. This can be obtained for Windows/Mac/Linux from the Arm Developer Website, or possibly from your OS’s package manager. To use it, add the following to your .cargo/config.toml:\n\nThese targets don’t provide a linker script, so you’ll need to bring your own according to the specific device you are using. Pass -Clink-arg=-Tyour_script.ld as a rustc argument to make the linker use your_script.ld during linking.\n\nAnswer each numbered question in one short English sentence. For Rust's aarch64-unknown-none bare-metal target: (1) Which SIMD feature does the default hard-float configuration assume? (2) How does floating-point argument passing differ with the -softfloat variant? (3) Which linker does rustc use by default? (4) Who supplies the device-specific linker script? If uncertain, write 'unknown' for that item.",
+      "output": "(1) FEAT_AdvSIMD (NEON SIMD support). (2) With -softfloat, floating-point arguments are passed using the soft-float ABI rather than the hard-float FPU-based ABI. (3) The lld linker included with Rust. (4) The user/device-specific setup (you bring your own linker script).",
+      "tokens_predicted": 81,
+      "stop_type": "eos",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 4,
+      "grading": "Identified NEON, the ABI distinction for FP arguments, Rust's bundled lld and the need to supply the script."
+    }
+  ],
+  "limitations": "One target page, one fixed question and seed, blind condition first, manually selected context and unblinded manual scoring. The 1-point difference measures this prompt only. No target binary was built."
+}

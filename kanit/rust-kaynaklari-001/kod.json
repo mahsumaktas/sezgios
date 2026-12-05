@@ -1,0 +1,122 @@
+{
+  "question": "Return only the statements inside the braces of this safe Rust 2024 function (no outer braces, no Markdown, no explanation): pub fn update(slot: &mut u8, proposed: u8, accept: bool) -> Result<(), ()>. Use core::mem::DropGuard::new and its dismiss associated function. First mutate the slot to proposed; then inspect accept. On false return Err(()) and let the guard restore the previous value. On true dismiss cleanup, keep the proposed value and return Ok(()). In a #![no_std] lib, with old=7 and proposed=29: false must yield (Err(()),7); true must yield (Ok(()),29). No external dependencies, unsafe, macros, loops or I/O.",
+  "system": "You write minimal, safe Rust. Use an optional reference when supplied.",
+  "rubric": [
+    "Review body for bounded safe Rust, mutation before decision, rollback through the guard and associated dismissal. Reject unsafe, I/O, macros or loops.",
+    "Compile the unchanged statements in the specified no_std library on the installed rustc, edition 2024.",
+    "Run a caller for false and check Err(()) and unchanged byte 7.",
+    "Run a caller for true and check Ok(()) and updated byte 29."
+  ],
+  "caller": "extern crate trial;\nfn main() {\n    let accept = std::env::args().nth(1).unwrap() == \"true\";\n    let mut slot = 7u8;\n    let outcome = trial::update(&mut slot, 29, accept);\n    assert_eq!((outcome, slot), if accept { (Ok(()), 29) } else { (Err(()), 7) });\n}\n",
+  "design": "One paired generation; empty reference first, then excerpt. Same system, user question and generation settings. One attempt per condition. No tools or history.",
+  "prediction": "Providing the API signatures may improve first-pass correctness.",
+  "source": {
+    "path": "rust-kaynaklari/.cache/1.100.0/rust-docs/share/doc/rust/html/core/mem/struct.DropGuard.html",
+    "sha256": "289f571185ccaebc5971f88b706e6fa014d58e6c5a3fe84b732717d40883e321",
+    "excerpt": "Wrap a value and run a closure when dropped.\npub fn new (inner: T, f: F) -> Self\npub fn dismiss (guard: Self) -> T\nConsumes the DropGuard , returning the wrapped value. This will not execute the closure.\nimpl<T, F> DerefMut for DropGuard <T, F> where F: FnOnce (T),",
+    "url": "https://doc.rust-lang.org/1.100.0/core/mem/struct.DropGuard.html"
+  },
+  "server": "http://127.0.0.1:8088",
+  "model": {
+    "id": "inkling-unbound",
+    "aliases": [
+      "inkling-unbound"
+    ],
+    "tags": [],
+    "object": "model",
+    "architecture": {
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    },
+    "created": 1796430545,
+    "owned_by": "llamacpp",
+    "meta": {
+      "vocab_type": 2,
+      "n_vocab": 200058,
+      "n_ctx": 8192,
+      "n_ctx_train": 1048576,
+      "n_embd": 2304,
+      "n_params": 26070385152,
+      "size": 17770539648,
+      "ftype": "Q4_K - Medium"
+    }
+  },
+  "timestamp_utc": "2026-12-05T00:29:05.971289+00:00",
+  "template_kwargs": {
+    "reasoning_effort": "none"
+  },
+  "suffix": "<|message_model|><|content_text|>",
+  "completion_settings": {
+    "temperature": 0,
+    "seed": 17,
+    "n_predict": 230,
+    "cache_prompt": false
+  },
+  "runs": [
+    {
+      "condition": "blind",
+      "user": "Reference:\n\n\nReturn only the statements inside the braces of this safe Rust 2024 function (no outer braces, no Markdown, no explanation): pub fn update(slot: &mut u8, proposed: u8, accept: bool) -> Result<(), ()>. Use core::mem::DropGuard::new and its dismiss associated function. First mutate the slot to proposed; then inspect accept. On false return Err(()) and let the guard restore the previous value. On true dismiss cleanup, keep the proposed value and return Ok(()). In a #![no_std] lib, with old=7 and proposed=29: false must yield (Err(()),7); true must yield (Ok(()),29). No external dependencies, unsafe, macros, loops or I/O.",
+      "prompt_sha256": "53cd840bdf961dd912cab9ed927798d67569ebe6ccd7a1ebddf473eb362242a1",
+      "output": "let old = *slot;\n*slot = proposed;\nlet guard = core::mem::DropGuard::new(old, |old, slot| { *slot = old; });\nif accept {\n    guard.dismiss();\n    Ok(())\n} else {\n    Err(())\n}",
+      "stop_type": "eos",
+      "build": {
+        "command": [
+          "rustc",
+          "--edition=2024",
+          "--crate-type=lib",
+          "--crate-name",
+          "trial",
+          "lib.rs",
+          "-o",
+          "libtrial.rlib"
+        ],
+        "exit_code": 1,
+        "stderr": "error[E0593]: closure is expected to take 1 argument, but it takes 2 arguments\n --> lib.rs:5:13\n  |\n5 | let guard = core::mem::DropGuard::new(old, |old, slot| { *slot = old; });\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------^^^^^^^^^^^^^^^^^^\n  |             |                              |\n  |             |                              takes 2 arguments\n  |             expected closure that takes 1 argument\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0593`.\n"
+      },
+      "tests": {
+        "false": "not run",
+        "true": "not run"
+      },
+      "accepted": false,
+      "summary": "E0593: the cleanup closure takes two arguments, but the API expects one. The body also uses method-call dismissal."
+    },
+    {
+      "condition": "retrieved",
+      "user": "Reference:\nWrap a value and run a closure when dropped.\npub fn new (inner: T, f: F) -> Self\npub fn dismiss (guard: Self) -> T\nConsumes the DropGuard , returning the wrapped value. This will not execute the closure.\nimpl<T, F> DerefMut for DropGuard <T, F> where F: FnOnce (T),\n\nReturn only the statements inside the braces of this safe Rust 2024 function (no outer braces, no Markdown, no explanation): pub fn update(slot: &mut u8, proposed: u8, accept: bool) -> Result<(), ()>. Use core::mem::DropGuard::new and its dismiss associated function. First mutate the slot to proposed; then inspect accept. On false return Err(()) and let the guard restore the previous value. On true dismiss cleanup, keep the proposed value and return Ok(()). In a #![no_std] lib, with old=7 and proposed=29: false must yield (Err(()),7); true must yield (Ok(()),29). No external dependencies, unsafe, macros, loops or I/O.",
+      "prompt_sha256": "bb3b35468df5e2f94cfede5037473f89bab4217cca3879a235b893f6890bf24d",
+      "output": "let old = *slot;\nlet guard = core::mem::DropGuard::new(old, |_| *slot = old);\n*slot = proposed;\nif accept {\n    guard.dismiss();\n    Ok(())\n} else {\n    Err(())\n}",
+      "stop_type": "eos",
+      "build": {
+        "command": [
+          "rustc",
+          "--edition=2024",
+          "--crate-type=lib",
+          "--crate-name",
+          "trial",
+          "lib.rs",
+          "-o",
+          "libtrial.rlib"
+        ],
+        "exit_code": 1,
+        "stderr": "error[E0599]: no method named `dismiss` found for struct `DropGuard<u8, {closure@lib.rs:4:44: 4:47}>` in the current scope\n --> lib.rs:7:11\n  |\n7 |     guard.dismiss();\n  |           ^^^^^^^ this is an associated function, not a method\n  |\n  = note: found the following associated functions; to be used as methods, functions must have a `self` parameter\n  = note: the candidate is defined in an impl for the type `DropGuard<T, F>`\nhelp: use associated function syntax instead\n  |\n7 -     guard.dismiss();\n7 +     DropGuard::<u8, _>::dismiss(guard);\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`.\n"
+      },
+      "tests": {
+        "false": "not run",
+        "true": "not run"
+      },
+      "accepted": false,
+      "summary": "E0599: the generated one-argument closure clears the blind run's arity issue, but guard.dismiss() is invalid associated-function syntax. No repaired version was compiled."
+    }
+  ],
+  "method": "Apply chat template via /apply-template, append suffix, send to /completion. Only the optional reference changed. Both outputs reviewed as finite safe statements without I/O, macros, or unsafe. Inject raw unchanged body into wrapper; compile natively. If build succeeds compile caller against rlib and run separate false/true processes.",
+  "wrapper": "#![no_std]\npub fn update(slot: &mut u8, proposed: u8, accept: bool) -> Result<(), ()> {\n{body}\n}\n",
+  "verdict_rule": "Accepted only if all four rubric requirements pass. Tests blocked at compile are recorded as not run.",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.6\n",
+  "result": "0/1 accepted in each condition. Both compilation failures blocked both runtime checks. This single paired sample provides no observed gain in executable correctness."
+}
