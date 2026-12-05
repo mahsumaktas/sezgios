@@ -238,7 +238,12 @@ def evaluate(folder, state, task, item, model, check, guest):
             raise ValueError(review)
         item.update(stage="publish", verdict=review)
         save(folder, state)
-    publish(folder, state, task, item, work)
+    # A pause is delivered after the commit, checkpoint and ref agree.
+    masked = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT, signal.SIGALRM})
+    try:
+        publish(folder, state, task, item, work)
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, masked)
 
 
 def report(folder, state, tasks):
@@ -338,7 +343,10 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, 
             if not ready:
                 state["status"] = "complete" if len(done) == len(tasks) else "blocked"
                 break
-            task = ready[0]
+            # Resume the unfinished worktree before retrying older blocked tasks.
+            # Publishing another task first would move its expected parent commit.
+            task = next((t for t in ready if state["tasks"].get(t["id"], {}).get("stage")
+                         in ("design", "develop", "inspect", "test", "review", "publish")), ready[0])
             name = task["id"]
             item = state["tasks"].setdefault(name, {"stage": "new"})
             try:
@@ -376,6 +384,7 @@ def drive(root, folder, limit=None, pilot=False, model=ask, check=frozen_check, 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--durum", action="store_true", help="show progress without starting the queue")
+    parser.add_argument("--duraklat", action="store_true", help="pause the running queue and confirm its checkpoint")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prova", action="store_true", help="first two dependent tasks in the original persistent pilot")
     mode.add_argument("--onceki", action="store_true", help="resume the original memory-only queue")
@@ -385,6 +394,9 @@ def main():
     parser.add_argument("--adet", type=int, help="stop after this many further accepted tasks")
     parser.add_argument("--dakika", type=int, help="pause after this many minutes")
     args = parser.parse_args()
+    if args.duraklat and (args.durum or args.ac or args.onizleme or args.plan or
+                          args.adet is not None or args.dakika is not None):
+        parser.error("--duraklat accepts only an optional --prova or --onceki")
     if args.plan:
         plan, _, _, _ = load_plan(ROOT, alpha=True)
         print(f"SezgiOS 0.1-alpha | {len(plan['tasks'])} görev / tasks")
@@ -402,6 +414,9 @@ def main():
     folder = ROOT / ".sezgios/gece" / ("prova" if args.prova else "ana" if args.onceki else "alfa")
     if folder.resolve() != folder:
         raise ValueError("Run directory must be inside the project")
+    if args.duraklat:
+        from tools.gece_duraklat import pause
+        return pause(ROOT, folder)
     if args.ac or args.onizleme:
         if args.durum or args.adet is not None or args.dakika is not None:
             parser.error("Choose launch or queue options")

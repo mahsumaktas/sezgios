@@ -6,6 +6,8 @@
 
 ## Start and use
 
+To pause the active main queue from Finder, double-click [Duraklat.command](../Duraklat.command). Use `./Gece.command --duraklat` from another Terminal for the same action. When it prints `paused`, the runner has stopped and saved its checkpoint. Accepted tasks are preserved. An unfinished model response is generated again on resume. Run [Gece.command](../Gece.command) to continue.
+
 ```sh
 ./Gece.command --onizleme
 ./Gece.command

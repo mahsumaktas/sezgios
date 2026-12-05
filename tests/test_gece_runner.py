@@ -96,6 +96,23 @@ class NightQueueTests(unittest.TestCase):
         self.assertEqual(self.run_queue(), 0)
         self.assertEqual(self.events.count(("test", "third", None)), 1)
 
+    def test_paused_worktree_finishes_before_older_blocked_task_retries(self):
+        self.bad.add("first")
+        self.interrupt = ("inceleyen", "verified")
+        self.assertEqual(self.run_queue(), 0)
+        state = self.state()
+        self.assertEqual(state["status"], "paused")
+        self.assertEqual(state["tasks"]["first"]["stage"], "blocked")
+        self.assertEqual(state["tasks"]["third"]["stage"], "review")
+        self.bad.clear()
+        self.events.clear()
+        self.assertEqual(self.run_queue(), 0)
+        state = self.state()
+        self.assertEqual(self.events[0], ("inceleyen", "third", "verified"))
+        self.assertEqual(state["status"], "complete")
+        self.assertEqual(state["tasks"]["third"]["commit"],
+                         gece.git(self.folder / "depo.git", "rev-parse", state["tip"] + "~2"))
+
     def test_trusted_gate_uses_git_blobs(self):
         self.run_queue(limit=1)
         state = self.state()

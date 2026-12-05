@@ -6,6 +6,8 @@
 
 ## Başlat ve kullan
 
+Çalışan ana kuyruğu Finder’dan duraklatmak için [Duraklat.command](../Duraklat.command) dosyasına çift tıkla. İkinci bir Terminal’de `./Gece.command --duraklat` aynı işi yapar. `paused` göründüğünde çalıştırıcı kapanmış ve son aşama kaydedilmiştir. Kabul edilmiş görevler korunur. Yarım kalan model yanıtı devam ederken yeniden üretilir. [Gece.command](../Gece.command) ile devam edebilirsin.
+
 ```sh
 ./Gece.command --onizleme
 ./Gece.command
