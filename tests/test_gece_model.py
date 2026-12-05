@@ -236,6 +236,7 @@ class GeceModelTest(unittest.TestCase):
             self.assertNotEqual(subprocess.run([*command, "/usr/bin/touch", str(path)], capture_output=True).returncode, 0)
         subprocess.run([*command, "/usr/bin/touch", str(self.logs / "output")], check=True)
 
+    @unittest.skipUnless(sys.platform == "darwin", "private model runs need the macOS sandbox")
     def test_private_server_uses_only_installed_profile_and_private_environment(self):
         lock = self.work / "existing.lock"
         lock.touch(mode=0o400)
