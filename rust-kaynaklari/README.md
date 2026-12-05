@@ -35,6 +35,8 @@ Tam kitapları tarayıcıda okumak için `rust-kaynaklari/.cache/1.100.0/rust-do
 
 Yerel Inkling bu sürümde çağrıyı yanlış yazdı. Doğru biçim `DropGuard::dismiss(guard)`. Örnekte hata dönüşü eski baytı geri yükler, başarı yeni değeri korur. İki davranış testle doğrulandı. [Derlenen Rust örneği](ornekler/drop_guard.rs) · [İlk model yanıtları](../kanit/rust-kaynaklari-001/kod.json)
 
+FLS, Async Book, 2026 hedefleri ve Clippy kural dizini için [5 Aralık ek paketini](paket-2026-12-05.md) aç. Not, iki teknik düzeltmeyi ve kaynakların hangi sürümden geldiğini gösterir.
+
 ## Kütüphane kaynakları
 
 Üç sürümün kaynak kodu ve lisansları `rust-kaynaklari/.cache/crates/` altında hazır. Mevcut zamanlayıcının harici bağımlılık sayısı sıfır. Sabit kapasiteli bir vektörün dolduğunda ne yaptığını görmek için `rg -n 'fn push' rust-kaynaklari/.cache/crates/heapless-0.9.4/src/vec/mod.rs` çalıştır.

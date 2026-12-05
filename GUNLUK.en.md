@@ -64,3 +64,7 @@ This measures throughput over ready inputs. Interrupt response time, battery con
 We verified the official manual matching the installed 1.100.0 compiler and the published source of three crates. Fourteen page lookups ran offline. The large files stay local. A fresh checkout can retrieve the same contents through the installer. [Rust guide](rust-kaynaklari/README.en.md) · [Integrity and lookup record](kanit/rust-kaynaklari-001/kabul.json)
 
 Local Inkling answered the same ARM64 question first without a reference, then with a manually selected excerpt. The score went from 3/4 to 4/4. The difference was Rust's default linker, `lld`. In a separate task we requested `no_std` Rust code. Both first attempts failed to compile. The response with documentation called `dismiss` as a method. Codex corrected the example and its commit and rollback tests passed. Each task used one model and a fixed seed. [Question and scoring](kanit/rust-kaynaklari-001/ajan.json) · [Code, prompts and diagnostics](kanit/rust-kaynaklari-001/kod.json) · [Working example](rust-kaynaklari/ornekler/drop_guard.rs)
+
+## 5 December 2026 · External Rust knowledge pack
+
+We checked the integrity of all 2,612 files and added 247 files from five sections to the local references. Four files matched pinned upstream revisions. The installed compiler reported E0277 in the pack’s async example and accepted the corrected signature. [Review and usage](rust-kaynaklari/paket-2026-12-05.en.md) · [Evidence](kanit/rust-paket-001/inceleme.json)

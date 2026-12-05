@@ -35,6 +35,8 @@ Open `rust-kaynaklari/.cache/1.100.0/rust-docs/share/doc/rust/html/index.html` i
 
 Local Inkling missed this API detail. The working call is `DropGuard::dismiss(guard)`. Returning an error restores the previous byte, while success keeps the new value. Both outcomes have passing tests. [Compiled Rust example](ornekler/drop_guard.rs) · [First model responses](../kanit/rust-kaynaklari-001/kod.json)
 
+For the FLS, Async Book, 2026 goals and Clippy lint catalog, open the [5 December supplement](paket-2026-12-05.en.md). It records two corrections and where the sources came from.
+
 ## Crate sources
 
 The published sources and licenses for these versions live in `rust-kaynaklari/.cache/crates/`. The current scheduler has zero external dependencies. To inspect what happens when a fixed-capacity vector fills up, run `rg -n 'fn push' rust-kaynaklari/.cache/crates/heapless-0.9.4/src/vec/mod.rs`.

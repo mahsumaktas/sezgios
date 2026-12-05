@@ -1,0 +1,92 @@
+{
+  "verified_at": "2026-12-05T01:05:15.858030+00:00",
+  "archive": "rust-knowledge-pack-2026-12-05.zip",
+  "bytes": 4541936,
+  "sha256": "82d0c179e9a20cc650c5fa6d484c8422053c200a48fbc661c918712e1a1921cc",
+  "files": 2612,
+  "crc_errors": 0,
+  "unpacked_bytes": 11285047,
+  "subject_sections": 6,
+  "crate_catalog_domains": 16,
+  "crate_catalog_rows": 125,
+  "unique_crates_in_domain_tables": 125,
+  "clippy_lints": 839,
+  "blog_posts": 36,
+  "gotcha_checklist": 24,
+  "installed": {
+    "async-book": 49,
+    "clippy-lints": 4,
+    "fls": 34,
+    "project-goals-2026": 156,
+    "release-notes": 4
+  },
+  "upstream_byte_matches": [
+    {
+      "file": "fls/src/inline-assembly.rst",
+      "url": "https://raw.githubusercontent.com/rust-lang/fls/bca860e8dab52715effdd49a792347b262f5e539/src/inline-assembly.rst",
+      "sha256": "380f027e845739d6fd05f556c119d55cfb94588e7485b31043c0d8684f3f54af",
+      "bytes": 47401
+    },
+    {
+      "file": "async-book/src/02_execution/02_future.md",
+      "url": "https://raw.githubusercontent.com/rust-lang/async-book/840327a2e8ea30644b2a6c8940d467183a17c43d/src/02_execution/02_future.md",
+      "sha256": "6e4ba6bf80373302ad6117e5df6b6bfdbd621fa9ba782dcc5dfd7f1e4afa6ce3",
+      "bytes": 3701
+    },
+    {
+      "file": "project-goals-2026/2026/allocators-1.0.md",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust-project-goals/a9fd5046cd04ee55523a49fd00bef3c0963e7820/src/2026/allocators-1.0.md",
+      "sha256": "20290f80f48dd2612226f87888c4b5f9b8ee0f810b9ae74060662124c891332b",
+      "bytes": 3811
+    },
+    {
+      "file": "release-notes/RELEASES.md",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/1.100.1/RELEASES.md",
+      "sha256": "884cb5f0182b4eb018e76e0872e223ac16c7f04c6a1941b6dca35baf9ae29a13",
+      "bytes": 944973
+    }
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+  "compilation_checks": [
+    {
+      "name": "retry_as_printed_with_E_defined",
+      "edition": "2024",
+      "source": "#![no_std]\n#![allow(dead_code, unused_imports)]\nstruct E;\nasync fn retry<F>(f: F) where F: AsyncFn() -> Result<(), E> { f().await?; }\n",
+      "exit_code": 1,
+      "error_codes": [
+        "E0277"
+      ]
+    },
+    {
+      "name": "retry_with_result",
+      "edition": "2024",
+      "source": "#![no_std]\n#![allow(dead_code, unused_imports)]\nstruct E;\nasync fn retry<F>(f: F) -> Result<(), E> where F: AsyncFn() -> Result<(), E> { f().await }\n",
+      "exit_code": 0,
+      "error_codes": []
+    },
+    {
+      "name": "async_in_trait",
+      "edition": "2021",
+      "source": "#![no_std]\n#![allow(dead_code, unused_imports)]\nstruct E;\ntrait Read { async fn read(&self) -> u8; }\n",
+      "exit_code": 0,
+      "error_codes": []
+    },
+    {
+      "name": "std_lazylock_in_no_std",
+      "edition": "2021",
+      "source": "#![no_std]\n#![allow(dead_code, unused_imports)]\nstruct E;\nuse std::sync::LazyLock;\n",
+      "exit_code": 1,
+      "error_codes": [
+        "E0433"
+      ]
+    },
+    {
+      "name": "features_in_project_edition",
+      "edition": "2021",
+      "source": "#![no_std]\n#![allow(dead_code, unused_imports)]\nstruct E;\nfn value(x:Option<u8>)->Result<u8,!>{ let n=match x { v if let Some(y)=v => y, _ => 0 }; core::assert_matches!(n,0..=255); let _: core::range::Range<u8> = (0..2).into(); Ok(n) }\n",
+      "exit_code": 0,
+      "error_codes": []
+    }
+  ],
+  "clean_restore_identical_files": 247
+}

@@ -64,3 +64,7 @@ Bu ölçüm hazır girdiler üzerindeki işlem hacmini gösterir. Tek bir kesmey
 Kurulu 1.100.0 derleyicisiyle eşleşen resmî belgeleri ve üç kütüphanenin kaynaklarını doğruladık. Depodan ağsız 14 sayfa sorgusu çalıştı. Büyük dosyalar yerelde tutuluyor. Temiz bir kopyada kurulum betiği aynı içerikleri indirebiliyor. [Rust kılavuzu](rust-kaynaklari/README.md) · [Bütünlük ve sorgu kaydı](kanit/rust-kaynaklari-001/kabul.json)
 
 Aynı yerel Inkling'e aynı ARM64 sorusu önce kaynaksız, sonra elle seçilen belge bölümüyle verildi. Doğru maddeler 3/4'ten 4/4'e çıktı. Fark, Rust'ın varsayılan bağlayıcısı `lld` idi. Ayrı bir görevde modelden `no_std` Rust kodu istedik. İki ilk yanıt da derlenmedi. Belgeli yanıtta `dismiss` yanlışlıkla yöntem olarak çağrılmıştı. Codex'in düzelttiği örnek derlendi, başarı ve geri alma testleri geçti. İki görev de tek model ve sabit tohumla denendi. [Soru ve puanlama](kanit/rust-kaynaklari-001/ajan.json) · [Kod, istemler ve derleyici hataları](kanit/rust-kaynaklari-001/kod.json) · [Çalışan örnek](rust-kaynaklari/ornekler/drop_guard.rs)
+
+## 5 Aralık 2026 · Dış Rust bilgi paketi
+
+Arşivdeki 2.612 dosyanın bütünlüğünü denetledik. Beş bölümdeki 247 dosyayı yerel kaynaklara ekledik. Dört dosya sabit upstream revizyonlarıyla eşleşti. Kurulu derleyici, paket özetindeki async örneğinde E0277 verdi ve düzeltilmiş imzayı kabul etti. [İnceleme ve kullanım](rust-kaynaklari/paket-2026-12-05.md) · [Ham kayıt](kanit/rust-paket-001/inceleme.json)
