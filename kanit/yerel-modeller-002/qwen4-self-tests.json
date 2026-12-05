@@ -1,0 +1,29 @@
+{
+  "case": ".sezgios/bench/secim-003/qwen4-implement-rgsc21o2",
+  "profile": "qwen4",
+  "observed_models": [
+    "qwen4-local"
+  ],
+  "input_sha256": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+  "output_hashes": {
+    "MAP.en.md": "aa58ff9636227aeb416bf702262583ab8b578fd4d514b23edd21f13b13070b5a",
+    "MAP.md": "28ce0a29db111288a0e1dad7f939ae664ce6957f23a44124b2c490e21f17a421",
+    "crates/scheduler/src/lib.rs": "9df0ad4e04c867385667a2dee0af5d086215893a86bc00a05fd9d83900cccfc8",
+    "crates/scheduler/src/ticks.rs": "5a0f128651a4cb53e29932e4982c3904405f10bcc7a9008a1bb072183298d4ef",
+    "crates/scheduler/ticks.en.md": "67cf975477890a0984cc4544da80694d16398bfc63ba5c03d6dd2290262a7ca5",
+    "crates/scheduler/ticks.md": "cf50355c5bf4835385704e8dc8e302e25907d1eac5896b6d28c163de1a6900fd"
+  },
+  "policy_status": "failed",
+  "policy_exit": 101,
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+  "library_unit_tests": {
+    "passed": 0,
+    "failed": 2,
+    "ignored": 0
+  },
+  "cargo_stdout": "running 2 tests\ntest ticks::tests::test_remaining_basic ... FAILED\ntest ticks::tests::test_remaining_wrapping ... FAILED\n\nfailures:\n\n---- ticks::tests::test_remaining_basic stdout ----\n\nthread 'ticks::tests::test_remaining_basic' (99961784) panicked at crates/scheduler/src/ticks.rs:23:9:\nassertion `left == right` failed\n  left: None\n right: Some(4294967295)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- ticks::tests::test_remaining_wrapping stdout ----\n\nthread 'ticks::tests::test_remaining_wrapping' (99961785) panicked at crates/scheduler/src/ticks.rs:33:9:\nassertion `left == right` failed\n  left: None\n right: Some(2147483648)\n\n\nfailures:\n    ticks::tests::test_remaining_basic\n    ticks::tests::test_remaining_wrapping\n\ntest result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "logs": [
+    ".sezgios/self-test-evidence/qwen4-implement-rgsc21o2-druf_7bh/1.stderr.log",
+    ".sezgios/self-test-evidence/qwen4-implement-rgsc21o2-druf_7bh/1.stdout.log"
+  ]
+}

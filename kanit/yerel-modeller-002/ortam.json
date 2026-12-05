@@ -1,0 +1,40 @@
+{
+  "hardware": "Apple M5",
+  "ram_bytes": 34359738368,
+  "os": "27.2.1",
+  "pi_version": "1.8.0",
+  "profiles": {
+    "inkling": {
+      "file": "Inkling-2-Mini-Unbound-v3.1-Q4_K_M.gguf",
+      "bytes": 17782517280,
+      "build": "b12921-08dc1cea9",
+      "context": 8192
+    },
+    "qwen": {
+      "files": [
+        "Qwen3.8-27B-OBLITERATED-Q4_K_M.gguf"
+      ],
+      "bytes": 16810705952,
+      "build": "version: 1.1.0-dev (build 12921, commit 08dc1cea9)",
+      "context": 8192
+    },
+    "qwen4": {
+      "files": [
+        "Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+        "Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf"
+      ],
+      "bytes": 29809193248,
+      "build": "version: 1.1.1-dev (build 13002, commit e339c7d31)",
+      "context": 8192
+    },
+    "bonsai": {
+      "files": [
+        "Ternary-Bonsai-2.5-27B-Q2_0.gguf"
+      ],
+      "bytes": 7673194848,
+      "build": "version: 1.1.1-dev (build 13002, commit e339c7d31)",
+      "context": 8192
+    }
+  },
+  "scope": "Text local inference only. Bytes give on-disk weight size, not runtime memory. The new weights and runtime archive matched the hashes in dosyalar.json."
+}

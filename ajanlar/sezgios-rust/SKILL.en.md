@@ -7,11 +7,13 @@ description: Design, implement or independently review a small change to the Sez
 
 Start with the affected symbol, its caller and its test in the map. To select the next task, compare the roadmap’s acceptance criterion with the latest journal evidence. If the agent cannot read a file, ask for the specific path and symbol. [Roadmap](../../YOL.en.md) · [Journal](../../GUNLUK.en.md)
 
+For a new Rust module, identify its single responsibility, entry point and independent test. Record its location in MAP.md and MAP.en.md. Keep durable notes in paired Turkish and English files with reciprocal links.
+
 ## Your role
 
 - **Architect.** Select one component. Identify its current interface and caller. Give its input, output, error behavior, files to change and a concrete acceptance example.
 - **Implementer.** Produce a small, compilable first draft for the assigned files and acceptance criterion. Keep device access separate from policy. Identify the assumption the reviewer should test.
-- **Reviewer.** Read the draft before running it. Pick a separate input and derive the expectation independently. For the first mismatch, give the input, expectation, observation and affected symbol. Identify unexecuted checks. Preserve the raw request, model ID, response, review and corrections per project rules. [Division of work](../../kararlar/0002-yerel-model.en.md)
+- **Reviewer.** Read the draft before running it. Pick a separate input and derive the expectation independently. For the first mismatch, give the input, expectation, observation and affected symbol. Run the unit tests added by the draft, too. When one fails, derive its expected value again from the task specification. Identify unexecuted checks. Preserve the raw request, model ID, response, review and corrections per project rules. [Division of work](../../kararlar/0002-yerel-model.en.md)
 
 ## Target checks
 

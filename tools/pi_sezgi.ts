@@ -1,9 +1,38 @@
 import { Type } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { existsSync, realpathSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+function physicalPath(path: string): string {
+    // A write can create missing directories beneath an existing symlink.
+    let ancestor = path;
+    while (!existsSync(ancestor) && ancestor !== dirname(ancestor)) ancestor = dirname(ancestor);
+    return resolve(realpathSync.native(ancestor), relative(ancestor, path));
+}
+
+function targetsSessions(input: string, cwd: string): boolean {
+    // Match Pi's @ prefix, Unicode spaces, home paths and file URLs.
+    let path = input.replace(/^@/, "").replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000]/g, " ");
+    if (path === "~" || path.startsWith("~/")) path = homedir() + path.slice(1);
+    if (path.startsWith("file://")) path = fileURLToPath(path);
+    const sessions = resolve(cwd, ".sezgios/sessions");
+    const target = resolve(cwd, path);
+    if (target === sessions || target.startsWith(sessions + sep)) return true;
+    const physicalSessions = physicalPath(sessions);
+    const physicalTarget = physicalPath(target);
+    return physicalTarget === physicalSessions || physicalTarget.startsWith(physicalSessions + sep);
+}
 
 export default function (pi: ExtensionAPI) {
     const python = process.env.SEZGI_AGENT_PYTHON || "python3";
-    pi.on("tool_call", event => {
+    const fileTools = new Set(["read", "grep", "find", "ls", "edit", "write"]);
+    pi.on("tool_call", (event, ctx) => {
+        if (fileTools.has(event.toolName) && "path" in event.input && typeof event.input.path === "string"
+            && targetsSessions(event.input.path, ctx.cwd)) {
+            return {block: true, reason: "Private Pi session history. Use the current conversation for context and inspect the requested project files."};
+        }
         if (event.toolName === "read") event.input.limit ??= 32;
         if (event.toolName === "grep") event.input.limit ??= 8;
     });

@@ -1,0 +1,67 @@
+{
+  "task": "architect",
+  "profile": "qwen4",
+  "observed_models": [
+    "qwen4-local"
+  ],
+  "timeout_seconds": 420,
+  "assistant_turn_ms": [
+    7627,
+    3822,
+    2000,
+    2238,
+    2079,
+    1720,
+    2208,
+    2075,
+    2212,
+    1794,
+    7752,
+    2136,
+    1878,
+    2237,
+    2046,
+    9660,
+    10176,
+    1981,
+    2003,
+    11686,
+    11148,
+    2024,
+    2266,
+    621
+  ],
+  "assistant_total_seconds": 95.389,
+  "elapsed_seconds": 420.33,
+  "exit": 143,
+  "timed_out": true,
+  "requested": {
+    "read": 8,
+    "grep": 17
+  },
+  "completed": {
+    "read": 8,
+    "grep": 17
+  },
+  "failed": {},
+  "checks": {
+    "finished": false,
+    "model_observed": true,
+    "scope": true,
+    "load_and_save_lines": false,
+    "zero_sector_writes": false,
+    "inspected_both_sources": true,
+    "cited_boundaries": false
+  },
+  "all_pass": false,
+  "changes": [],
+  "input_sha256": "f8f70d493a25e7ade255d5338bfd1922e35d3da2b74c89aa688a7ebf29e69383",
+  "prompt_sha256": "f65cc6fa1c191c24cbd1e0f7b8ac4aa79e0870cf7bfe832f364d0c212c890c6a",
+  "output_hashes": {},
+  "source_delta": [
+    "tools/pi_sezgi.ts"
+  ],
+  "first_attempt_credit": false,
+  "harness_stderr": "Loading local model qwen4-local…\n",
+  "final_answer": ""
+}

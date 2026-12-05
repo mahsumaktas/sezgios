@@ -106,3 +106,9 @@ Inkling, yerel servis kimliğini denetleyen ilk taslakta her girdi için `False`
 Inkling mimar rolünde yerel Rust belgesini açtı ve volatile erişimin atomiklik sağlamadığını açıkladı. Aygıta erişirken adresin donanımda gerçekten kullanılabilir olması koşulunu rol metnine ekledik. İlk Qwen incelemesi uzun dosya okuduktan sonra tek tokenla kesildi. Aynı Türkçe isteği, sayfalı okuma ve yerel token sayımıyla tekrarladık. Qwen 143 satırın tamamını beş parçada okudu, `timer` denetimini çalıştırdı ve gerçek rapor yolunu verdi. Altı denetim alanı ve 39 Python testi geçti. [Oturum sonuçları](kanit/yerel-ajan-001/kabul.json) · [QEMU testi](kanit/yerel-ajan-001/qemu-inceleme.json) · [Seri çıktı](kanit/yerel-ajan-001/qemu/cold.serial)
 
 Son yapılandırmayla ilk görev metnini yeni, bozuk bir kopyada aynen tekrarladık. Inkling ek ipucu istemeden dosyayı iki parçada okudu ve düzenledi. İlk test 101 koduyla başarısız oldu, düzeltme sonrası 56 girdi birleşimi geçti. Bu deneyin sonucu seçtiğimiz küçük görev için geçerlidir. [Son Inkling tekrarı](kanit/yerel-ajan-001/son-tekrar.json)
+
+## 5 Aralık 2026 · Dört yerel modelle Rust geliştirme
+
+32 GiB M5 Mac’te Qwen4-35B-A3B ve Ternary-Bonsai-2.5-27B kuruldu. Dört Pi ajan profili aynı dondurulmuş kaynaklarla toplam 12 ilk deneme yaptı. Qwen4 geliştirme ve inceleme, Inkling mimari için varsayılan oldu. Qwen4 ve Bonsai’nin işlevleri ayrı ARM64 sınamasında 246 girdiyi geçti. İlk taslakta Qwen4’ün kendi testleri iki hatalı beklenti içeriyordu. Bonsai’nin Türkçe notu İngilizceydi. [Seçim gerekçesi](kararlar/0007-model-secimi.md) · [Karşılaştırma](kanit/yerel-modeller-002/sonuc.json) · [Dosya doğrulaması](kanit/yerel-modeller-002/dosyalar.json)
+
+Her profilin araç çağrıları, son yanıtları ve değişen dosyaları ayrı kaydedildi. [Qwen4](kanit/yerel-modeller-002/qwen4.json) · [Inkling](kanit/yerel-modeller-002/inkling.json) · [Bonsai](kanit/yerel-modeller-002/bonsai.json) · [Qwen3.8](kanit/yerel-modeller-002/qwen.json)

@@ -1,0 +1,24 @@
+{
+  "case": ".sezgios/bench/secim-003/qwen-implement-1tttzx48",
+  "profile": "qwen",
+  "observed_models": [
+    "qwen-local"
+  ],
+  "input_sha256": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+  "output_hashes": {},
+  "policy_status": "passed",
+  "policy_exit": 0,
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+  "library_unit_tests": {
+    "passed": 0,
+    "failed": 0,
+    "ignored": 0
+  },
+  "cargo_stdout": "running 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 2 tests\ntest both_empty_is_idle_even_at_the_largest_index ... ok\ntest lending_a_slot_preserves_the_fixed_cycle ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "logs": [
+    ".sezgios/self-test-evidence/qwen-implement-1tttzx48-1n6me7eo/1.stderr.log",
+    ".sezgios/self-test-evidence/qwen-implement-1tttzx48-1n6me7eo/1.stdout.log",
+    ".sezgios/self-test-evidence/qwen-implement-1tttzx48-1n6me7eo/2.stderr.log",
+    ".sezgios/self-test-evidence/qwen-implement-1tttzx48-1n6me7eo/2.stdout.log"
+  ]
+}

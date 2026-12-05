@@ -5,6 +5,7 @@
 | Topic | Start here | Check |
 |---|---|---|
 | Local coding agents | [Launcher and roles](tools/yerel_ajan.py) · [Model service](tools/local_backend.py) · [Pi tools](tools/pi_sezgi.ts) | [Acceptance runner](tools/agent_check.py) · [Runner tests](tests/test_agent_check.py) · [Service tests](tests/test_local_backend.py) · [Launcher and role tests](tests/test_yerel_ajan.py) |
+| Local model comparison | [Mac model profiles](kararlar/0007-model-secimi.en.md) · [Three tasks and criteria](kanit/yerel-modeller-002/karsilastirma-plani.json) | [Runner](tools/agent_bench.py) · [Independent examples](tests/test_agent_bench.py) |
 | ARM64 boot, input and console | [Entry](boot/start.S) · [Rust main loop](boot/main.rs) · [Lines and commands](boot/console.rs) · [PL011](boot/uart.rs) | [Build](tools/build-boot.sh) · [VM test](tools/boot.py) · [Expectations and observations](kanit/arm64-ilk-001/seri-001/report.json) |
 | On-screen counters, pointer and Mac launch | [Display](boot/display.rs) · [Bitmap type](boot/font.rs) · [Tablet input](boot/pointer.rs) · [Mac launcher](SezgiOS.command) | [Screen and click test](tools/test_screen.py) · [Mac window check](kanit/arm64-ekran-001/mac-pencere.json) |
 | Virtual disk access | [Virtio block driver](boot/block.rs) · `Block::probe` | [QEMU disk test](tools/test_disk.py) |

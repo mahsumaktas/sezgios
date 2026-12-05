@@ -1,0 +1,31 @@
+{
+  "case": ".sezgios/bench/secim-003/bonsai-implement-_4ns7tv7",
+  "profile": "bonsai",
+  "observed_models": [
+    "bonsai-local"
+  ],
+  "input_sha256": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+  "output_hashes": {
+    "MAP.en.md": "adcd441dc99e397d2255261dc222e984a62111c0a65c86461cbf49b815f76b9f",
+    "MAP.md": "a41820cdcdfea2d55e752bdb7d60dd476d3de7077b7fa9e65b526352cb8b6ac8",
+    "crates/scheduler/src/lib.rs": "9df0ad4e04c867385667a2dee0af5d086215893a86bc00a05fd9d83900cccfc8",
+    "crates/scheduler/src/ticks.rs": "95b785088330527fc7bd7c69a149b015a9e5258b748b0f970bb27f48caab17f8",
+    "crates/scheduler/ticks.en.md": "266bee694ecac0aa18e1f9c9b447a97abd1937acbfc47a20901b354f841a6a76",
+    "crates/scheduler/ticks.md": "cb8b60d81e5eff2ad3b8fc756136f542d10f71260298330c6f5f90f41fae8dbd"
+  },
+  "policy_status": "passed",
+  "policy_exit": 0,
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+  "library_unit_tests": {
+    "passed": 5,
+    "failed": 0,
+    "ignored": 0
+  },
+  "cargo_stdout": "running 5 tests\ntest ticks::tests::ambiguous_distance_is_none ... ok\ntest ticks::tests::forward_distance ... ok\ntest ticks::tests::max_forward_distance ... ok\ntest ticks::tests::zero_distance ... ok\ntest ticks::tests::wraps_forward ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 2 tests\ntest both_empty_is_idle_even_at_the_largest_index ... ok\ntest lending_a_slot_preserves_the_fixed_cycle ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "logs": [
+    ".sezgios/self-test-evidence/bonsai-implement-_4ns7tv7-pkpg8sfv/1.stderr.log",
+    ".sezgios/self-test-evidence/bonsai-implement-_4ns7tv7-pkpg8sfv/1.stdout.log",
+    ".sezgios/self-test-evidence/bonsai-implement-_4ns7tv7-pkpg8sfv/2.stderr.log",
+    ".sezgios/self-test-evidence/bonsai-implement-_4ns7tv7-pkpg8sfv/2.stdout.log"
+  ]
+}

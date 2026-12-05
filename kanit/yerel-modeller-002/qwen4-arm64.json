@@ -1,0 +1,14 @@
+{
+  "target": "aarch64-unknown-none-softfloat",
+  "extra_const_cases": 246,
+  "test_seed": 36501,
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "kernel_library": {
+    "exit": 0,
+    "output": ""
+  },
+  "independent_probe": {
+    "exit": 0,
+    "output": ""
+  }
+}

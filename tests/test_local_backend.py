@@ -96,7 +96,45 @@ class LocalBackendTest(unittest.TestCase):
                 with local.backend("qwen"):
                     self.fail("concurrent model load accepted")
 
-    @patch.object(local, "qwen_files", return_value=(Path("/llama-server"), Path("/weights.gguf")))
+    def test_qwen4_checks_both_default_shards_and_uses_its_own_settings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            model = Path(folder) / "part1.gguf"
+            companion = Path(folder) / "part2.gguf"
+            model.write_bytes(b"1")
+            server = Path(folder) / "llama-server"
+            server.touch(mode=0o700)
+            env = {"SEZGI_QWEN4_LLAMA_SERVER": str(server), "SEZGI_LLAMA_SERVER": "/missing",
+                   "SEZGI_QWEN_GGUF": "/missing", "SEZGI_QWEN_TEMPLATE": "/missing"}
+            with patch.dict(local.os.environ, env, clear=True), patch.object(local, "QWEN4_MODEL", model), \
+                 patch.object(local, "QWEN4_COMPANION", companion):
+                with self.assertRaisesRegex(RuntimeError, "part2.gguf"):
+                    local.doctor("qwen4")
+                companion.write_bytes(b"2")
+                self.assertEqual(local.doctor("qwen4"), f"{model.resolve()} via {server.resolve()}")
+                custom = Path(folder) / "custom.gguf"
+                custom.write_bytes(b"3")
+                with patch.dict(local.os.environ, {"SEZGI_QWEN4_GGUF": str(custom)}):
+                    self.assertEqual(local.model_files("qwen4"), (server.resolve(), custom.resolve()))
+
+    def test_bonsai_has_independent_defaults_and_overrides(self):
+        with tempfile.TemporaryDirectory() as folder:
+            model = Path(folder) / "bonsai.gguf"
+            model.write_bytes(b"weights")
+            server = Path(folder) / "llama-server"
+            server.touch(mode=0o700)
+            env = {"SEZGI_QWEN4_GGUF": "/missing", "SEZGI_QWEN4_LLAMA_SERVER": "/missing",
+                   "SEZGI_QWEN4_TEMPLATE": "/missing", "SEZGI_QWEN_TEMPLATE": "/missing"}
+            with patch.dict(local.os.environ, env, clear=True), patch.object(local, "BONSAI_MODEL", model), \
+                 patch.object(local, "SEZGIOS_SERVER", server):
+                self.assertEqual(local.doctor("bonsai"), f"{model.resolve()} via {server.resolve()}")
+                with patch.dict(local.os.environ, {"SEZGI_BONSAI_GGUF": "/missing"}):
+                    with self.assertRaisesRegex(RuntimeError, "SEZGI_BONSAI_GGUF"):
+                        local.doctor("bonsai")
+                with patch.dict(local.os.environ, {"SEZGI_BONSAI_LLAMA_SERVER": "/missing"}):
+                    with self.assertRaisesRegex(RuntimeError, "SEZGI_BONSAI_LLAMA_SERVER"):
+                        local.doctor("bonsai")
+
+    @patch.object(local, "model_files", return_value=(Path("/llama-server"), Path("/weights.gguf")))
     @patch.object(local, "wait_for_inkling")
     @patch.object(local, "ready", return_value=True)
     @patch.object(local.subprocess, "Popen")
@@ -104,16 +142,24 @@ class LocalBackendTest(unittest.TestCase):
         process = Mock()
         process.poll.return_value = None
         spawn.return_value = process
-        with self.assertRaises(KeyboardInterrupt):
-            with local.backend("qwen") as (base, alias):
-                port = int(base.split(":")[-1].split("/")[0])
-                self.assertGreater(port, 0)
-                self.assertEqual(alias, "qwen-local")
-                raise KeyboardInterrupt
-        command = spawn.call_args.args[0]
-        for flag, value in [("--model", "/weights.gguf"), ("--alias", alias),
-                            ("--port", str(port)), ("--host", "127.0.0.1")]:
-            self.assertEqual(command[command.index(flag) + 1], value)
-        self.assertIn("--offline", command)
-        process.terminate.assert_called_once()
-        process.wait.assert_called()
+        for profile, expected_alias in local.LOCAL_ALIASES.items():
+            with self.subTest(profile=profile), self.assertRaises(KeyboardInterrupt):
+                with local.backend(profile) as (base, alias):
+                    port = int(base.split(":")[-1].split("/")[0])
+                    self.assertGreater(port, 0)
+                    self.assertEqual(alias, expected_alias)
+                    raise KeyboardInterrupt
+            command = spawn.call_args.args[0]
+            for flag, value in [("--model", "/weights.gguf"), ("--alias", alias),
+                                ("--port", str(port)), ("--host", "127.0.0.1")]:
+                self.assertEqual(command[command.index(flag) + 1], value)
+            self.assertIn("--offline", command)
+            if profile == "qwen4":
+                self.assertEqual(command[command.index("-ot") + 1], "per_layer_token_embd=CPU")
+                self.assertNotIn("--chat-template-file", command)
+            else:
+                self.assertNotIn("-ot", command)
+            ready.assert_called_with(port, alias)
+            process.terminate.assert_called_once()
+            process.wait.assert_called()
+            process.reset_mock()

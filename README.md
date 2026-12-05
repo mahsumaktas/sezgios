@@ -14,7 +14,7 @@ Yerel model, kabul ölçütü önceden belirlenmiş işin ilk taslağını yazar
 
 ## Yerel kodlama ajanını çalıştırma
 
-Depo kökünde npm ile Pi Coding Agent 1.8.0 kur (Node ≥22.19.0). Başlatıcı Python ≥3.9 gerektirir. Kurulumun hazır olduğu Mac’te Inkling’i başlat, iki model profilini kontrol et ve etkileşimli oturum aç.
+Depo kökünde npm ile Pi Coding Agent 1.8.0 kur (Node ≥22.19.0). Başlatıcı Python ≥3.9 gerektirir. Bu Mac’te dört yerel profil var. `qwen4` Qwen4-35B-A3B, `qwen` Qwen3.8-27B, `bonsai` Ternary-Bonsai-2.5-27B ve `inkling` Inkling-2-Mini kullanır. Aşağıdaki komutlar kurulumu denetler ve bir mimari oturum açar.
 
 ```sh
 npm ci --prefix ajanlar/runtime --ignore-scripts
@@ -23,17 +23,17 @@ python3 tools/yerel_ajan.py --doctor
 python3 tools/yerel_ajan.py inkling --rol mimar --lang tr
 ```
 
-Aynı model ve rolün son oturumuna `--devam` ile dön. Tek bir istekten sonra çıkmak için `-p` kullan. `mimar` tasarlar, `gelistirici` dosyaları düzenler, `inceleyen` taslağı denetler. Varsayılanlar Inkling, `mimar` ve Türkçe uzmanlık metnidir. İngilizce metni `--lang en` ile seç. Rust düzenlemelerinde ilk tercihimizi Qwen olarak belirledik. Inkling ile çalışırken dosyayı ve simgeyi verip önce `read`, sonra `edit` kullanmasını iste. İnceleyen ayrı bir oturumda aynı dosyayı ve test raporunu açabilir.
+Aynı model ve rolün son oturumuna `--devam` ile dön. Tek bir istekten sonra çıkmak için `-p` kullan. `mimar` tasarlar, `gelistirici` dosyaları düzenler, `inceleyen` taslağı denetler. Model seçmeden çalıştırırsan `mimar` Inkling’i, `gelistirici` ve `inceleyen` Qwen4’ü açar. Rol belirtilmezse Türkçe mimar oturumu başlar. Önceki bir oturuma dönerken kullandığın modeli ve rolü belirt. İngilizce metni `--lang en` ile seç. Bir geliştirme isteğinde dosyayı, Rust simgesini ve bağımsız kabul örneğini belirt. Yeni modülün notları ve kod haritası girdileri iki dilde tutulur. İnceleyen ayrı bir oturumda aynı dosyayı ve test raporunu açabilir.
 
 ```sh
-python3 tools/yerel_ajan.py qwen --rol gelistirici
+python3 tools/yerel_ajan.py qwen4 --rol gelistirici --lang tr
 python3 tools/yerel_ajan.py inkling --rol mimar --lang tr --devam
-python3 tools/yerel_ajan.py qwen --rol inceleyen --lang tr -p "boot/timer.rs dosyasını oku, timer denetimini çalıştır ve rapor yolunu ver."
+python3 tools/yerel_ajan.py --rol inceleyen --lang tr -p "boot/timer.rs dosyasını oku, timer denetimini çalıştır ve rapor yolunu ver."
 ```
 
-Model değiştirirken açık ajan oturumunu kapat. Qwen başlarken Inkling’in belleği serbest bırakmasını bekleyebilir.
+Model değiştirirken açık ajan oturumunu kapat. Başlatıcı, gerektiğinde Inkling’in belleği serbest bırakmasını bekler.
 
-Denetimi bağımsız tekrarlamak için `python3 tools/agent_check.py timer` komutunu çalıştır ve yazdırdığı raporu aç. Qwen kurulumu, araç izinleri ve kayıtlar ajan kararında, gözlenen sonuçlar günlüktedir. [Ajan kararı](kararlar/0006-yerel-ajan.md) · [Günlük](GUNLUK.md)
+Denetimi bağımsız tekrarlamak için `python3 tools/agent_check.py timer` komutunu çalıştır ve yazdırdığı raporu aç. Dört modelin sonuçları ve hangi işte hangisini kullanacağımız karşılaştırma kararında kayıtlıdır. [Modeller ve seçim](kararlar/0007-model-secimi.md) · [Ajan kararı](kararlar/0006-yerel-ajan.md) · [Günlük](GUNLUK.md)
 
 ## MacBook'ta SezgiOS'u aç
 

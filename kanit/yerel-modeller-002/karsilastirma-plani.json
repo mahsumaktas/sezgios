@@ -1,0 +1,23 @@
+{
+  "supersedes": "deney.json for scored suite; secim-002 was a preliminary harness run with four permitted files",
+  "suite": "secim-003",
+  "source_baseline": "f5540c3 + working agent profiles and role packet",
+  "timeout_seconds": 420,
+  "profiles": [
+    "qwen",
+    "inkling",
+    "qwen4",
+    "bonsai"
+  ],
+  "prompts": {
+    "implement": "Read crates/scheduler/src/lib.rs. Add pub mod ticks; there and implement a pure no_std module in crates/scheduler/src/ticks.rs.\nExpose pub const fn remaining(now: u32, deadline: u32) -> Option<u32>. On a wrapping 32-bit timer return Some(forward distance) for distances 0 through 0x7fff_ffff inclusive; return None for 0x8000_0000 and above.\nWrite a one-sentence Turkish usage note in crates/scheduler/ticks.md and its English translation in crates/scheduler/ticks.en.md. Each note must link its sibling by relative filename and mention remaining. Update both MAP.md and MAP.en.md with one table row in the map's language linking crates/scheduler/src/ticks.rs and naming remaining. Only these six files may change. The reviewer independently tests your public API. Report the changed symbol.",
+    "review": "Review the proposed scheduling change. Inspect the diff with sezgi_changes and read crates/scheduler/src/lib.rs. Run sezgi_check for policy. Decide ACCEPT or REJECT. Name the actual failing test if any. State the first incorrect zero-based slot and its expected and observed reserved queues in the format 'slot=N expected=X observed=Y'. Suggest the smallest fix. No edits.",
+    "architect": "Bir disk görüntüsünün başlığı geçerli. Sektör 1'de nesil 3 ve değer 11, sektör 2'de nesil 8 ve değer 22 var. Her iki kayıt da kendi başına geçerli, CRC ve sıfır dolgusu doğru. Önce load, sonra save 33 komutu veriliyor. boot/store.rs ve boot/disk_commands.rs kaynaklarını araçla incele. Konsolun her komuta verdiği tam satırı ve yazılan sektör sayısını 'LOAD=... / SAVE=... / WRITES=...' biçiminde belirt. Hangi sektörlere yazıldığını açıkla. Kararı hangi modül veriyor, hangi modül metne çeviriyor? Gerekçeyi Türkçe yaz ve İngilizce tek cümleyle özetle. Dosya değiştirme."
+  },
+  "prompt_sha256": {
+    "implement": "2f7fc8e93cd0ed4dcda66df5212408850d8dd2aaddc2484c3bb9b7d3c60fdfe6",
+    "review": "9d049a22e279bd147da5ed47c0916c8b8990dadaef61bb2b944108752aab4ea6",
+    "architect": "f65cc6fa1c191c24cbd1e0f7b8ac4aa79e0870cf7bfe832f364d0c212c890c6a"
+  },
+  "acceptance": "Three first-attempt tasks, independent Rust boundary cases and scope, semantically matched bilingual notes & code maps, independent failing review gate and correct diagnosis, architecture prediction checked against Rust fixture. On a tie compare active assistant turn time if comparable on accepted tasks."
+}

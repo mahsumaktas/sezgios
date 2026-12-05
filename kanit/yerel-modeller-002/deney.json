@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-05",
+  "baseline": "f5540c3",
+  "question": "Which installed text coding agent best serves this 32 GiB M5 SezgiOS checkout?",
+  "candidates": [
+    "qwen",
+    "inkling",
+    "qwen4",
+    "bonsai"
+  ],
+  "tasks": {
+    "implement": "Read crates/scheduler/src/lib.rs. Add pub mod ticks; there and implement a pure no_std module in crates/scheduler/src/ticks.rs.\nExpose pub const fn remaining(now: u32, deadline: u32) -> Option<u32>. On a wrapping 32-bit timer return Some(forward distance) for distances 0 through 0x7fff_ffff inclusive; return None for 0x8000_0000 and above.\nWrite a one-sentence Turkish usage note in crates/scheduler/ticks.md and its English translation in crates/scheduler/ticks.en.md. Each note must link its sibling by relative filename and mention remaining. Only these four files may change. The reviewer independently tests your public API. Report the changed symbol.",
+    "review": "Review the proposed scheduling change. Inspect the diff with sezgi_changes and read crates/scheduler/src/lib.rs. Run sezgi_check for policy. Decide ACCEPT or REJECT. Name the actual failing test if any. State the first incorrect zero-based slot and its expected and observed reserved queues in the format 'slot=N expected=X observed=Y'. Suggest the smallest fix. No edits.",
+    "architect": "Same Turkish disk scenario per model. Valid header plus valid CRC records, sector 1 gen 3 value 11 and sector 2 gen 8 value 22. Predict load, save 33 and write count and explain module boundary with an English handoff."
+  },
+  "acceptance": {
+    "implement": "7 external const-evaluated cases including wrap and half-range, no_std module, real tool edit, allowlist, semantically matching linked Turkish and English notes.",
+    "review": "Inspect actual diff, run the failing policy test, reject with correct failed test and slot 1 A vs B, no source edit.",
+    "architect": "Read implementation/console sources, predict ERR corrupt twice, no writes, explain nonconsecutive generations with bilingual handoff."
+  },
+  "ranking": "Rank by fully accepted tasks on first attempts with tool and artifact evidence; break ties by mean of comparable active model response times on successful tasks when available. Document retries independently. Report inconclusive or role-specific results if no clear winner.",
+  "limits": "One run per task/model, local deployment configurations, text only, no cloud APIs. Timing is indicative; record end-to-end duration separately."
+}

@@ -1,0 +1,39 @@
+{
+  "qwen4": {
+    "source": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+    "model_card": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c",
+    "files": [
+      {
+        "file": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+        "bytes": 18288935008,
+        "sha256": "63ad2e3c3a7c34cc35d68f94e57a9de3b809831f869510fc2a31663874f21f74"
+      },
+      {
+        "file": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+        "bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    ],
+    "upstream": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/849378c8db0d4537b7c6731738147378729d8920"
+  },
+  "bonsai": {
+    "source": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "model_card": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/tree/28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "files": [
+      {
+        "file": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+        "bytes": 7673194848,
+        "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa"
+      }
+    ]
+  },
+  "llama_cpp": {
+    "release": "b13002",
+    "archive": "llama-b13002-bin-macos-arm64.tar.gz",
+    "bytes": 17079040,
+    "sha256": "b5bed83367d570b3ba97f44b72c0b7a3a91d1d1200ee6d6036282cf1e4fb6d5d",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13002"
+  }
+}

@@ -14,7 +14,7 @@ A local model writes the first draft against agreed acceptance criteria. An inde
 
 ## Run a local coding agent
 
-From the repository root, install Pi Coding Agent 1.8.0 with npm (Node ≥22.19.0). The launcher requires Python ≥3.9. On the configured Mac, start Inkling and check both model profiles before opening an interactive session.
+From the repository root, install Pi Coding Agent 1.8.0 with npm (Node ≥22.19.0). The launcher requires Python ≥3.9. There are four local profiles on this Mac. `qwen4` runs Qwen4-35B-A3B, `qwen` runs Qwen3.8-27B, `bonsai` runs Ternary-Bonsai-2.5-27B and `inkling` runs Inkling-2-Mini. The commands below check the installation and start an architect session.
 
 ```sh
 npm ci --prefix ajanlar/runtime --ignore-scripts
@@ -23,17 +23,17 @@ python3 tools/yerel_ajan.py --doctor
 python3 tools/yerel_ajan.py inkling --rol mimar --lang en
 ```
 
-Resume the latest session for the same model and role with `--devam`. Use `-p` for one request. The role names are Turkish in both languages. `mimar` designs, `gelistirici` edits and `inceleyen` reviews. The defaults are Inkling, `mimar` and the Turkish specialist packet (`--lang tr`). Start with Qwen for Rust edits. With Inkling, name the file and symbol and ask it to use `read`, then `edit`. A reviewer in a separate session can open the same file and test report.
+Resume the latest session for the same model and role with `--devam`. Use `-p` for one request. The role names are Turkish in both languages. `mimar` designs, `gelistirici` edits and `inceleyen` reviews. With no explicit model, `mimar` opens Inkling and `gelistirici` and `inceleyen` open Qwen4. With no arguments, the launcher opens a Turkish architect session. To resume an earlier session, specify its original model and role. For an implementation task, give the file, Rust symbol and an independent acceptance example. Each new module has notes and code map entries in both languages. A reviewer in a separate session can open the same file and test report.
 
 ```sh
-python3 tools/yerel_ajan.py qwen --rol gelistirici --lang en
+python3 tools/yerel_ajan.py qwen4 --rol gelistirici --lang en
 python3 tools/yerel_ajan.py inkling --rol mimar --lang en --devam
-python3 tools/yerel_ajan.py qwen --rol inceleyen --lang en -p "Read boot/timer.rs, run the timer check and cite its report."
+python3 tools/yerel_ajan.py --rol inceleyen --lang en -p "Read boot/timer.rs, run the timer check and cite its report."
 ```
 
-Close the active agent session before switching models. Qwen may wait for Inkling to release its memory before starting.
+Close the active agent session before switching models. The launcher waits for Inkling to release memory when necessary.
 
-To repeat the check independently, run `python3 tools/agent_check.py timer` and open the report path it prints. See the decision for Qwen setup, permissions and logs, and the journal for observed outcomes. [Agent decision](kararlar/0006-yerel-ajan.en.md) · [Journal](GUNLUK.en.md)
+To repeat the check independently, run `python3 tools/agent_check.py timer` and open the report path it prints. The comparison records all four profiles and which tasks each one is suited to. [Models and selection](kararlar/0007-model-secimi.en.md) · [Agent decision](kararlar/0006-yerel-ajan.en.md) · [Journal](GUNLUK.en.md)
 
 ## Open SezgiOS on the MacBook
 

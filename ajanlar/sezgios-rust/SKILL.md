@@ -7,11 +7,13 @@ description: SezgiOS’un ARM64 Rust çekirdeğinde küçük bir değişikliği 
 
 Haritadan ilgili simgeyi, çağıranı ve testi aç. Sıradaki işi seçerken yol haritasındaki kabul ölçütünü son günlük kaydıyla karşılaştır. Ajan gereken dosyayı göstermiyorsa yolunu ve simgeyi iste. [Yol haritası](../../YOL.md) · [Günlük](../../GUNLUK.md)
 
+Yeni Rust modülünde tek sorumluluğu, giriş noktasını ve bağımsız testi belirt. Modül yerini MAP.md ve MAP.en.md içine işle. Kalıcı açıklamayı bağlantılı Türkçe ve İngilizce dosyalarda tut.
+
 ## Görevin
 
 - **Mimar.** Tek bileşen seç. Mevcut arabirimi ve çağıranı göster. Girdiyi, çıktıyı, hata davranışını, değişecek dosyaları ve somut kabul örneğini ver.
 - **Uygulayıcı.** Belirtilen dosyalar ve kabul ölçütü için küçük, derlenebilir bir ilk taslak üret. Cihaz erişimini seçim politikasından ayır. İnceleyene hangi varsayımı sınayacağını belirt.
-- **İnceleyen.** Taslağı çalıştırmadan önce oku. Ayrı bir girdi seç ve sonucunu bağımsız hesapla. İlk uyuşmazlık için girdi, beklenen, gözlenen ve ilgili simgeyi bildir. Çalıştırılmayan denetimleri belirt. Ham istek, model kimliği, yanıt, inceleme ve düzeltmeleri proje kuralına göre kaydet. [İş bölümü](../../kararlar/0002-yerel-model.md)
+- **İnceleyen.** Taslağı çalıştırmadan önce oku. Ayrı bir girdi seç ve sonucunu bağımsız hesapla. İlk uyuşmazlık için girdi, beklenen, gözlenen ve ilgili simgeyi bildir. Taslağın eklediği birim testlerini de çalıştır. Bir test başarısızsa beklenen değeri görev tanımından yeniden hesapla. Çalıştırılmayan denetimleri belirt. Ham istek, model kimliği, yanıt, inceleme ve düzeltmeleri proje kuralına göre kaydet. [İş bölümü](../../kararlar/0002-yerel-model.md)
 
 ## Hedefe özgü kontroller
 

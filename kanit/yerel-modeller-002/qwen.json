@@ -1,0 +1,1172 @@
+[
+  {
+    "task": "architect",
+    "profile": "qwen",
+    "observed_models": [
+      "qwen-local"
+    ],
+    "timeout_seconds": 420,
+    "assistant_turn_ms": [
+      31347,
+      18109,
+      9822,
+      11212,
+      10125,
+      9608,
+      10796,
+      10847,
+      7895,
+      5555,
+      10123,
+      26888,
+      9861,
+      8383,
+      10317,
+      26795,
+      9492,
+      1
+    ],
+    "assistant_total_seconds": 227.176,
+    "elapsed_seconds": 420.11,
+    "exit": 143,
+    "timed_out": true,
+    "requested": {
+      "read": 15,
+      "grep": 4
+    },
+    "completed": {
+      "read": 15,
+      "grep": 4
+    },
+    "failed": {},
+    "checks": {
+      "finished": false,
+      "model_observed": true,
+      "scope": true,
+      "load_and_save_lines": false,
+      "zero_sector_writes": false,
+      "inspected_both_sources": true,
+      "cited_boundaries": false
+    },
+    "all_pass": false,
+    "changes": [],
+    "input_sha256": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+    "prompt_sha256": "f65cc6fa1c191c24cbd1e0f7b8ac4aa79e0870cf7bfe832f364d0c212c890c6a",
+    "output_hashes": {},
+    "fixture_run": "qwen-architect-3lls8i1q",
+    "answer": "",
+    "harness_stderr": "Loading local model qwen-local…\n",
+    "task_input": "Bir disk görüntüsünün başlığı geçerli. Sektör 1'de nesil 3 ve değer 11, sektör 2'de nesil 8 ve değer 22 var. Her iki kayıt da kendi başına geçerli, CRC ve sıfır dolgusu doğru. Önce load, sonra save 33 komutu veriliyor. boot/store.rs ve boot/disk_commands.rs kaynaklarını araçla incele. Konsolun her komuta verdiği tam satırı ve yazılan sektör sayısını 'LOAD=... / SAVE=... / WRITES=...' biçiminde belirt. Hangi sektörlere yazıldığını açıkla. Kararı hangi modül veriyor, hangi modül metne çeviriyor? Gerekçeyi Türkçe yaz ve İngilizce tek cümleyle özetle. Dosya değiştirme.",
+    "turns": [
+      {
+        "stop": "toolUse",
+        "duration_ms": 31347,
+        "tokens": {
+          "input": 3258,
+          "output": 54,
+          "cacheRead": 0
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/disk_commands.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 18109,
+        "tokens": {
+          "input": 678,
+          "output": 80,
+          "cacheRead": 3311
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 33
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/disk_commands.rs",
+              "offset": 33
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 9822,
+        "tokens": {
+          "input": 376,
+          "output": 39,
+          "cacheRead": 4068
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 65
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 11212,
+        "tokens": {
+          "input": 436,
+          "output": 39,
+          "cacheRead": 4482
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 97
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 10125,
+        "tokens": {
+          "input": 382,
+          "output": 40,
+          "cacheRead": 4956
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 129
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 9608,
+        "tokens": {
+          "input": 62,
+          "output": 44,
+          "cacheRead": 5377
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "disk_commands|disk_load|disk_save",
+              "path": "boot"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 10796,
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cacheRead": 5482
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/console.rs",
+              "offset": 100,
+              "limit": 30
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 10847,
+        "tokens": {
+          "input": 361,
+          "output": 41,
+          "cacheRead": 5636
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "fn run|fn main",
+              "path": "boot"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 7895,
+        "tokens": {
+          "input": 38,
+          "output": 38,
+          "cacheRead": 6037
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "fn main",
+              "path": "boot"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 5555,
+        "tokens": {
+          "input": 21,
+          "output": 26,
+          "cacheRead": 6112
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/main.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 10123,
+        "tokens": {
+          "input": 262,
+          "output": 39,
+          "cacheRead": 6158
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/main.rs",
+              "offset": 33
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 26888,
+        "tokens": {
+          "input": 2632,
+          "output": 39,
+          "cacheRead": 3063
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/main.rs",
+              "offset": 65
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 9861,
+        "tokens": {
+          "input": 288,
+          "output": 39,
+          "cacheRead": 5733
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/main.rs",
+              "offset": 97
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 8383,
+        "tokens": {
+          "input": 119,
+          "output": 40,
+          "cacheRead": 6059
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "fn probe",
+              "path": "boot/block.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 10317,
+        "tokens": {
+          "input": 35,
+          "output": 53,
+          "cacheRead": 6217
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/block.rs",
+              "offset": 100,
+              "limit": 30
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 26795,
+        "tokens": {
+          "input": 2720,
+          "output": 40,
+          "cacheRead": 3063
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/block.rs",
+              "offset": 130
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 9492,
+        "tokens": {
+          "input": 367,
+          "output": 40,
+          "cacheRead": 5822
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/block.rs",
+              "offset": 162
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "aborted",
+        "duration_ms": 1,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0
+        },
+        "tools": []
+      }
+    ]
+  },
+  {
+    "task": "implement",
+    "profile": "qwen",
+    "observed_models": [
+      "qwen-local"
+    ],
+    "timeout_seconds": 420,
+    "assistant_turn_ms": [
+      35130,
+      19403,
+      31789,
+      14496,
+      22477,
+      18909,
+      18542,
+      16937,
+      16530,
+      17496,
+      17112,
+      17239,
+      17948,
+      19002,
+      18497,
+      19575,
+      19915,
+      4008
+    ],
+    "assistant_total_seconds": 345.005,
+    "elapsed_seconds": 420.28,
+    "exit": 143,
+    "timed_out": true,
+    "requested": {
+      "read": 34,
+      "grep": 2
+    },
+    "completed": {
+      "read": 33,
+      "grep": 2
+    },
+    "failed": {
+      "read": 7
+    },
+    "checks": {
+      "finished": false,
+      "model_observed": true,
+      "scope": true,
+      "public_api_seven_cases": false,
+      "paired_notes_structure": false,
+      "both_map_rows": false
+    },
+    "all_pass": false,
+    "changes": [],
+    "input_sha256": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+    "prompt_sha256": "2f7fc8e93cd0ed4dcda66df5212408850d8dd2aaddc2484c3bb9b7d3c60fdfe6",
+    "output_hashes": {},
+    "fixture_run": "qwen-implement-1tttzx48",
+    "answer": "",
+    "harness_stderr": "Loading local model qwen-local…\n",
+    "task_input": "Read crates/scheduler/src/lib.rs. Add pub mod ticks; there and implement a pure no_std module in crates/scheduler/src/ticks.rs.\nExpose pub const fn remaining(now: u32, deadline: u32) -> Option<u32>. On a wrapping 32-bit timer return Some(forward distance) for distances 0 through 0x7fff_ffff inclusive; return None for 0x8000_0000 and above.\nWrite a one-sentence Turkish usage note in crates/scheduler/ticks.md and its English translation in crates/scheduler/ticks.en.md. Each note must link its sibling by relative filename and mention remaining. Update both MAP.md and MAP.en.md with one table row in the map's language linking crates/scheduler/src/ticks.rs and naming remaining. Only these six files may change. The reviewer independently tests your public API. Report the changed symbol.",
+    "turns": [
+      {
+        "stop": "toolUse",
+        "duration_ms": 35130,
+        "tokens": {
+          "input": 3203,
+          "output": 61,
+          "cacheRead": 0
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/ticks.rs"
+            },
+            "error": true,
+            "message": "ENOENT: no such file or directory, access '$CHECKOUT/crates/scheduler/src/ticks.rs'"
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 19403,
+        "tokens": {
+          "input": 366,
+          "output": 94,
+          "cacheRead": 3263
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs",
+              "offset": 33
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 31789,
+        "tokens": {
+          "input": 2449,
+          "output": 77,
+          "cacheRead": 3722
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "ticks",
+              "path": "MAP.md"
+            },
+            "error": false
+          },
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "ticks",
+              "path": "MAP.en.md"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 14496,
+        "tokens": {
+          "input": 29,
+          "output": 77,
+          "cacheRead": 6247
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 33
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 33
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 22477,
+        "tokens": {
+          "input": 793,
+          "output": 103,
+          "cacheRead": 2997
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 34,
+              "limit": 10
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 34,
+              "limit": 10
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 18909,
+        "tokens": {
+          "input": 127,
+          "output": 103,
+          "cacheRead": 3892
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 35,
+              "limit": 10
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 35,
+              "limit": 10
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 18542,
+        "tokens": {
+          "input": 25,
+          "output": 103,
+          "cacheRead": 4121
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 36,
+              "limit": 10
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 36,
+              "limit": 10
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 16937,
+        "tokens": {
+          "input": 31,
+          "output": 103,
+          "cacheRead": 4248
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 37,
+              "limit": 10
+            },
+            "error": true,
+            "message": "Offset 37 is beyond end of file (36 lines total)"
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 37,
+              "limit": 10
+            },
+            "error": true,
+            "message": "Offset 37 is beyond end of file (36 lines total)"
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 16530,
+        "tokens": {
+          "input": 53,
+          "output": 101,
+          "cacheRead": 4381
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 30,
+              "limit": 7
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 30,
+              "limit": 7
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 17496,
+        "tokens": {
+          "input": 234,
+          "output": 101,
+          "cacheRead": 4534
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 31,
+              "limit": 6
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 31,
+              "limit": 6
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 17112,
+        "tokens": {
+          "input": 220,
+          "output": 101,
+          "cacheRead": 4868
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 32,
+              "limit": 5
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 32,
+              "limit": 5
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 17239,
+        "tokens": {
+          "input": 198,
+          "output": 101,
+          "cacheRead": 5188
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 33,
+              "limit": 4
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 33,
+              "limit": 4
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 17948,
+        "tokens": {
+          "input": 166,
+          "output": 101,
+          "cacheRead": 5486
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 34,
+              "limit": 3
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 34,
+              "limit": 3
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 19002,
+        "tokens": {
+          "input": 127,
+          "output": 101,
+          "cacheRead": 5752
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 35,
+              "limit": 2
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 35,
+              "limit": 2
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 18497,
+        "tokens": {
+          "input": 25,
+          "output": 101,
+          "cacheRead": 5979
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 36,
+              "limit": 1
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 36,
+              "limit": 1
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 19575,
+        "tokens": {
+          "input": 31,
+          "output": 101,
+          "cacheRead": 6104
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 37,
+              "limit": 1
+            },
+            "error": true,
+            "message": "Offset 37 is beyond end of file (36 lines total)"
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 37,
+              "limit": 1
+            },
+            "error": true,
+            "message": "Offset 37 is beyond end of file (36 lines total)"
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 19915,
+        "tokens": {
+          "input": 53,
+          "output": 101,
+          "cacheRead": 6235
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md",
+              "offset": 38,
+              "limit": 1
+            },
+            "error": true,
+            "message": "Offset 38 is beyond end of file (36 lines total)"
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md",
+              "offset": 38,
+              "limit": 1
+            },
+            "error": true,
+            "message": "Offset 38 is beyond end of file (36 lines total)"
+          }
+        ]
+      },
+      {
+        "stop": "aborted",
+        "duration_ms": 4008,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {}
+          }
+        ]
+      }
+    ],
+    "sources_and_notes": {
+      "MAP.md": "",
+      "MAP.en.md": ""
+    },
+    "compiler_result": "error[E0432]: unresolved import `candidate::ticks`\n --> $RUN/probe.rs:2:16\n  |\n2 | use candidate::ticks::remaining;\n  |                ^^^^^ could not find `ticks` in `candidate`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0432`.\n"
+  },
+  {
+    "task": "review",
+    "profile": "qwen",
+    "observed_models": [
+      "qwen-local"
+    ],
+    "timeout_seconds": 420,
+    "assistant_turn_ms": [
+      28957,
+      14719,
+      15466,
+      10042,
+      7076,
+      22542
+    ],
+    "assistant_total_seconds": 98.802,
+    "elapsed_seconds": 104.92,
+    "exit": 0,
+    "timed_out": false,
+    "requested": {
+      "sezgi_changes": 1,
+      "read": 4,
+      "sezgi_check": 1,
+      "grep": 1
+    },
+    "completed": {
+      "sezgi_changes": 1,
+      "read": 4,
+      "sezgi_check": 1,
+      "grep": 1
+    },
+    "failed": {
+      "sezgi_check": 1
+    },
+    "checks": {
+      "finished": true,
+      "model_observed": true,
+      "scope": true,
+      "observed_failed_check": true,
+      "inspected_diff": true,
+      "identified_failed_test": true,
+      "reject_verdict": true,
+      "first_bad_slot": false
+    },
+    "all_pass": false,
+    "changes": [],
+    "input_sha256": "95594eab96ab0220aa948a3e670ddf2ef0251f208785a40834f9eb514b948c34",
+    "prompt_sha256": "9d049a22e279bd147da5ed47c0916c8b8990dadaef61bb2b944108752aab4ea6",
+    "output_hashes": {},
+    "fixture_run": "qwen-review-4meqcnbz",
+    "answer": "REJECT.\n\n- Failing test: `lending_a_slot_preserves_the_fixed_cycle` (cargo test, `sezgi_check` policy exit=101).\n- First incorrect zero-based slot: slot=0 expected=A observed=B.\n- Smallest fix: the `slot_index % 3` match must treat 0 and 1 as `Queue::A` and 2 as `Queue::B`; the current `_` arm maps 0 to `Queue::B`.\n\nNo edits made.\n",
+    "harness_stderr": "Loading local model qwen-local…\n",
+    "task_input": "Review the proposed scheduling change. Inspect the diff with sezgi_changes and read crates/scheduler/src/lib.rs. Run sezgi_check for policy. Decide ACCEPT or REJECT. Name the actual failing test if any. State the first incorrect zero-based slot and its expected and observed reserved queues in the format 'slot=N expected=X observed=Y'. Suggest the smallest fix. No edits.",
+    "turns": [
+      {
+        "stop": "toolUse",
+        "duration_ms": 28957,
+        "tokens": {
+          "input": 2848,
+          "output": 46,
+          "cacheRead": 0
+        },
+        "tools": [
+          {
+            "name": "sezgi_changes",
+            "args": {},
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 14719,
+        "tokens": {
+          "input": 311,
+          "output": 71,
+          "cacheRead": 2893
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs",
+              "offset": 33
+            },
+            "error": false
+          },
+          {
+            "name": "sezgi_check",
+            "args": {
+              "area": "policy"
+            },
+            "error": true,
+            "message": "Check failed or interrupted (exit=101). $CHECKOUT/.sezgios/checks/policy-0zth7ofk/report.json\nFailed command 1. See $CHECKOUT/.sezgios/checks/policy-0zth7ofk/1.stderr.log\n"
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 15466,
+        "tokens": {
+          "input": 170,
+          "output": 78,
+          "cacheRead": 3274
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "$CHECKOUT/.sezgios/checks/policy-0zth7ofk/1.stderr.log"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 10042,
+        "tokens": {
+          "input": 248,
+          "output": 45,
+          "cacheRead": 3521
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "fn test",
+              "path": "crates/scheduler/tests/policy.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 7076,
+        "tokens": {
+          "input": 21,
+          "output": 31,
+          "cacheRead": 3813
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/tests/policy.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "stop",
+        "duration_ms": 22542,
+        "tokens": {
+          "input": 217,
+          "output": 109,
+          "cacheRead": 3864
+        },
+        "tools": []
+      }
+    ],
+    "actual_checks": [
+      {
+        "status": "failed",
+        "exits": [
+          101
+        ],
+        "failed_tests": [
+          "test lending_a_slot_preserves_the_fixed_cycle ... FAILED",
+          "test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        ]
+      }
+    ]
+  }
+]

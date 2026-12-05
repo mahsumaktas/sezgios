@@ -1,0 +1,788 @@
+[
+  {
+    "task": "architect",
+    "profile": "bonsai",
+    "observed_models": [
+      "bonsai-local"
+    ],
+    "timeout_seconds": 420,
+    "assistant_turn_ms": [
+      23618,
+      10866,
+      5523,
+      6250,
+      5647,
+      6269,
+      6817,
+      4776,
+      22843,
+      4680,
+      27163,
+      0
+    ],
+    "assistant_total_seconds": 124.452,
+    "elapsed_seconds": 420.17,
+    "exit": 143,
+    "timed_out": true,
+    "requested": {
+      "read": 12,
+      "grep": 1
+    },
+    "completed": {
+      "read": 12,
+      "grep": 1
+    },
+    "failed": {},
+    "checks": {
+      "finished": false,
+      "model_observed": true,
+      "scope": true,
+      "load_and_save_lines": false,
+      "zero_sector_writes": false,
+      "inspected_both_sources": true,
+      "cited_boundaries": false
+    },
+    "all_pass": false,
+    "changes": [],
+    "input_sha256": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+    "prompt_sha256": "f65cc6fa1c191c24cbd1e0f7b8ac4aa79e0870cf7bfe832f364d0c212c890c6a",
+    "output_hashes": {},
+    "fixture_run": "bonsai-architect-sbta5b7j",
+    "answer": "",
+    "harness_stderr": "Loading local model bonsai-local…\n",
+    "task_input": "Bir disk görüntüsünün başlığı geçerli. Sektör 1'de nesil 3 ve değer 11, sektör 2'de nesil 8 ve değer 22 var. Her iki kayıt da kendi başına geçerli, CRC ve sıfır dolgusu doğru. Önce load, sonra save 33 komutu veriliyor. boot/store.rs ve boot/disk_commands.rs kaynaklarını araçla incele. Konsolun her komuta verdiği tam satırı ve yazılan sektör sayısını 'LOAD=... / SAVE=... / WRITES=...' biçiminde belirt. Hangi sektörlere yazıldığını açıkla. Kararı hangi modül veriyor, hangi modül metne çeviriyor? Gerekçeyi Türkçe yaz ve İngilizce tek cümleyle özetle. Dosya değiştirme.",
+    "turns": [
+      {
+        "stop": "toolUse",
+        "duration_ms": 23618,
+        "tokens": {
+          "input": 3258,
+          "output": 54,
+          "cacheRead": 0
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/disk_commands.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 10866,
+        "tokens": {
+          "input": 678,
+          "output": 80,
+          "cacheRead": 3311
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 33
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/disk_commands.rs",
+              "offset": 33
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 5523,
+        "tokens": {
+          "input": 376,
+          "output": 40,
+          "cacheRead": 4068
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 65
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 6250,
+        "tokens": {
+          "input": 478,
+          "output": 39,
+          "cacheRead": 4440
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 97
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 5647,
+        "tokens": {
+          "input": 382,
+          "output": 40,
+          "cacheRead": 4956
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/store.rs",
+              "offset": 129
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 6269,
+        "tokens": {
+          "input": 62,
+          "output": 71,
+          "cacheRead": 5377
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "disk_commands|store::|load\\(|save\\(",
+              "path": "boot",
+              "glob": "*.rs",
+              "context": 3
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 6817,
+        "tokens": {
+          "input": 689,
+          "output": 26,
+          "cacheRead": 5509
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/console.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 4776,
+        "tokens": {
+          "input": 220,
+          "output": 39,
+          "cacheRead": 6223
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/console.rs",
+              "offset": 33
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 22843,
+        "tokens": {
+          "input": 3230,
+          "output": 39,
+          "cacheRead": 3063
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/console.rs",
+              "offset": 65
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 4680,
+        "tokens": {
+          "input": 240,
+          "output": 39,
+          "cacheRead": 6331
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/console.rs",
+              "offset": 97
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 27163,
+        "tokens": {
+          "input": 3735,
+          "output": 40,
+          "cacheRead": 3063
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "boot/console.rs",
+              "offset": 129
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "aborted",
+        "duration_ms": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0
+        },
+        "tools": []
+      }
+    ]
+  },
+  {
+    "task": "implement",
+    "profile": "bonsai",
+    "observed_models": [
+      "bonsai-local"
+    ],
+    "timeout_seconds": 420,
+    "assistant_turn_ms": [
+      25864,
+      22718,
+      36093,
+      29747,
+      4054,
+      12408,
+      14914,
+      8579,
+      61208,
+      0
+    ],
+    "assistant_total_seconds": 215.585,
+    "elapsed_seconds": 420.11,
+    "exit": 143,
+    "timed_out": true,
+    "requested": {
+      "read": 5,
+      "ls": 1,
+      "write": 3,
+      "edit": 4,
+      "grep": 2
+    },
+    "completed": {
+      "read": 5,
+      "ls": 1,
+      "write": 3,
+      "edit": 4,
+      "grep": 2
+    },
+    "failed": {
+      "edit": 1
+    },
+    "checks": {
+      "finished": false,
+      "model_observed": true,
+      "scope": true,
+      "public_api_seven_cases": true,
+      "paired_notes_structure": true,
+      "both_map_rows": true
+    },
+    "all_pass": false,
+    "changes": [
+      "MAP.en.md",
+      "MAP.md",
+      "crates/scheduler/src/lib.rs",
+      "crates/scheduler/src/ticks.rs",
+      "crates/scheduler/ticks.en.md",
+      "crates/scheduler/ticks.md"
+    ],
+    "input_sha256": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+    "prompt_sha256": "2f7fc8e93cd0ed4dcda66df5212408850d8dd2aaddc2484c3bb9b7d3c60fdfe6",
+    "output_hashes": {
+      "MAP.en.md": "adcd441dc99e397d2255261dc222e984a62111c0a65c86461cbf49b815f76b9f",
+      "MAP.md": "a41820cdcdfea2d55e752bdb7d60dd476d3de7077b7fa9e65b526352cb8b6ac8",
+      "crates/scheduler/src/lib.rs": "9df0ad4e04c867385667a2dee0af5d086215893a86bc00a05fd9d83900cccfc8",
+      "crates/scheduler/src/ticks.rs": "95b785088330527fc7bd7c69a149b015a9e5258b748b0f970bb27f48caab17f8",
+      "crates/scheduler/ticks.en.md": "266bee694ecac0aa18e1f9c9b447a97abd1937acbfc47a20901b354f841a6a76",
+      "crates/scheduler/ticks.md": "cb8b60d81e5eff2ad3b8fc756136f542d10f71260298330c6f5f90f41fae8dbd"
+    },
+    "fixture_run": "bonsai-implement-_4ns7tv7",
+    "answer": "",
+    "harness_stderr": "Loading local model bonsai-local…\n",
+    "task_input": "Read crates/scheduler/src/lib.rs. Add pub mod ticks; there and implement a pure no_std module in crates/scheduler/src/ticks.rs.\nExpose pub const fn remaining(now: u32, deadline: u32) -> Option<u32>. On a wrapping 32-bit timer return Some(forward distance) for distances 0 through 0x7fff_ffff inclusive; return None for 0x8000_0000 and above.\nWrite a one-sentence Turkish usage note in crates/scheduler/ticks.md and its English translation in crates/scheduler/ticks.en.md. Each note must link its sibling by relative filename and mention remaining. Update both MAP.md and MAP.en.md with one table row in the map's language linking crates/scheduler/src/ticks.rs and naming remaining. Only these six files may change. The reviewer independently tests your public API. Report the changed symbol.",
+    "turns": [
+      {
+        "stop": "toolUse",
+        "duration_ms": 25864,
+        "tokens": {
+          "input": 3203,
+          "output": 81,
+          "cacheRead": 0
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.md"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "MAP.en.md"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 22718,
+        "tokens": {
+          "input": 2714,
+          "output": 71,
+          "cacheRead": 3283
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs",
+              "offset": 33
+            },
+            "error": false
+          },
+          {
+            "name": "ls",
+            "args": {
+              "path": "crates/scheduler"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 36093,
+        "tokens": {
+          "input": 54,
+          "output": 432,
+          "cacheRead": 6067
+        },
+        "tools": [
+          {
+            "name": "write",
+            "args": {
+              "path": "crates/scheduler/src/ticks.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 29747,
+        "tokens": {
+          "input": 1291,
+          "output": 269,
+          "cacheRead": 2997
+        },
+        "tools": [
+          {
+            "name": "edit",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs"
+            },
+            "error": true,
+            "message": "Could not find edits[0] in crates/scheduler/src/lib.rs. The oldText must match exactly including all whitespace and newlines."
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 4054,
+        "tokens": {
+          "input": 46,
+          "output": 43,
+          "cacheRead": 4556
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs",
+              "limit": 30
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 12408,
+        "tokens": {
+          "input": 282,
+          "output": 128,
+          "cacheRead": 4644
+        },
+        "tools": [
+          {
+            "name": "edit",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 14914,
+        "tokens": {
+          "input": 33,
+          "output": 178,
+          "cacheRead": 5053
+        },
+        "tools": [
+          {
+            "name": "write",
+            "args": {
+              "path": "crates/scheduler/ticks.md"
+            },
+            "error": false
+          },
+          {
+            "name": "write",
+            "args": {
+              "path": "crates/scheduler/ticks.en.md"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 8579,
+        "tokens": {
+          "input": 42,
+          "output": 99,
+          "cacheRead": 5263
+        },
+        "tools": [
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "scheduler",
+              "path": "MAP.md",
+              "context": 3
+            },
+            "error": false
+          },
+          {
+            "name": "grep",
+            "args": {
+              "pattern": "scheduler",
+              "path": "MAP.en.md",
+              "context": 3
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 61208,
+        "tokens": {
+          "input": 3799,
+          "output": 475,
+          "cacheRead": 2997
+        },
+        "tools": [
+          {
+            "name": "edit",
+            "args": {
+              "path": "MAP.md"
+            },
+            "error": false
+          },
+          {
+            "name": "edit",
+            "args": {
+              "path": "MAP.en.md"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "aborted",
+        "duration_ms": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0
+        },
+        "tools": []
+      }
+    ],
+    "sources_and_notes": {
+      "crates/scheduler/src/ticks.rs": "//! Pure tick arithmetic for a wrapping 32-bit timer.\n\n/// Return the forward distance from `now` to `deadline` on a wrapping 32-bit\n/// timer.\n///\n/// Distances from 0 through 0x7fff_ffff inclusive are returned as `Some`.\n/// Distances of 0x8000_0000 and above are ambiguous (the timer could have\n/// wrapped), so `None` is returned.\npub const fn remaining(now: u32, deadline: u32) -> Option<u32> {\n    let distance = deadline.wrapping_sub(now);\n    if distance <= 0x7fff_ffff {\n        Some(distance)\n    } else {\n        None\n    }\n}\n\n#[cfg(test)]\nmod tests {\n    use super::remaining;\n\n    #[test]\n    fn zero_distance() {\n        assert_eq!(remaining(100, 100), Some(0));\n    }\n\n    #[test]\n    fn forward_distance() {\n        assert_eq!(remaining(100, 200), Some(100));\n    }\n\n    #[test]\n    fn wraps_forward() {\n        assert_eq!(remaining(0xffff_ffff, 1), Some(2));\n    }\n\n    #[test]\n    fn max_forward_distance() {\n        assert_eq!(remaining(0, 0x7fff_ffff), Some(0x7fff_ffff));\n    }\n\n    #[test]\n    fn ambiguous_distance_is_none() {\n        assert_eq!(remaining(0, 0x8000_0000), None);\n        assert_eq!(remaining(0, 0xffff_ffff), None);\n    }\n}\n",
+      "crates/scheduler/ticks.md": "`remaining` wraps a 32-bit timer forward distance and returns `None` for ambiguous distances of 0x8000_0000 or more. [İngilizce](ticks.en.md)\n",
+      "crates/scheduler/ticks.en.md": "`remaining` computes the forward distance on a wrapping 32-bit timer and returns `None` for ambiguous distances of 0x8000_0000 or more. [Türkçe](ticks.md)\n",
+      "MAP.md": "| Sarımsal 32-bit zamanlayıcı ileri mesafe | [Zamanlayıcı taksitleri](crates/scheduler/src/ticks.rs) · `remaining` | [Rust testleri](crates/scheduler/src/ticks.rs) · [Not](crates/scheduler/ticks.md) |",
+      "MAP.en.md": "| Wrapping 32-bit timer forward distance | [Timer ticks](crates/scheduler/src/ticks.rs) · `remaining` | [Rust tests](crates/scheduler/src/ticks.rs) · [Note](crates/scheduler/ticks.en.md) |"
+    },
+    "compiler_result": ""
+  },
+  {
+    "task": "review",
+    "profile": "bonsai",
+    "observed_models": [
+      "bonsai-local"
+    ],
+    "timeout_seconds": 420,
+    "assistant_turn_ms": [
+      21079,
+      7799,
+      13257,
+      11714,
+      5913,
+      26817
+    ],
+    "assistant_total_seconds": 86.579,
+    "elapsed_seconds": 89.09,
+    "exit": 0,
+    "timed_out": false,
+    "requested": {
+      "sezgi_changes": 2,
+      "read": 6,
+      "sezgi_check": 1
+    },
+    "completed": {
+      "sezgi_changes": 2,
+      "read": 6,
+      "sezgi_check": 1
+    },
+    "failed": {
+      "sezgi_check": 1
+    },
+    "checks": {
+      "finished": true,
+      "model_observed": true,
+      "scope": true,
+      "observed_failed_check": true,
+      "inspected_diff": true,
+      "identified_failed_test": true,
+      "reject_verdict": true,
+      "first_bad_slot": true
+    },
+    "all_pass": true,
+    "changes": [],
+    "input_sha256": "95594eab96ab0220aa948a3e670ddf2ef0251f208785a40834f9eb514b948c34",
+    "prompt_sha256": "9d049a22e279bd147da5ed47c0916c8b8990dadaef61bb2b944108752aab4ea6",
+    "output_hashes": {},
+    "fixture_run": "bonsai-review-qdlo91or",
+    "answer": "**Decision: REJECT**\n\n**Evidence**\n- Diff (`crates/scheduler/src/lib.rs`): the match arm changed from `0 | 1 => (Queue::A, ...)` to `0 => (Queue::A, ...)`, so slot 1 now falls into the `_` arm and reserves `Queue::B` instead of `Queue::A`.\n- `sezgi_check` (area `policy`): **exit code 101**, report at `.sezgios/checks/policy-bxrvlwla/report.json` (`passed: false`).\n- Failing test: `lending_a_slot_preserves_the_fixed_cycle` (`crates/scheduler/tests/policy.rs:17`), assertion `left: B, right: A`. The passing test is `both_empty_is_idle_even_at_the_largest_index`.\n\n**First incorrect zero-based slot**\n\nslot=1 expected=A observed=B\n\nThe test expects the fixed cycle A, A, B, A (i.e., slots 0 and 1 reserve A, slot 2 reserves B), but the draft makes slot 1 reserve B.\n\n**Smallest fix**\n\nRevert the match arm in `decide` to `0 | 1 => (Queue::A, a_ready, Queue::B, b_ready)` — i.e., restore the original two-branch pattern so slots 0 and 1 both reserve A and slot 2 reserves B. No other changes needed; the `Lend` fallback logic is already correct.\n",
+    "harness_stderr": "Loading local model bonsai-local…\n",
+    "task_input": "Review the proposed scheduling change. Inspect the diff with sezgi_changes and read crates/scheduler/src/lib.rs. Run sezgi_check for policy. Decide ACCEPT or REJECT. Name the actual failing test if any. State the first incorrect zero-based slot and its expected and observed reserved queues in the format 'slot=N expected=X observed=Y'. Suggest the smallest fix. No edits.",
+    "turns": [
+      {
+        "stop": "toolUse",
+        "duration_ms": 21079,
+        "tokens": {
+          "input": 2849,
+          "output": 46,
+          "cacheRead": 0
+        },
+        "tools": [
+          {
+            "name": "sezgi_changes",
+            "args": {},
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 7799,
+        "tokens": {
+          "input": 311,
+          "output": 71,
+          "cacheRead": 2894
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs",
+              "offset": 33
+            },
+            "error": false
+          },
+          {
+            "name": "sezgi_check",
+            "args": {
+              "area": "policy"
+            },
+            "error": true,
+            "message": "Check failed or interrupted (exit=101). $CHECKOUT/.sezgios/checks/policy-bxrvlwla/report.json\nFailed command 1. See $CHECKOUT/.sezgios/checks/policy-bxrvlwla/1.stderr.log\n"
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 13257,
+        "tokens": {
+          "input": 168,
+          "output": 152,
+          "cacheRead": 3275
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "$CHECKOUT/.sezgios/checks/policy-bxrvlwla/report.json"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "$CHECKOUT/.sezgios/checks/policy-bxrvlwla/1.stderr.log"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 11714,
+        "tokens": {
+          "input": 471,
+          "output": 108,
+          "cacheRead": 3594
+        },
+        "tools": [
+          {
+            "name": "read",
+            "args": {
+              "path": "$CHECKOUT/.sezgios/checks/policy-bxrvlwla/1.stdout.log"
+            },
+            "error": false
+          },
+          {
+            "name": "read",
+            "args": {
+              "path": "crates/scheduler/tests/policy.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "toolUse",
+        "duration_ms": 5913,
+        "tokens": {
+          "input": 433,
+          "output": 33,
+          "cacheRead": 4172
+        },
+        "tools": [
+          {
+            "name": "sezgi_changes",
+            "args": {
+              "path": "crates/scheduler/src/lib.rs"
+            },
+            "error": false
+          }
+        ]
+      },
+      {
+        "stop": "stop",
+        "duration_ms": 26817,
+        "tokens": {
+          "input": 238,
+          "output": 320,
+          "cacheRead": 4637
+        },
+        "tools": []
+      }
+    ],
+    "actual_checks": [
+      {
+        "status": "failed",
+        "exits": [
+          101
+        ],
+        "failed_tests": [
+          "test lending_a_slot_preserves_the_fixed_cycle ... FAILED",
+          "test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        ]
+      }
+    ]
+  }
+]

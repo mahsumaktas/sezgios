@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-05",
+  "setup": "Apple M5 / 32 GiB / Pi 1.8.0 / text / 8192-token context",
+  "scope": "One first attempt per task per deployed profile; comparisons include backend, quantization and agent tools. Separate follow-ups never increase first-attempt counts.",
+  "shared_fixtures": {
+    "architect": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+    "implement": "e17f383971e6b9c3445549183465f5f0bfdb7794c43283be5e26957f64faa7b9",
+    "review": "95594eab96ab0220aa948a3e670ddf2ef0251f208785a40834f9eb514b948c34"
+  },
+  "prompt_sha256": {
+    "implement": "2f7fc8e93cd0ed4dcda66df5212408850d8dd2aaddc2484c3bb9b7d3c60fdfe6",
+    "review": "9d049a22e279bd147da5ed47c0916c8b8990dadaef61bb2b944108752aab4ea6",
+    "architect": "f65cc6fa1c191c24cbd1e0f7b8ac4aa79e0870cf7bfe832f364d0c212c890c6a"
+  },
+  "profiles": {
+    "qwen": {
+      "tasks": {
+        "architect": {
+          "machine_criteria": false,
+          "elapsed_s": 420.11,
+          "completed_assistant_turn_s": 227.176,
+          "timed_out": true
+        },
+        "implement": {
+          "machine_criteria": false,
+          "elapsed_s": 420.28,
+          "completed_assistant_turn_s": 345.005,
+          "timed_out": true
+        },
+        "review": {
+          "machine_criteria": false,
+          "elapsed_s": 104.92,
+          "completed_assistant_turn_s": 98.802,
+          "timed_out": false
+        }
+      },
+      "strict_first_attempt_count": 0,
+      "observed_profiles": [
+        "qwen-local"
+      ],
+      "arm64_246_cases": false,
+      "own_compiled_tests": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      "project_policy_exit": 0,
+      "evidence": [
+        "qwen.json",
+        "qwen-self-tests.json",
+        "qwen-arm64.json"
+      ]
+    },
+    "inkling": {
+      "tasks": {
+        "architect": {
+          "machine_criteria": true,
+          "elapsed_s": 225.37,
+          "completed_assistant_turn_s": 122.318,
+          "timed_out": false
+        },
+        "implement": {
+          "machine_criteria": false,
+          "elapsed_s": 420.09,
+          "completed_assistant_turn_s": 111.539,
+          "timed_out": true
+        },
+        "review": {
+          "machine_criteria": false,
+          "elapsed_s": 85.18,
+          "completed_assistant_turn_s": 82.399,
+          "timed_out": false
+        }
+      },
+      "strict_first_attempt_count": 1,
+      "observed_profiles": [
+        "inkling-unbound"
+      ],
+      "arm64_246_cases": false,
+      "own_compiled_tests": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      "project_policy_exit": 0,
+      "evidence": [
+        "inkling.json",
+        "inkling-self-tests.json",
+        "inkling-arm64.json"
+      ]
+    },
+    "qwen4": {
+      "tasks": {
+        "architect": {
+          "machine_criteria": false,
+          "elapsed_s": 153.49,
+          "completed_assistant_turn_s": 43.169,
+          "timed_out": false
+        },
+        "implement": {
+          "machine_criteria": true,
+          "elapsed_s": 261.45,
+          "completed_assistant_turn_s": 98.663,
+          "timed_out": false
+        },
+        "review": {
+          "machine_criteria": true,
+          "elapsed_s": 37.34,
+          "completed_assistant_turn_s": 33.089,
+          "timed_out": false
+        }
+      },
+      "strict_first_attempt_count": 2,
+      "observed_profiles": [
+        "qwen4-local"
+      ],
+      "arm64_246_cases": true,
+      "own_compiled_tests": {
+        "passed": 0,
+        "failed": 2,
+        "ignored": 0
+      },
+      "project_policy_exit": 101,
+      "evidence": [
+        "qwen4.json",
+        "qwen4-self-tests.json",
+        "qwen4-arm64.json"
+      ]
+    },
+    "bonsai": {
+      "tasks": {
+        "architect": {
+          "machine_criteria": false,
+          "elapsed_s": 420.17,
+          "completed_assistant_turn_s": 124.452,
+          "timed_out": true
+        },
+        "implement": {
+          "machine_criteria": false,
+          "elapsed_s": 420.11,
+          "completed_assistant_turn_s": 215.585,
+          "timed_out": true
+        },
+        "review": {
+          "machine_criteria": true,
+          "elapsed_s": 89.09,
+          "completed_assistant_turn_s": 86.579,
+          "timed_out": false
+        }
+      },
+      "strict_first_attempt_count": 1,
+      "observed_profiles": [
+        "bonsai-local"
+      ],
+      "arm64_246_cases": true,
+      "own_compiled_tests": {
+        "passed": 5,
+        "failed": 0,
+        "ignored": 0
+      },
+      "project_policy_exit": 0,
+      "evidence": [
+        "bonsai.json",
+        "bonsai-self-tests.json",
+        "bonsai-arm64.json"
+      ]
+    }
+  },
+  "default_roles": {
+    "mimar": "inkling",
+    "gelistirici": "qwen4",
+    "inceleyen": "qwen4"
+  },
+  "selection": "Qwen4 for an implementation draft and a fresh independent review; Inkling for tracing architectural behavior; Bonsai when prioritizing a smaller on-disk model or an alternative test author.",
+  "firsthand_notes": {
+    "qwen4": "First draft exported the API, correctly used both requested languages, updated both maps and passed 246 independent ARM64 cases. Two self-authored unit tests expected wrong values. First review gave the exact diagnosis; first architecture request exceeded context.",
+    "inkling": "Read both real sources, identified the generation gap of five and gave the correct zero-write result with an English handoff. Correctly diagnosed the review but missed its required literal format. Implementation did not expose its module before timeout.",
+    "bonsai": "First draft exported a correct API, passed 246 cases and its five unit tests. The Turkish note body was English. Both maps were changed, but several Turkish map terms were poor translations. No completed implementation or architecture response by timeout. Review was correct.",
+    "qwen": "First implementation timed out with no source changes. Real review rejected the regression but assigned the first wrong slot to index zero instead of one. Architecture timed out."
+  },
+  "followups_comparable_to_first_attempts": false,
+  "acceptance_note": "Machine criteria only validate note shape. Source, language, map rows, review diagnosis and project unit tests were also checked. None of the original implementation attempts met every ship criterion.",
+  "separate_followups": {
+    "implement_repair": {
+      "model": "qwen4",
+      "first_attempt_credit": false,
+      "duration_seconds": 30.11,
+      "policy": "passed",
+      "arm64_cases": 246,
+      "evidence": "qwen4-duzeltme.json"
+    },
+    "architecture_after_session_guard": {
+      "model": "qwen4",
+      "first_attempt_credit": false,
+      "duration_seconds": 420.33,
+      "timed_out": true,
+      "accepted": false,
+      "evidence": "qwen4-mimar-tekrar.json"
+    }
+  },
+  "launcher_verification": {
+    "python_tests_passed": 44,
+    "cargo_policy_tests_passed": 2,
+    "profile_doctors_passed": [
+      "qwen",
+      "qwen4",
+      "inkling",
+      "bonsai"
+    ],
+    "role_packet_validator": "passed"
+  }
+}

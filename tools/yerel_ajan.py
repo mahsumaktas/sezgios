@@ -10,14 +10,15 @@ import sys
 import tempfile
 
 if __package__:
-    from .local_backend import backend, doctor
+    from .local_backend import PROFILES, backend, doctor
 else:
-    from local_backend import backend, doctor
+    from local_backend import PROFILES, backend, doctor
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "ajanlar/sezgios-rust"
 PI_VERSION = "1.8.0"
+DEFAULT_MODELS = {"mimar": "inkling", "gelistirici": "qwen4", "inceleyen": "qwen4"}
 ROLES = {
     "mimar": ("Architect: design the smallest change and its acceptance test.", "read,grep,find,ls,rust_doc"),
     "gelistirici": ("Implementer: for a named Rust file, call read, then edit the smallest matching text block. End with the changed symbol and the test the reviewer should run.", "read,grep,find,ls,edit,write,rust_doc"),
@@ -91,14 +92,14 @@ def run(args):
     if args.doctor:
         print("Pi", PI_VERSION, pi)
         failed = False
-        for name in ([args.model] if args.model else ["inkling", "qwen"]):
+        for name in ([args.model] if args.model else PROFILES):
             try:
                 print(name, doctor(name))
             except (RuntimeError, OSError) as error:
                 print(name, error, file=sys.stderr)
                 failed = True
         return int(failed)
-    profile = args.model or "inkling"
+    profile = args.model or DEFAULT_MODELS[args.rol]
     with backend(profile) as (url, alias), tempfile.TemporaryDirectory(prefix="sezgios-pi-") as temp:
         directory = Path(temp)
         configure(directory, url, alias)
@@ -136,7 +137,7 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", nargs="?", choices=["inkling", "qwen"])
+    parser.add_argument("model", nargs="?", choices=PROFILES, help="override the role's local model")
     parser.add_argument("--rol", choices=ROLES, default="mimar")
     parser.add_argument("--lang", choices=["tr", "en"], default="tr", help="language of the specialist packet")
     parser.add_argument("-p", "--prompt", help="one request and exit; omit for the interactive agent")

@@ -1,0 +1,14 @@
+{
+  "target": "aarch64-unknown-none-softfloat",
+  "extra_const_cases": 246,
+  "test_seed": 36501,
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "kernel_library": {
+    "exit": 0,
+    "output": ""
+  },
+  "independent_probe": {
+    "exit": 1,
+    "output": "error[E0432]: unresolved import `candidate::ticks`\n --> /Users/mahsum/Projects/otonom-isletim-sistemi/kanit/yerel-modeller-002/sayac_kabul.rs:4:16\n  |\n4 | use candidate::ticks::remaining;\n  |                ^^^^^ could not find `ticks` in `candidate`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0432`.\n"
+  }
+}
