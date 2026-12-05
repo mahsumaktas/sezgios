@@ -88,3 +88,11 @@ A clean source checkout reproduced both images and all four screenshots byte for
 In the first run, `load` returned `ERR command`. The new image saved 42. After `SAVED 42`, the test killed QEMU and the restarted guest returned `VALUE 42`. The acceptance test compared the disk bytes against an independent expectation. On the second Mac launcher run the value was also 42 and the queues were 0/0. [First run](kanit/arm64-disk-001/vm-00/report.json) · [QEMU acceptance](kanit/arm64-disk-001/vm-01/report.json) · [Mac launcher](kanit/arm64-disk-001/mac-baslatici.json)
 
 A clean checkout rebuilt both images. Across 12 QEMU processes, 41 serial console checks and 12 whole-disk comparisons passed. [Clean checkout record](kanit/arm64-disk-001/temiz-kopya.json)
+
+## 5 December 2026 · Two tasks preempted by the timer
+
+The baseline returned `ERR command` for `tasks`. The first working image used assembly workers. The accepted image uses Rust for both workers and the switching policy. The test ran twice in one boot and once after a fresh boot. In the cold run QEMU recorded IRQ 30 six times. The interrupted instruction alternated between `0x400835d0` in A and `0x400835ec` in B. The guest counted 262449 iterations for A and 273906 for B, then answered `ping` and read back disk value 73. [Baseline](kanit/arm64-gorev-001/vm-00/report.json) · [Assembly run](kanit/arm64-gorev-001/vm-01/report.json) · [QEMU acceptance](kanit/arm64-gorev-001/vm-02/report.json) · [IRQ trace](kanit/arm64-gorev-001/vm-02/cold.irq) · [Serial console](kanit/arm64-gorev-001/vm-02/cold.serial)
+
+Masking the timer produced zero IRQs and `ERR tasks timer timeout`. Keeping A selected produced six IRQs and `ERR tasks task stalled`. Both guests answered `ping` afterward. [Negative controls](kanit/arm64-gorev-001/olumsuz-02/report.json)
+
+The first clean-checkout launcher test timed out waiting for exit after saving 92. The revised test read the pseudo-terminal while sending Ctrl+A and then x. Both launches exited with status 0. The second launch read back 92 and ran `tasks` again. [First attempt](kanit/arm64-gorev-001/temiz-kopya.json) · [Clean checkout and Mac launcher](kanit/arm64-gorev-001/temiz-kopya-02.json)

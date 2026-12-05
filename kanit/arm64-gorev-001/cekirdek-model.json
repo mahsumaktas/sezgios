@@ -1,0 +1,97 @@
+{
+  "timestamp": "2026-12-05T01:31:20.858545+00:00",
+  "endpoint": "http://127.0.0.1:8088/v1/chat/completions",
+  "request": {
+    "model": "inkling-unbound",
+    "messages": [
+      {
+        "role": "user",
+        "content": "For an ARM generic timer experiment, implement only a safe Rust 2021 no_std fn interval(frequency: u64) -> Option<u32>. Use integer division to compute a nominal 5ms interval (200 Hz). Reject frequencies producing zero ticks or a period greater than i32::MAX because TVAL is signed. No panic, allocation, unsafe, or Markdown."
+      }
+    ],
+    "temperature": 0,
+    "seed": 43,
+    "max_tokens": 220,
+    "chat_template_kwargs": {
+      "reasoning_effort": "none"
+    }
+  },
+  "acceptance_before_inference": [
+    "62,500,000 Hz gives 312500 counter cycles.",
+    "199 Hz and a count greater than signed TVAL return None.",
+    "Independent target test runs two consecutive console samples, each with six timer interrupts and positive A/B counters."
+  ],
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "The user wants a safe Rust 2021 no_std function `interval(frequency: u64) -> Option<u32>`. Need implement only that. Need reason carefully.\n\nWe need compute nominal 5ms interval at frequency Hz. Ticks = frequency * 0.005 = frequency / 200. Integer division. Reject frequencies producing zero ticks or period greater than i32::MAX because TVAL signed. Need interpret \"period greater than i32::MAX\". TVAL signed 32-bit? ARM generic timer TVAL is 32-bit signed? Actually CNTV_TVAL is 32-bit signed? In ARM, TVAL is 32-bit signed? Need reject if period (ticks?) greater than i32::MAX. They say use integer division to compute nominal 5ms interval (200 Hz). Reject frequencies producing zero ticks or a period greater than i32::MAX because TVAL is signed.\n\nNeed produce code only, no markdown. Need ensure no panic/allocation"
+        }
+      }
+    ],
+    "created": 1796434305,
+    "model": "inkling-unbound",
+    "system_fingerprint": "b12921-08dc1cea9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 95,
+      "total_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-apT1JeU7tQyokEyGbJZ027oqPeDjPg0J",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 95,
+      "prompt_ms": 775.463,
+      "prompt_per_token_ms": 8.16276842105263,
+      "prompt_per_second": 122.50745683546475,
+      "predicted_n": 220,
+      "predicted_ms": 12699.805,
+      "predicted_per_token_ms": 57.98997716894977,
+      "predicted_per_second": 17.244359263783974
+    }
+  },
+  "retry": {
+    "endpoint": "http://127.0.0.1:8088/completion",
+    "request": {
+      "prompt": "Complete this Rust code. Return the function body only.\n// 200 Hz experiment, reject a period outside 1..=i32::MAX\nfn interval(frequency: u64) -> Option<u32> {\n",
+      "n_predict": 160,
+      "temperature": 0,
+      "seed": 21,
+      "stop": [
+        "\n}"
+      ]
+    },
+    "response": {
+      "content": "    if frequency == 0 { return None; }\n    let period = 1_000_000_000u64 / frequency as u64;\n    if period == 0 || period > i32::MAX as u64 { return None; }\n    Some(period as u32)",
+      "model": "inkling-unbound"
+    }
+  },
+  "review_before_running": "Reviewed both responses before compiling. The first returned no final code. The completion proposed the signed-TVAL range check correctly, but used 1_000_000_000/frequency (nanoseconds per counter cycle). Codex replaced it with frequency/200 (counter cycles per 5 ms) and kept the model range check. Codex authored controller ownership checks and restoration, vector table, timeout, integer context switching and workers.",
+  "independent_target_check": {
+    "target": "QEMU virt-10.0,gic-version=2 Cortex-A53 TCG, single CPU",
+    "input": [
+      "tasks",
+      "tasks",
+      "ping"
+    ],
+    "result": [
+      "ticks=6 A=277193 B=274900",
+      "ticks=6 A=288935 B=276774",
+      "pong"
+    ],
+    "temporary_negative_fixture": "Only in the temporary copy, replace write(DIST + 0x100, TIMER_IRQ) with write(DIST + 0x100, 0), rebuild, and run tasks then ping.",
+    "negative_result": [
+      "ERR tasks timer timeout",
+      "pong"
+    ],
+    "negative_wall_seconds": 1.0011
+  }
+}

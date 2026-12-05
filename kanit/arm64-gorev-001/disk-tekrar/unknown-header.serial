@@ -1,0 +1,6 @@
+SEZGI BOOT 1
+sezgi> load
+ERR format
+sezgi> save 7
+ERR format
+sezgi> 

@@ -1,0 +1,6 @@
+load
+save -1
+save 4294967296
+save xyz
+save
+load

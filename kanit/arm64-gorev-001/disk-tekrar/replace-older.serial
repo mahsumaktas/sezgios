@@ -1,0 +1,6 @@
+SEZGI BOOT 1
+sezgi> save 4294967295
+SAVED 4294967295
+sezgi> load
+VALUE 4294967295
+sezgi> 

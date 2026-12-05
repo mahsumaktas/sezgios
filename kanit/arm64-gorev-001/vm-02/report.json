@@ -1,0 +1,422 @@
+{
+  "started_utc": "2026-12-05T01:35:48.148002+00:00",
+  "passed": true,
+  "scenarios": [
+    {
+      "name": "repeat",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0,gic-version=2",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-tasks-i97v7uhb/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none",
+        "-d",
+        "int",
+        "-D",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-gorev-001/vm-02/repeat.irq",
+        "-trace",
+        "gic_acknowledge_irq"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "b",
+          "input_hex": "620a",
+          "expected": "b\nA=0 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "b\nA=0 B=1\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=-\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=-\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=-\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=-\nsezgi> "
+        },
+        {
+          "name": "lend",
+          "input_hex": "6c656e640a",
+          "expected": "lend\npolicy=lend\nsezgi> ",
+          "passed": true,
+          "observed": "lend\npolicy=lend\nsezgi> "
+        },
+        {
+          "name": "save 73",
+          "input_hex": "736176652037330a",
+          "expected": "save 73\nSAVED 73\nsezgi> ",
+          "passed": true,
+          "observed": "save 73\nSAVED 73\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "passed": true,
+          "expected": "tasks echo, ticks=6, positive A and B, prompt",
+          "observed": "tasks\nticks=6 A=270159 B=259737\nsezgi> ",
+          "counts": {
+            "ticks": 6,
+            "A": 270159,
+            "B": 259737
+          }
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=1\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=B selected=B\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=B selected=B\nsezgi> "
+        },
+        {
+          "name": "b",
+          "input_hex": "620a",
+          "expected": "b\nA=0 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "b\nA=0 B=1\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "passed": true,
+          "expected": "tasks echo, ticks=6, positive A and B, prompt",
+          "observed": "tasks\nticks=6 A=277509 B=259580\nsezgi> ",
+          "counts": {
+            "ticks": 6,
+            "A": 277509,
+            "B": 259580
+          }
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=B\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=B\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 73\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 73\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "QEMU IRQ entries match reported timer ticks",
+          "expected": 12,
+          "observed": 12,
+          "passed": true
+        },
+        {
+          "name": "GIC acknowledges only physical timer PPI 30",
+          "expected": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "observed": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "passed": true
+        },
+        {
+          "name": "interrupted instruction alternates between ELF worker functions",
+          "expected": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "observed": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "interrupted_pc": [
+            "0x400835d0",
+            "0x400835ec",
+            "0x400835d0",
+            "0x400835ec",
+            "0x400835d0",
+            "0x400835ec",
+            "0x400835d0",
+            "0x400835ec",
+            "0x400835d0",
+            "0x400835ec",
+            "0x400835d0",
+            "0x400835ec"
+          ],
+          "symbol_ranges": {
+            "a": [
+              "0x400835c0",
+              "0x400835dc"
+            ],
+            "b": [
+              "0x400835dc",
+              "0x400835f8"
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "cold",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0,gic-version=2",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/target/sezgi-boot/kernel.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-tasks-i97v7uhb/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none",
+        "-d",
+        "int",
+        "-D",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-gorev-001/vm-02/cold.irq",
+        "-trace",
+        "gic_acknowledge_irq"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "passed": true,
+          "expected": "tasks echo, ticks=6, positive A and B, prompt",
+          "observed": "tasks\nticks=6 A=262449 B=273906\nsezgi> ",
+          "counts": {
+            "ticks": 6,
+            "A": 262449,
+            "B": 273906
+          }
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        },
+        {
+          "name": "load",
+          "input_hex": "6c6f61640a",
+          "expected": "load\nVALUE 73\nsezgi> ",
+          "passed": true,
+          "observed": "load\nVALUE 73\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "QEMU IRQ entries match reported timer ticks",
+          "expected": 6,
+          "observed": 6,
+          "passed": true
+        },
+        {
+          "name": "GIC acknowledges only physical timer PPI 30",
+          "expected": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "observed": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "passed": true
+        },
+        {
+          "name": "interrupted instruction alternates between ELF worker functions",
+          "expected": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "observed": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "interrupted_pc": [
+            "0x400835d0",
+            "0x400835ec",
+            "0x400835d0",
+            "0x400835ec",
+            "0x400835d0",
+            "0x400835ec"
+          ],
+          "symbol_ranges": {
+            "a": [
+              "0x400835c0",
+              "0x400835dc"
+            ],
+            "b": [
+              "0x400835dc",
+              "0x400835f8"
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "qemu_version": "QEMU emulator version 11.1.4",
+  "kernel_sha256": "b6a9d798b9196ebf0e34454494338a18897c322aba0fa10a4599653870b0d485",
+  "finished_utc": "2026-12-05T01:35:48.410985+00:00"
+}

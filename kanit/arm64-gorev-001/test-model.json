@@ -1,0 +1,115 @@
+{
+  "before_model_utc": "2026-12-05T01:31:36.864473+00:00",
+  "request": {
+    "model": "inkling-unbound",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write only a Python function parse_counts(line) accepting bytes consisting exactly of ASCII ticks=N A=N B=N (each N unsigned decimal, 1 to 10 digits). Return tuple of three ints, or raise ValueError. Standard library re only. No markdown."
+      }
+    ],
+    "temperature": 0,
+    "seed": 313,
+    "max_tokens": 160,
+    "chat_template_kwargs": {
+      "reasoning_effort": "none"
+    }
+  },
+  "independent_expectations": [
+    "Old kernel boots and rejects tasks.",
+    "Two runs in one VM and a third after cold boot, two positive counters per run and bounded 2..64 timer IRQs.",
+    "Require complete frame with exact echo, fields and new prompt. Reject zero progress and malformed lines.",
+    "Manual queue and policy state survives tasks. Disk and ping keep working."
+  ],
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "The user wants only a Python function parse_counts(line) accepting bytes consisting exactly of ASCII ticks=N A=N B=N (each N unsigned decimal, 1 to 10 digits). Return tuple of three ints, or raise ValueError. Standard library re only. No markdown.\n\nNeed produce code only, no markdown. Need ensure exact format. Bytes: b\"ticks=1 A=2 B=3\"? They say consisting exactly of ASCII ticks=N A=N B=N. Likely format \"ticks=N A=N B=N\" with spaces. Need parse. Use re.fullmatch(rb'ticks=([0-9]{1,10}) A=("
+        }
+      }
+    ],
+    "created": 1796434316,
+    "model": "inkling-unbound",
+    "system_fingerprint": "b12921-08dc1cea9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 160,
+      "prompt_tokens": 74,
+      "total_tokens": 234,
+      "prompt_tokens_details": {
+        "cached_tokens": 10
+      }
+    },
+    "id": "chatcmpl-1KmVp3lFRxtbfjOBcHs9x9Pkgw2arrMK",
+    "timings": {
+      "cache_n": 10,
+      "prompt_n": 64,
+      "prompt_ms": 750.366,
+      "prompt_per_token_ms": 11.72446875,
+      "prompt_per_second": 85.29171097837589,
+      "predicted_n": 160,
+      "predicted_ms": 10002.844,
+      "predicted_per_token_ms": 62.910968553459114,
+      "predicted_per_second": 15.895479325679778
+    }
+  },
+  "review_first": "Reviewed before execution. The local model returned no function within the token budget. Requested a larger completion and kept both responses.",
+  "second_request": {
+    "model": "inkling-unbound",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write only a Python function parse_counts(line) accepting bytes consisting exactly of ASCII ticks=N A=N B=N (each N unsigned decimal, 1 to 10 digits). Return tuple of three ints, or raise ValueError. Standard library re only. No markdown."
+      }
+    ],
+    "temperature": 0,
+    "seed": 313,
+    "max_tokens": 720,
+    "chat_template_kwargs": {
+      "reasoning_effort": "none"
+    }
+  },
+  "second_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "import re\n\ndef parse_counts(line):\n    if not isinstance(line, bytes):\n        raise ValueError(\"line must be bytes\")\n    m = re.fullmatch(rb'ticks=([0-9]{1,10}) A=([0-9]{1,10}) B=([0-9]{1,10})', line)\n    if m is None:\n        raise ValueError(\"invalid format\")\n    return (int(m.group(1)), int(m.group(2)), int(m.group(3)))",
+          "reasoning_content": "The user wants only a Python function parse_counts(line) accepting bytes consisting exactly of ASCII ticks=N A=N B=N (each N unsigned decimal, 1 to 10 digits). Return tuple of three ints, or raise ValueError. Standard library re only. No markdown.\n\nNeed produce code only, no markdown. Need ensure exact format. Bytes: b\"ticks=1 A=2 B=3\"? They say consisting exactly of ASCII ticks=N A=N B=N. Likely format \"ticks=N A=N B=N\" with spaces. Need parse. Use re.fullmatch(rb'ticks=([0-9]{1,10}) A=([0-9]{1,10}) B=([0-9]{1,10})', line). If no match raise ValueError. Return ints. Need consider unsigned decimal 1 to 10 digits; leading zeros? \"unsigned decimal\" could allow leading zeros; regex [0-9]{1,10} allows. int handles. Need maybe line must be bytes; if not bytes, re with bytes pattern will raise TypeError not ValueError. Could coerce? They said accepting bytes. We can just use re.fullmatch. If line is str, pattern bytes mismatch TypeError. Could handle by if not isinstance(line, bytes): raise ValueError. Good.\n\nNeed no markdown, only function. Ensure exactly code. Could include import re. They said standard library re only; import re is fine. \"Write only a Python function\" maybe no import? But function needs re. Could include import re above? They said only a Python function; likely include import? To be safe, include import re then function? \"Write only a Python function parse_counts(line)\" maybe they want just function, but re must be imported. Many coding tasks expect code block but no markdown. We can include `import re` then function. Is that \"only a Python function\"? It says write only a Python function; maybe no explanation. Including import is standard. Could avoid import by using bytes.split? But they specifically say standard library re only, meaning use re. Include import re.\n\nNeed final only code, no markdown fences. Ensure no extra text."
+        }
+      }
+    ],
+    "created": 1796434382,
+    "model": "inkling-unbound",
+    "system_fingerprint": "b12921-08dc1cea9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 648,
+      "prompt_tokens": 74,
+      "total_tokens": 722,
+      "prompt_tokens_details": {
+        "cached_tokens": 70
+      }
+    },
+    "id": "chatcmpl-mN6faxofASMshtbhiVZt1z5VXQS2WfWb",
+    "timings": {
+      "cache_n": 70,
+      "prompt_n": 4,
+      "prompt_ms": 159.647,
+      "prompt_per_token_ms": 39.91175,
+      "prompt_per_second": 25.0552782075454,
+      "predicted_n": 648,
+      "predicted_ms": 42682.621,
+      "predicted_per_token_ms": 65.97004791344668,
+      "predicted_per_second": 15.158394326346547
+    }
+  },
+  "review_second": "Read before using the candidate. Inkling's bytes fullmatch and [0-9] decimal groups are correct. The reviewer checks the complete echoed serial frame including CRLF and prompt and allows up to 20 digits for task counters. The agreed public tick budget is exactly six. The reviewer designed the cold and repeated runs and independent host IRQ checks."
+}

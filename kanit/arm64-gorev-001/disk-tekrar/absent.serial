@@ -1,0 +1,8 @@
+SEZGI BOOT 1
+sezgi> load
+ERR disk
+sezgi> save 7
+ERR disk
+sezgi> ping
+pong
+sezgi> 

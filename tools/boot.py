@@ -53,7 +53,7 @@ def open_store(path):
 
 def qemu_command(binary, image, interactive=False, graphical=False, window=False,
                  disk=None, readonly=False):
-    command = [binary, "-no-user-config", "-nodefaults", "-machine", "virt-10.0",
+    command = [binary, "-no-user-config", "-nodefaults", "-machine", "virt-10.0,gic-version=2",
                "-cpu", "cortex-a53", "-accel", "tcg", "-m", "128M", "-smp", "1",
                "-nic", "none", "-monitor", "none",
                "-serial", "mon:stdio" if interactive else "stdio", "-kernel", str(image)]
@@ -148,7 +148,7 @@ def smoke(binary, folder, scenarios):
     command = qemu_command(binary, KERNEL)
     with guest(command, folder, "console", scenarios) as vm:
         vm.check("boot", BOOT)
-        vm.check("help CRLF", b"help\r\nhelp ping a b next fixed lend status save N load\r\n" + PROMPT, b"help\r\n")
+        vm.check("help CRLF", b"help\r\nhelp ping a b next fixed lend status save N load tasks\r\n" + PROMPT, b"help\r\n")
         vm.line("ping", "pong")
         for erase in (b"\x08", b"\x7f"):
             vm.check("edit " + erase.hex(), b"pinq\x08 \x08g\r\npong\r\n" + PROMPT, b"pinq" + erase + b"g\r")

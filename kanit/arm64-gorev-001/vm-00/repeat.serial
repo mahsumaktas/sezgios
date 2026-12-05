@@ -1,0 +1,16 @@
+SEZGI BOOT 1
+sezgi> status
+A=0 B=0
+sezgi> b
+A=0 B=1
+sezgi> next
+reserved=A selected=-
+sezgi> next
+reserved=A selected=-
+sezgi> lend
+policy=lend
+sezgi> save 73
+SAVED 73
+sezgi> tasks
+ERR command
+sezgi> 

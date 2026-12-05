@@ -1,0 +1,65 @@
+{
+  "started_utc": "2026-12-05T01:37:16.650063+00:00",
+  "source": "fresh checkout of staged source files",
+  "previous": "temiz-kopya.json",
+  "changes": "Read the pseudo-terminal during shutdown, poll exit and retain trailing bytes.",
+  "launches": [
+    {
+      "entry": "./SezgiOS.command",
+      "checks": [
+        {
+          "command": "load",
+          "observed": "load\r\nEMPTY\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "tasks",
+          "observed": "tasks\r\nticks=6 A=261760 B=234296\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "save 92",
+          "observed": "save 92\r\nSAVED 92\r\nsezgi> ",
+          "passed": true
+        }
+      ],
+      "startup": "target/sezgi-boot/screen.elf\r\nSezgiOS | Terminal: help, tasks, save 42, load | Exit / Çıkış: Ctrl+A, x\r\nSezgiOS: Ctrl+A, then x to quit QEMU.\r\nSEZGI BOOT 1\r\nsezgi> ",
+      "exit": 0,
+      "tail": "QEMU: Terminated\n\r"
+    },
+    {
+      "entry": "./SezgiOS.command",
+      "checks": [
+        {
+          "command": "load",
+          "observed": "load\r\nVALUE 92\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "tasks",
+          "observed": "tasks\r\nticks=6 A=234837 B=255746\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "status",
+          "observed": "status\r\nA=0 B=0\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "ping",
+          "observed": "ping\r\npong\r\nsezgi> ",
+          "passed": true
+        }
+      ],
+      "startup": "target/sezgi-boot/screen.elf\r\nSezgiOS | Terminal: help, tasks, save 42, load | Exit / Çıkış: Ctrl+A, x\r\nSezgiOS: Ctrl+A, then x to quit QEMU.\r\nSEZGI BOOT 1\r\nsezgi> ",
+      "exit": 0,
+      "tail": "QEMU: Terminated\n\r"
+    }
+  ],
+  "passed": true,
+  "matching_checks": 28,
+  "images": {
+    "kernel": "b6a9d798b9196ebf0e34454494338a18897c322aba0fa10a4599653870b0d485",
+    "screen": "cf61ce3018c497722b8b02515195b9d73fb69152021becf1ad8a6297cb0132f1"
+  }
+}

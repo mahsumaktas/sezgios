@@ -1,0 +1,8 @@
+SEZGI BOOT 1
+sezgi> tasks
+ERR tasks timer timeout
+sezgi> ping
+pong
+sezgi> status
+A=0 B=0
+sezgi> 

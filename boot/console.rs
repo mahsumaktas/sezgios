@@ -104,7 +104,15 @@ impl Console {
     ) -> fmt::Result {
         match command {
             b"" => Ok(()),
-            b"help" => out.write_str("help ping a b next fixed lend status save N load\r\n"),
+            b"help" => out.write_str("help ping a b next fixed lend status save N load tasks\r\n"),
+            b"tasks" => match crate::timer::run() {
+                Ok(sample) => write!(
+                    out,
+                    "ticks={} A={} B={}\r\n",
+                    sample.ticks, sample.a, sample.b
+                ),
+                Err(reason) => write!(out, "ERR tasks {reason}\r\n"),
+            },
             b"load" => disk_commands::load(disk, out),
             b"save" => out.write_str("ERR value\r\n"),
             line if line.starts_with(b"save ") => disk_commands::save(disk, &line[5..], out),

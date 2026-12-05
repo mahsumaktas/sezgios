@@ -28,6 +28,8 @@ After building the serial and graphical images, run disk acceptance with a fresh
 python3 tools/test_disk.py --screen --output target/disk-001
 ```
 
+Enter `tasks` to run two Rust tasks. After six timer interrupts the console prints `ticks=6` and each task’s iteration count. Both counts are positive and vary with timing. To repeat the acceptance test, build the serial image with `sh tools/build-boot.sh` and run `python3 tools/test_tasks.py --output target/tasks-001` with a fresh output directory. [QEMU acceptance](kanit/arm64-gorev-001/vm-02/report.json)
+
 ## First example
 
 Eight jobs occupy two queues. The first two processing slots belong to A and the third belongs to B. The cycle then repeats. At slot eight, A is empty and a job is still waiting in B. The experiment records why this slot went unused. All decisions are small enough to check by hand. Slots are simulation units. Measuring CPU time or phone performance requires a hardware run.

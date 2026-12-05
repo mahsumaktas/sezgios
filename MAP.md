@@ -8,6 +8,7 @@
 | Ekrandaki sayaç, fare, çift tıklayarak açılış | [Ekran](boot/display.rs) · [Piksel yazısı](boot/font.rs) · [Tablet girdisi](boot/pointer.rs) · [Mac başlatıcısı](SezgiOS.command) | [Ekran ve tıklama testi](tools/test_screen.py) · [Mac pencere deneyi](kanit/arm64-ekran-001/mac-pencere.json) |
 | Sanal diske erişim | [Virtio blok sürücüsü](boot/block.rs) · `Block::probe` | [QEMU disk testi](tools/test_disk.py) |
 | Kalıcı kayıt biçimi ve komutlar | [Kayıt seçimi ve yazma](boot/store.rs) · `load`, `save` · [Konsol giriş ve yanıtları](boot/disk_commands.rs) | [Sektör hata testleri](tests/storage_cases.rs) · [Tasarım kararı](kararlar/0004-kalici-deger.md) |
+| Zamanlayıcı kesmesi ve görev geçişi | [Rust görevleri ve seçim kuralı](boot/timer.rs) · `timer_next` · [EL1 kesme vektörü ve bağlam kayıtları](boot/timer_vectors.S) | [Kabul testi](tools/test_tasks.py) · [Tasarım kararı](kararlar/0005-zamanlayici.md) |
 | Rust belgeleri, sürüm farkları, çevrimdışı arama | [Rust kılavuzu](rust-kaynaklari/README.md) | [Belge okuyucu](rust-kaynaklari/oku.py) · [Kurulum](rust-kaynaklari/hazirla.py) · [Okuyucu testi](tests/test_rust_lookup.py) |
 | Rust sistem bileşeni, CPU dilimi seçimi | [Rust zamanlama politikası](crates/scheduler/src/lib.rs) · `decide` | [Rust testleri](crates/scheduler/tests/policy.rs) · [Python ile karşılaştırma](tests/test_rust_policy.py) |
 | Rust ve Python performansı, karar ve kayıt maliyeti | [Ölçüm kodu](kanit/rust-python-zaman-001/bench.py) | [Ölçüm sonuçları](GUNLUK.md) |

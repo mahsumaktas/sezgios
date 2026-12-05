@@ -18,11 +18,12 @@
 | 10 | İlk grafik girdi olayını bağla. | Test tıklaması bir işi tam bir kez ekler. |
 | 11 | Kullanıcının ilk verisini sanal diske yaz ve geri oku. | Yeniden açıldığında kayıtlı değer ve bütünlük denetimi eşleşir. |
 | 12 | İlk zamanlayıcı kesmesini ve iki gerçek yürütme bağlamını ekle. | Her iki görev ilerler, sayaçlar seri kayıttan doğrulanır. |
-| 13 | Bellek ayırma ve süreç yalıtımını tek tek sına. | Ayrılan sayfalar çakışmaz, bir süreç hatasından sonra diğer görev sürer. |
+| 13a | Sınırları belirli bir alandan birer sayfa ayır. | Her sayfa hizalıdır, alan içinde kalır ve önceki sayfalarla çakışmaz. Alan tükenince ayırma başarısız olur. |
+| 13b | Süreçleri yalıt ve birinde hata oluştur. | Hata sonrasında diğer görev çalışmayı sürdürür. |
 | 14 | Bellek baskısı için iki basit politikayı karşılaştır. | Aynı işte gecikme, kayıp ve bellek gideri ölçülebilir. Model ancak bu ölçümden sonra bir aday olur. |
 | 15 | Bir fiziksel geliştirme kartında ilk açılışı yinele. | Seri açılış, giriş ve yeniden açılış ayrı ayrı doğrulanır. |
 | 16 | Telefonda geri dönüşü, açılışı, ekranı ve dokunmayı sırayla dene. | Her özellik cihazda ayrı kanıt üretir. |
 
 İlk yedi adımın hedefi etkileşimli konsoldur. Sonraki adımlar deney sonuçlarına göre yeniden sıralanabilir. Doğrulanan son adımı ve donanımı günlükte bulabilirsin.
 
-5 Aralık 2026 tarihinde 1–11 numaralı adımlar sanal kartta doğrulandı. 11. adımda QEMU yeniden başlatılınca kaydedilen değer geri okundu. Sırada 12. adımdaki zamanlayıcı kesmesi ve iki yürütme bağlamı var. [Seri kayıt](kanit/arm64-ilk-001/seri-001/report.json) · [Grafik kayıt](kanit/arm64-ekran-001/gorsel-002/report.json) · [QEMU kabulü](kanit/arm64-disk-001/vm-01/report.json)
+5 Aralık 2026 tarihinde 1–12 numaralı adımlar sanal kartta doğrulandı. Altı zamanlayıcı kesmesi, aynı adres alanını paylaşan iki EL1 görevini sırayla kesti. Sıradaki 13a adımında tek sayfa ayırma ve alan sınırları sınanacak. [Seri kayıt](kanit/arm64-ilk-001/seri-001/report.json) · [Grafik kayıt](kanit/arm64-ekran-001/gorsel-002/report.json) · [QEMU kabulü](kanit/arm64-disk-001/vm-01/report.json) · [Kesme izi](kanit/arm64-gorev-001/vm-02/cold.irq)

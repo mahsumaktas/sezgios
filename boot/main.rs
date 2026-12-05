@@ -12,6 +12,7 @@ mod display;
 #[cfg(sezgi_screen)]
 mod pointer;
 mod store;
+mod timer;
 mod uart;
 
 use console::{Console, Event, Line};

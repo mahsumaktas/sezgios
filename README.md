@@ -28,6 +28,8 @@ Seri ve grafik imajlarını derledikten sonra disk kabulünü yeni bir çıktı 
 python3 tools/test_disk.py --screen --output target/disk-001
 ```
 
+Konsolda `tasks` yazarak iki Rust görevini çalıştır. Altı zamanlayıcı kesmesinden sonra konsol `ticks=6` ve her görevin döngü sayısını yazar. İki sayaç da sıfırdan büyüktür ve zamanlamaya göre değişir. Kabul testini tekrarlamak için seri imajı `sh tools/build-boot.sh` ile derle ve `python3 tools/test_tasks.py --output target/tasks-001` komutuna yeni bir çıktı dizini ver. [QEMU kabulü](kanit/arm64-gorev-001/vm-02/report.json)
+
 ## İlk örnek
 
 İki kuyrukta sekiz iş var. İlk iki işlem dilimi A’ya, üçüncüsü B’ye ayrılıyor ve sıra tekrarlanıyor. Sekizinci dilimde A boş, B’de hâlâ bekleyen bir iş var. Deney bu dilimin neden boş geçtiğini kaydediyor. Bu küçük örnekte her kararı elle kontrol edebiliriz. Dilim sayısı bir benzetim çıktısıdır. Gerçek CPU süresi veya telefon hızı için ayrıca donanım ölçümü gerekir.

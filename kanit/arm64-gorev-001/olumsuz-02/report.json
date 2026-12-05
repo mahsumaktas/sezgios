@@ -1,0 +1,155 @@
+{
+  "started_utc": "2026-12-05T01:36:21.241358+00:00",
+  "question": "Does the Rust version regain the console if the timer is masked or Rust selects only one worker?",
+  "scenarios": [
+    {
+      "name": "masked",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0,gic-version=2",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgi-rust-fault-3xxv7pkk/target/sezgi-boot/kernel.elf",
+        "-display",
+        "none",
+        "-d",
+        "int",
+        "-D",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-gorev-001/olumsuz-02/masked.irq"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "expected": "tasks\nERR tasks timer timeout\nsezgi> ",
+          "passed": true,
+          "observed": "tasks\nERR tasks timer timeout\nsezgi> "
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "one-worker",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0,gic-version=2",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgi-rust-fault-405uamq_/target/sezgi-boot/kernel.elf",
+        "-display",
+        "none",
+        "-d",
+        "int",
+        "-D",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-gorev-001/olumsuz-02/one-worker.irq"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "expected": "tasks\nERR tasks task stalled\nsezgi> ",
+          "passed": true,
+          "observed": "tasks\nERR tasks task stalled\nsezgi> "
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "faults": [
+    {
+      "name": "masked",
+      "file": "boot/timer.rs",
+      "replaced": "write(DIST + 0x100, TIMER_IRQ);",
+      "replacement": "write(DIST + 0x100, 0);",
+      "expected": "ERR tasks timer timeout",
+      "elapsed_seconds": 1.0008393749594688,
+      "irq_count": 0,
+      "image_sha256": "2ea809a0e79441cbd0a50ef98f6aac5bf8651006555dbba1663a0a0d07eec11b"
+    },
+    {
+      "name": "one-worker",
+      "file": "boot/timer.rs",
+      "replaced": "current ^ 1",
+      "replacement": "current",
+      "expected": "ERR tasks task stalled",
+      "elapsed_seconds": 0.03830216592177749,
+      "irq_count": 6,
+      "image_sha256": "d1923d483f7ee16bc8f85ca66b423152849981ac0ca5f06708cdc9cd4ff9418d"
+    }
+  ],
+  "passed": true
+}

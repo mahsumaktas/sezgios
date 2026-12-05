@@ -1,0 +1,55 @@
+{
+  "time_utc": "2026-12-05T01:33:24.279602+00:00",
+  "question": "Which interrupt controller, timer and CPU does the selected QEMU board expose?",
+  "command": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt-10.0,gic-version=2,dumpdtb=<capture.dtb>",
+    "-accel",
+    "tcg",
+    "-cpu",
+    "cortex-a53",
+    "-smp",
+    "1",
+    "-m",
+    "128M",
+    "-no-user-config",
+    "-nodefaults",
+    "-nic",
+    "none",
+    "-display",
+    "none"
+  ],
+  "nodes": {
+    "timer": [
+      "interrupts = <0x01 0x0d 0x104 0x01 0x0e 0x104 0x01 0x0b 0x104 0x01 0x0a 0x104>;",
+      "always-on;",
+      "compatible = \"arm,armv8-timer\", \"arm,armv7-timer\";"
+    ],
+    "cpu": [
+      "next-level-cache = <0x00>;",
+      "i-cache-sets = <0x200>;",
+      "i-cache-size = <0x8000>;",
+      "i-cache-block-size = <0x40>;",
+      "d-cache-sets = <0x80>;",
+      "d-cache-size = <0x8000>;",
+      "d-cache-block-size = <0x40>;",
+      "phandle = <0x8001>;",
+      "reg = <0x00>;",
+      "compatible = \"arm,cortex-a53\";",
+      "device_type = \"cpu\";"
+    ],
+    "interrupt_controller": [
+      "phandle = <0x8002>;",
+      "reg = <0x00 0x8000000 0x00 0x10000 0x00 0x8010000 0x00 0x10000>;",
+      "compatible = \"arm,cortex-a15-gic\";",
+      "ranges;",
+      "#size-cells = <0x02>;",
+      "#address-cells = <0x02>;",
+      "interrupt-controller;",
+      "#interrupt-cells = <0x03>;"
+    ]
+  },
+  "source": "https://www.qemu.org/docs/master/system/arm/virt.html",
+  "passed": true
+}

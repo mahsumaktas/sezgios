@@ -1,0 +1,107 @@
+{
+  "started_utc": "2026-12-05T01:32:42.057513+00:00",
+  "passed": false,
+  "scenarios": [
+    {
+      "name": "repeat",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0,gic-version=2",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/private/tmp/sezgios-red.ltewT4/stage11.elf",
+        "-global",
+        "virtio-mmio.force-legacy=false",
+        "-blockdev",
+        "{\"driver\": \"raw\", \"node-name\": \"sezgi-store\", \"read-only\": false, \"file\": {\"driver\": \"file\", \"filename\": \"/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgios-tasks-zp0sd8lm/private.raw\"}}",
+        "-device",
+        "virtio-blk-device,drive=sezgi-store,write-cache=on",
+        "-display",
+        "none",
+        "-d",
+        "int",
+        "-D",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-gorev-001/vm-00/repeat.irq"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        },
+        {
+          "name": "b",
+          "input_hex": "620a",
+          "expected": "b\nA=0 B=1\nsezgi> ",
+          "passed": true,
+          "observed": "b\nA=0 B=1\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=-\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=-\nsezgi> "
+        },
+        {
+          "name": "next",
+          "input_hex": "6e6578740a",
+          "expected": "next\nreserved=A selected=-\nsezgi> ",
+          "passed": true,
+          "observed": "next\nreserved=A selected=-\nsezgi> "
+        },
+        {
+          "name": "lend",
+          "input_hex": "6c656e640a",
+          "expected": "lend\npolicy=lend\nsezgi> ",
+          "passed": true,
+          "observed": "lend\npolicy=lend\nsezgi> "
+        },
+        {
+          "name": "save 73",
+          "input_hex": "736176652037330a",
+          "expected": "save 73\nSAVED 73\nsezgi> ",
+          "passed": true,
+          "observed": "save 73\nSAVED 73\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "passed": false,
+          "expected": "tasks echo, ticks=6, positive A and B, prompt",
+          "observed": "tasks\nERR command\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "qemu_version": "QEMU emulator version 11.1.4",
+  "kernel_sha256": "7bc8779f7c2c9b449d4b0d1e39f5d606276173b79285c6bf6c77e8f6acc6add7",
+  "error": "unexpected tasks response: b'tasks\\r\\nERR command\\r\\nsezgi> '",
+  "finished_utc": "2026-12-05T01:32:42.176074+00:00"
+}

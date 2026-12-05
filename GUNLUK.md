@@ -88,3 +88,11 @@ Temiz kaynak kopyasında iki imaj yeniden derlendi. İki imajın ve dört ekran 
 İlk koşuda `load` komutu `ERR command` döndürdü. Yeni imaj 42 değerini yazdı. `SAVED 42` yanıtından sonra QEMU süreci zorla kapatıldı ve yeniden başlatılan konuk `VALUE 42` döndürdü. Kabul testi disk baytlarını bağımsız beklentiyle karşılaştırdı. Mac başlatıcısının ikinci açılışında da değer 42, kuyruk sayaçları 0/0 idi. [İlk koşu](kanit/arm64-disk-001/vm-00/report.json) · [QEMU kabulü](kanit/arm64-disk-001/vm-01/report.json) · [Mac başlatıcısı](kanit/arm64-disk-001/mac-baslatici.json)
 
 Temiz kaynak kopyasında iki imaj yeniden derlendi. 12 QEMU sürecinde 41 seri konsol beklentisi ve 12 tam disk karşılaştırması geçti. [Temiz kopya kaydı](kanit/arm64-disk-001/temiz-kopya.json)
+
+## 5 Aralık 2026 · Zamanlayıcı kesmesiyle iki görev
+
+Başlangıç imajı `tasks` için `ERR command` döndürdü. İlk çalışan imajda görevler assembly ile yazılmıştı. Kabul edilen imajda iki görev ve geçiş kuralı Rust ile yazıldı. Test aynı açılışta iki kez, ardından yeni açılışta bir kez çalıştı. Yeni açılışta QEMU altı kez IRQ 30 kaydetti. Kesilen komut adresi sırayla A’da `0x400835d0`, B’de `0x400835ec` oldu. Konuk A için 262449, B için 273906 döngü saydı, ardından `ping` komutunu yanıtladı ve diskten 73 değerini geri okudu. [Başlangıç](kanit/arm64-gorev-001/vm-00/report.json) · [Assembly koşusu](kanit/arm64-gorev-001/vm-01/report.json) · [QEMU kabulü](kanit/arm64-gorev-001/vm-02/report.json) · [Kesme izi](kanit/arm64-gorev-001/vm-02/cold.irq) · [Seri konsol](kanit/arm64-gorev-001/vm-02/cold.serial)
+
+Zamanlayıcı kesmesi maskelendiğinde sıfır kesme ve `ERR tasks timer timeout` görüldü. Sürekli A seçildiğinde altı kesme ve `ERR tasks task stalled` görüldü. İki konuk da ardından `ping` komutunu yanıtladı. [Olumsuz kontroller](kanit/arm64-gorev-001/olumsuz-02/report.json)
+
+Temiz kopyadaki ilk başlatıcı testi 92 değerini kaydettikten sonra çıkışı beklerken zaman aşımına uğradı. Düzeltilen test Ctrl+A ve ardından x gönderirken sözde terminali okumayı sürdürdü. Başlatıcı iki kez 0 koduyla kapandı. İkinci açılışta 92 geri okundu ve `tasks` yeniden çalıştı. [İlk deneme](kanit/arm64-gorev-001/temiz-kopya.json) · [Temiz kopya ve Mac başlatıcısı](kanit/arm64-gorev-001/temiz-kopya-02.json)

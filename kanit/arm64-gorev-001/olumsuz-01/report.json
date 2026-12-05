@@ -1,0 +1,155 @@
+{
+  "started_utc": "2026-12-05T01:34:25.455621+00:00",
+  "question": "Without timer delivery or without a context switch, do we detect the failure and return to a usable console?",
+  "scenarios": [
+    {
+      "name": "masked",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0,gic-version=2",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgi-negative-z_imb6qv/target/sezgi-boot/kernel.elf",
+        "-display",
+        "none",
+        "-d",
+        "int",
+        "-D",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-gorev-001/olumsuz-01/masked.irq"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "expected": "tasks\nERR tasks timer timeout\nsezgi> ",
+          "passed": true,
+          "observed": "tasks\nERR tasks timer timeout\nsezgi> "
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    },
+    {
+      "name": "one-worker",
+      "qemu": [
+        "/opt/homebrew/bin/qemu-system-aarch64",
+        "-no-user-config",
+        "-nodefaults",
+        "-machine",
+        "virt-10.0,gic-version=2",
+        "-cpu",
+        "cortex-a53",
+        "-accel",
+        "tcg",
+        "-m",
+        "128M",
+        "-smp",
+        "1",
+        "-nic",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-kernel",
+        "/var/folders/zx/0h4nrn3s2gn96rcq9v2cs6_c0000gn/T/sezgi-negative-6atp_fa8/target/sezgi-boot/kernel.elf",
+        "-display",
+        "none",
+        "-d",
+        "int",
+        "-D",
+        "/Users/mahsum/Projects/otonom-isletim-sistemi/kanit/arm64-gorev-001/olumsuz-01/one-worker.irq"
+      ],
+      "checks": [
+        {
+          "name": "boot",
+          "input_hex": "",
+          "expected": "SEZGI BOOT 1\nsezgi> ",
+          "passed": true,
+          "observed": "SEZGI BOOT 1\nsezgi> "
+        },
+        {
+          "name": "tasks",
+          "input_hex": "7461736b730a",
+          "expected": "tasks\nERR tasks task stalled\nsezgi> ",
+          "passed": true,
+          "observed": "tasks\nERR tasks task stalled\nsezgi> "
+        },
+        {
+          "name": "ping",
+          "input_hex": "70696e670a",
+          "expected": "ping\npong\nsezgi> ",
+          "passed": true,
+          "observed": "ping\npong\nsezgi> "
+        },
+        {
+          "name": "status",
+          "input_hex": "7374617475730a",
+          "expected": "status\nA=0 B=0\nsezgi> ",
+          "passed": true,
+          "observed": "status\nA=0 B=0\nsezgi> "
+        }
+      ],
+      "qemu_exit_after_cleanup": 0
+    }
+  ],
+  "faults": [
+    {
+      "name": "masked",
+      "file": "timer.rs",
+      "replaced": "write(DIST + 0x100, TIMER_IRQ);",
+      "replacement": "write(DIST + 0x100, 0);",
+      "expected_reply": "ERR tasks timer timeout",
+      "elapsed_seconds": 1.000979249831289,
+      "irq_count": 0,
+      "image_sha256": "a282fb6e8baa27918fa10e05a0e9dc036abbeddded1878cca82e82305ef19a5a"
+    },
+    {
+      "name": "one-worker",
+      "file": "timer_vectors.S",
+      "replaced": "eor x2, x2, #1",
+      "replacement": "mov x2, xzr",
+      "expected_reply": "ERR tasks task stalled",
+      "elapsed_seconds": 0.03834400000050664,
+      "irq_count": 6,
+      "image_sha256": "6e816e2cb378ce3ede44646af8ba6907d0a537a56e982bb56cdda2259d024b20"
+    }
+  ],
+  "passed": true
+}

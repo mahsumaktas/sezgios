@@ -1,0 +1,68 @@
+{
+  "started_utc": "2026-12-05T01:36:43.604336+00:00",
+  "source": "fresh checkout of staged source files",
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "tools/build-boot.sh"
+      ],
+      "exit": 0,
+      "output": "target/sezgi-boot/kernel.elf"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/build-boot.sh",
+        "screen"
+      ],
+      "exit": 0,
+      "output": "target/sezgi-boot/screen.elf"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/test_tasks.py",
+        "--output",
+        "target/tasks-clean"
+      ],
+      "exit": 0,
+      "output": "/private<checkout>/target/tasks-clean"
+    }
+  ],
+  "mac_launcher": [
+    {
+      "entry": "./SezgiOS.command",
+      "screen_driver": "cocoa",
+      "checks": [
+        {
+          "command": "load",
+          "observed": "load\r\nEMPTY\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "tasks",
+          "observed": "tasks\r\nticks=6 A=249449 B=264815\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "a",
+          "observed": "a\r\nA=1 B=0\r\nsezgi> ",
+          "passed": true
+        },
+        {
+          "command": "save 92",
+          "observed": "save 92\r\nSAVED 92\r\nsezgi> ",
+          "passed": true
+        }
+      ],
+      "startup": "target/sezgi-boot/screen.elf\r\nSezgiOS | Terminal: help, tasks, save 42, load | Exit / \ufffd\ufffd\ufffd\ufffdk\ufffd\ufffd\ufffd\ufffd: Ctrl+A, x\r\nSezgiOS: Ctrl+A, then x to quit QEMU.\r\nSEZGI BOOT 1\r\nsezgi> "
+    }
+  ],
+  "passed": false,
+  "matching_checks": 28,
+  "images": {
+    "kernel.elf": "b6a9d798b9196ebf0e34454494338a18897c322aba0fa10a4599653870b0d485",
+    "screen.elf": "cf61ce3018c497722b8b02515195b9d73fb69152021becf1ad8a6297cb0132f1"
+  }
+}
