@@ -57,6 +57,30 @@ python3 tools/test_disk.py --screen --output target/disk-001
 
 Konsolda `tasks` yazarak iki Rust görevini çalıştır. Altı zamanlayıcı kesmesinden sonra konsol `ticks=6` ve her görevin döngü sayısını yazar. İki sayaç da sıfırdan büyüktür ve zamanlamaya göre değişir. Kabul testini tekrarlamak için seri imajı `sh tools/build-boot.sh` ile derle ve `python3 tools/test_tasks.py --output target/tasks-001` komutuna yeni bir çıktı dizini ver. [QEMU kabulü](kanit/arm64-gorev-001/vm-02/report.json)
 
+## Yeni bir makinede derleme
+
+Ana makine testleri Python 3.9 veya daha yenisini ve yalnızca standart kütüphaneyi ister. Git isteğe bağlıdır. `git` komutu `PATH` içindeyse kayıt aracı sürümü de saklar. Rust testleri Cargo ister. Çekirdek, Rust 1.100.0 ve `aarch64-unknown-none-softfloat` hedefini ister.
+
+`sh tools/boot-env.sh` bu derleyiciyi `$XDG_CACHE_HOME/sezgios` altına kurar; bu değişken yoksa `~/.cache/sezgios` kullanılır. `PATH` üzerindeki varsayılan `rustc` değişmez. Kurulum, Apple Silicon ve Intel macOS ile aarch64 ve x86_64 Linux üzerinde çalışır. Başka bir ana makinede `SEZGI_RUSTC` değişkenini bu hedefe sahip bir Rust 1.100.0 derleyicisine ayarla.
+
+`qemu-system-aarch64` komutu `PATH` üzerinde olacak şekilde QEMU kur. macOS için `brew install qemu`. Debian veya Ubuntu için `sudo apt install qemu-system-arm` (bu paket ARM64 öykünücüsünü getirir). Depo kökünde:
+
+```sh
+sh tools/boot-env.sh
+sh tools/build-boot.sh
+python3 tools/boot.py test
+cargo test --offline --locked
+python3 -m unittest discover -s tests
+```
+
+`SezgiOS.command` Mac pencere başlatıcısıdır ve QEMU’nun Cocoa ekranını kullanır. Linux’ta `python3 tools/boot.py run --screen` QEMU’nun varsayılan ekranını açar; bu QEMU derlemesinin bir grafik arayüzü olmalıdır.
+
+İki aylık kuyruk olan `./Gece.command` yalnız macOS’ta çalışır. Kabul derlemesi `sandbox-exec` içinde yapılır ve `/Applications/Xcode.app` altındaki Xcode araç zinciriyle bağlanır. Linux çekirdeği derleyip açabilir. Bu kabul kapısını çalıştıramaz.
+
+Yerel model profilleri isteğe bağlıdır. Ana makine testleri ve QEMU onları başlatmaz. Varsayılan yollar, ajanların ölçüldüğü makinede `~/Models` altındaki ağırlıklardır. Bir profili `SEZGI_QWEN4_GGUF`, `SEZGI_BONSAI_GGUF`, `SEZGI_QWEN_GGUF`, `SEZGI_QWEN4_LLAMA_SERVER`, `SEZGI_BONSAI_LLAMA_SERVER`, `SEZGI_LLAMA_SERVER` veya `SEZGI_QWEN_TEMPLATE` ile değiştir. `inkling` profili önceden çalışan bir sunucu bekler. `SEZGI_PI`, Pi Coding Agent 1.8.0 çalıştırılabilir dosyasını seçer. Çevrimdışı Rust kılavuzu ve donanım belgeleri de isteğe bağlıdır: `python3 rust-kaynaklari/hazirla.py` ve `python3 rust-kaynaklari/donanim.py`. İkinci komut `pdftotext` ve `dtc` ister.
+
+`kosular/` ve `kanit/` altındaki kayıtlar, onları üreten makinenin mutlak yollarını saklar. Bunlar kanıttır; kendi yolların için örnek değildir.
+
 ## İlk örnek
 
 İki kuyrukta sekiz iş var. İlk iki işlem dilimi A’ya, üçüncüsü B’ye ayrılıyor ve sıra tekrarlanıyor. Sekizinci dilimde A boş, B’de hâlâ bekleyen bir iş var. Deney bu dilimin neden boş geçtiğini kaydediyor. Bu küçük örnekte her kararı elle kontrol edebiliriz. Dilim sayısı bir benzetim çıktısıdır. Gerçek CPU süresi veya telefon hızı için ayrıca donanım ölçümü gerekir.

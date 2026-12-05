@@ -57,6 +57,30 @@ python3 tools/test_disk.py --screen --output target/disk-001
 
 Enter `tasks` to run two Rust tasks. After six timer interrupts the console prints `ticks=6` and each task’s iteration count. Both counts are positive and vary with timing. To repeat the acceptance test, build the serial image with `sh tools/build-boot.sh` and run `python3 tools/test_tasks.py --output target/tasks-001` with a fresh output directory. [QEMU acceptance](kanit/arm64-gorev-001/vm-02/report.json)
 
+## Build on a fresh machine
+
+Host checks need Python 3.9 or newer, with only the standard library. Git is optional. When `git` is on `PATH`, the recorder stores the revision. Rust tests need Cargo. The kernel needs Rust 1.100.0 and the target `aarch64-unknown-none-softfloat`.
+
+`sh tools/boot-env.sh` installs that compiler under `$XDG_CACHE_HOME/sezgios` (otherwise `~/.cache/sezgios`). It does not change the default `rustc` on `PATH`. The installer supports macOS on Apple Silicon and Intel, and Linux on aarch64 and x86_64. On another host, set `SEZGI_RUSTC` to a Rust 1.100.0 that already has this target.
+
+Install QEMU so that `qemu-system-aarch64` is on `PATH`. On macOS, `brew install qemu`. On Debian or Ubuntu, `sudo apt install qemu-system-arm` (that package provides the ARM64 emulator). From the repository root:
+
+```sh
+sh tools/boot-env.sh
+sh tools/build-boot.sh
+python3 tools/boot.py test
+cargo test --offline --locked
+python3 -m unittest discover -s tests
+```
+
+`SezgiOS.command` is the Mac window launcher. It uses QEMU’s Cocoa display. On Linux, `python3 tools/boot.py run --screen` uses QEMU’s default display, so that QEMU build needs a GUI.
+
+The two-month queue, `./Gece.command`, runs only on macOS. Its acceptance compiler is wrapped in `sandbox-exec` and links with the Xcode toolchain at `/Applications/Xcode.app`. Linux can build and boot the kernel. It cannot run that gate.
+
+Local model profiles are optional. Host tests and QEMU do not start them. The defaults are the weights under `~/Models` on the machine where the agents were measured. Override a profile with `SEZGI_QWEN4_GGUF`, `SEZGI_BONSAI_GGUF`, `SEZGI_QWEN_GGUF`, `SEZGI_QWEN4_LLAMA_SERVER`, `SEZGI_BONSAI_LLAMA_SERVER`, `SEZGI_LLAMA_SERVER` or `SEZGI_QWEN_TEMPLATE`. The `inkling` profile expects a server that is already running. `SEZGI_PI` selects the Pi Coding Agent 1.8.0 executable. The offline Rust manual and the hardware references are also optional: `python3 rust-kaynaklari/hazirla.py` and `python3 rust-kaynaklari/donanim.py`. The second command needs `pdftotext` and `dtc`.
+
+Records under `kosular/` and `kanit/` keep the absolute paths of the machine that produced them. They are evidence, not a template for your own paths.
+
 ## First example
 
 Eight jobs occupy two queues. The first two processing slots belong to A and the third belongs to B. The cycle then repeats. At slot eight, A is empty and a job is still waiting in B. The experiment records why this slot went unused. All decisions are small enough to check by hand. Slots are simulation units. Measuring CPU time or phone performance requires a hardware run.
